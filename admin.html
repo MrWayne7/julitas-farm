@@ -175,6 +175,29 @@ a{color:inherit;text-decoration:none}
 .bdg b{display:block;font-size:14px}.bdg small{color:var(--muted);font-size:12px;font-weight:600}
 .search{width:100%;background:var(--card);border:0;border-radius:14px;padding:13px 14px;font-size:16px;margin-bottom:10px}
 
+.funnel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.funnel div{background:var(--card);border-radius:14px;padding:10px 8px;text-align:center}
+.funnel b{display:block;font-size:20px;font-weight:800}
+.funnel span{font-size:11px;color:var(--muted);font-weight:700}
+.pc{background:var(--card);border-radius:18px;padding:14px;margin-bottom:10px}
+.pc__h{display:flex;gap:10px;align-items:flex-start}
+.pc__h div{flex:1;min-width:0}
+.pc__h b{font-size:16px;display:block;line-height:1.25}
+.pc__h small{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-top:3px}
+.pc .offer{background:var(--leaf-2);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13px;font-weight:600;color:#23402d}
+.pc .offer em{display:block;font-style:normal;font-size:11px;font-weight:800;color:var(--leaf);margin-bottom:3px}
+.pc .why{font-size:12px;color:var(--muted);font-weight:600;margin-top:8px}
+.pc .acts{margin-top:10px}
+.pc select{flex:1;min-width:130px;background:var(--bg);border:0;border-radius:11px;padding:8px 10px;font-weight:800;font-size:12px}
+.pc.st1{box-shadow:inset 4px 0 0 var(--orange)}.pc.st2{box-shadow:inset 4px 0 0 var(--yolk)}.pc.st3{box-shadow:inset 4px 0 0 var(--leaf)}.pc.st4{opacity:.55}
+.prio{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:7px;background:var(--bg);color:var(--muted);white-space:nowrap}
+.prio.alta{background:var(--red-2);color:var(--red)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:14px}
+.kv b{font-weight:800;text-align:right}
+.kv.big{border:0;padding-top:12px;font-size:15px}.kv.big b{font-size:22px}
+.pos{color:var(--leaf)}.neg{color:var(--red)}
+#calcIn .f{margin-bottom:8px}#calcSeg button{font-size:12px;padding:10px 4px}
+#calcIn label{min-height:30px;display:flex;align-items:flex-end}
 /* tabs */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 .tabs div{display:flex;max-width:520px;margin:0 auto;justify-content:space-around}
@@ -271,8 +294,32 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
 <!-- ============ CLIENTES ============ -->
 <section class="view" data-view="clientes">
   <div class="top"><div><h1>Clientes</h1><p id="cSub"></p></div><button class="round" data-open="dClient" aria-label="Nuevo cliente"><svg viewBox="0 0 24 24" fill="none" stroke="#17211B" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></button></div>
-  <input class="search" id="cSearch" placeholder="Buscar por nombre o municipio">
-  <div class="card" id="clients" style="padding-block:4px"></div>
+  <div class="seg" id="cSeg" style="margin-bottom:14px"><button type="button" data-cs="pros" class="on">Prospectos</button><button type="button" data-cs="mis">Mis clientes</button><button type="button" data-cs="red">Mi red</button></div>
+  <div id="prosWrap">
+    <div class="funnel" id="funnel"></div>
+    <div class="chips" id="prosMuni" style="padding-top:12px"></div>
+    <div class="chips" id="prosCat" style="padding-top:0"></div>
+    <input class="search" id="pSearch" placeholder="Buscar negocio">
+    <div id="pros"></div>
+    <p class="hint2" style="color:var(--muted);font-size:12px;font-weight:600;margin-top:10px">Teléfonos y direcciones tomados de Google Maps en diciembre de 2026: confírmalos al primer contacto.</p>
+  </div>
+  <div id="misWrap" hidden>
+    <input class="search" id="cSearch" placeholder="Buscar por nombre o municipio">
+    <div class="card" id="clients" style="padding-block:4px"></div>
+  </div>
+  <div id="redWrap" hidden>
+    <div class="funnel" id="redStats" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+    <div class="sec"><div class="sec__h"><h2>Conexiones</h2><button class="btn btn--sm btn--g" data-open="dDeal">+ Conexión</button></div><div class="card" id="deals" style="padding-block:4px"></div></div>
+    <div class="sec"><div class="sec__h"><h2>Mi red</h2><button class="btn btn--sm" data-open="dRed">+ Contacto</button></div><div class="card" id="red" style="padding-block:4px"></div></div>
+    <div class="sec"><div class="card"><b>A quién conectar</b>
+      <div class="kv"><span>Granja con pollo listo</span><b>→ asaderos y distribuidoras</b></div>
+      <div class="kv"><span>Gallina de descarte</span><b>→ plaza y piqueteaderos</b></div>
+      <div class="kv"><span>Proveedor de pollito o pollita</span><b>→ criadores pequeños</b></div>
+      <div class="kv"><span>Huevo de granjas vecinas</span><b>→ panaderías y hoteles</b></div>
+      <div class="kv"><span>Veterinario graduado</span><b>→ granjas que piden diagnóstico</b></div>
+      <div class="kv" style="border:0"><span>Jaulas, alimento, equipos</span><b>→ quien monta galpón</b></div>
+      <p class="hint2" style="font-size:12px;color:var(--muted);font-weight:600;margin-top:8px">Acuerda la comisión por escrito (un WhatsApp sirve) antes de presentar a las partes, y que las dos sepan que cobras por conectar. No uses la lista de clientes de tu empleador sin permiso.</p></div></div>
+  </div>
 </section>
 
 <!-- ============ VENTAS ============ -->
@@ -282,6 +329,12 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
   <div class="sec card goalc">
     <div class="prog" style="margin-top:0"><span><span id="goalLbl">Meta de reservas</span><b id="goalTxt">0/0</b></span><div class="mini" style="height:10px;margin-top:8px"><i id="goalBar"></i></div></div>
     <p style="color:var(--muted);font-size:12px;font-weight:600;margin-top:8px" id="goalHint"></p>
+  </div>
+  <div class="sec">
+    <div class="sec__h"><h2>¿Cuánto me queda?</h2><small>calculadora</small></div>
+    <div class="seg" id="calcSeg" style="margin-bottom:10px"><button type="button" data-ct="serv">Servicios</button><button type="button" data-ct="com">Comisión</button><button type="button" data-ct="huevo">Huevo</button><button type="button" data-ct="engorde">Engorde</button></div>
+    <div class="card"><div class="f2" id="calcIn"></div><div id="calcOut"></div>
+    <p class="hint2" style="font-size:12px;color:var(--muted);font-weight:600;margin-top:10px">Los valores iniciales son de ejemplo: cámbialos por tus precios reales. Se guardan solos.</p></div>
   </div>
   <div class="sec"><div class="sec__h"><h2>Movimientos</h2></div><div class="card" id="sales" style="padding-block:4px"></div></div>
 </section>
@@ -336,6 +389,27 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
   <div class="dlg__a"><button class="btn" type="button" onclick="this.closest('dialog').close('cancel')">Cancelar</button><button class="btn btn--g" value="ok">Guardar</button></div>
 </form></dialog>
 
+<dialog id="dRed"><form method="dialog" id="fRed">
+  <h3>Nuevo contacto</h3>
+  <div class="f"><label>Nombre</label><input name="name" required></div>
+  <div class="f2"><div class="f"><label>WhatsApp</label><input name="phone" type="tel" inputmode="tel"></div>
+  <div class="f"><label>Qué es</label><select name="rol"><option>Granja / productor</option><option>Comprador</option><option>Proveedor de insumos</option><option>Veterinario / técnico</option><option>Transportador</option><option>Otro</option></select></div></div>
+  <div class="f"><label>Qué tiene u ofrece</label><input name="ofrece" placeholder="Ej: 2.000 pollos cada 6 semanas"></div>
+  <div class="f"><label>Qué busca o necesita</label><input name="busca" placeholder="Ej: comprador fijo, vacunadora"></div>
+  <div class="dlg__a"><button class="btn" type="button" onclick="this.closest('dialog').close('cancel')">Cancelar</button><button class="btn btn--g" value="ok">Guardar</button></div>
+</form></dialog>
+
+<dialog id="dDeal"><form method="dialog" id="fDeal">
+  <h3>Nueva conexión</h3>
+  <datalist id="dlNames"></datalist>
+  <div class="f"><label>Quién vende u ofrece</label><input name="a" list="dlNames" required></div>
+  <div class="f"><label>Quién compra o necesita</label><input name="b" list="dlNames" required></div>
+  <div class="f"><label>Qué se negocia</label><input name="prod" required placeholder="Ej: 500 pollos en pie"></div>
+  <div class="f2"><div class="f"><label>Valor del negocio (COP)</label><input name="valor" type="number" min="0" inputmode="numeric" required></div>
+  <div class="f"><label>Tu comisión (%)</label><input name="pct" type="number" min="0" max="100" step="any" inputmode="decimal" value="5" required></div></div>
+  <div class="dlg__a"><button class="btn" type="button" onclick="this.closest('dialog').close('cancel')">Cancelar</button><button class="btn btn--g" value="ok">Guardar</button></div>
+</form></dialog>
+
 <dialog id="dAsk"><form method="dialog">
   <h3 id="askT"></h3><p id="askP" style="color:var(--muted);font-weight:600;margin:-6px 0 12px"></p>
   <div class="f" id="askF"><input id="askI" type="number" inputmode="decimal" min="0" step="any"></div>
@@ -359,7 +433,7 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
 <script>
 {
 /* ============ CONFIG ============ */
-const PRODUCTS=["Pollo de engorde","Pollita para postura","Gallina ponedora","Huevo de granja (cubeta)","Asesoría de galpón"];
+const PRODUCTS=["Pollo de engorde","Pollita para postura","Gallina ponedora","Huevo de granja (cubeta)","Asesoría de galpón","Corte de espuelas","Vacunación a domicilio","Cuadrilla técnica (jornada)"];
 const TEMPLATES={
   engorde:"8 | Newcastle + Bronquitis\n14 | Gumboro\n21 | Newcastle refuerzo",
   levante:"1 | Marek (incubadora)\n8 | Newcastle + Bronquitis\n14 | Gumboro 1\n21 | Gumboro 2\n42 | Viruela aviar\n70 | Coriza\n84 | Newcastle + Bronquitis refuerzo\n105 | Coriza refuerzo",
@@ -379,10 +453,39 @@ const ACH=[
   {id:"karma90",t:"Granja bendecida",d:"Llega a 90 de karma",c:s=>s.karma>=90},
   {id:"million",t:"Primer millón",d:"$1.000.000 en ventas pagadas",c:s=>sumSales(s,"pagado")>=1e6},
   {id:"season",t:"Lista para la alta",d:"Cumple tu meta de reservas",c:s=>reservCount(s)>=s.goal},
+  {id:"deal1",t:"Conectora",d:"Cobra tu primera comisión",c:s=>(s.deals||[]).some(d=>d.st===3)},
   {id:"lvl5",t:"Nivel 5",d:"Sube a nivel 5",c:s=>levelInfo(s.xp).level>=5}
 ];
 /* ================================ */
 
+const CAT_N={asadero:"Asaderos",restaurante:"Restaurantes",distribuidor:"Distribuidores",plaza:"Plaza",agro:"Agropecuarias",panaderia:"Panaderías",hotel:"Hoteles y fincas",granja:"Granjas",repro:"Reproductoras e incubadoras",asociacion:"Asociaciones"};
+const OFFER={
+  asadero:"Lote de pollo con fecha y peso pactados cada semana. Argumento: pollo natural, sin colorante, con registro sanitario del lote. Propón una prueba de 10 pollos.",
+  restaurante:"Huevo por cubeta y pollo semanal con entrega fija. Primera cubeta de prueba sin compromiso.",
+  distribuidor:"Pollo en pie y gallina de descarte cada semana, precio fijo por temporada y aves con historia sanitaria.",
+  plaza:"Pollo en pie, gallina campesina y huevo por cubeta. Corte de espuelas y vacunación a los gallos y gallinas que manejen.",
+  agro:"Reventa de pollitas vacunadas con comisión, y que recomienden a Juli como técnica (asesoría, vacunación, corte de espuelas). Deja catálogo y QR.",
+  panaderia:"Cubetas de huevo semanales con día fijo de entrega. Primera cubeta de prueba.",
+  hotel:"Huevo de granja para desayunos y gallina campesina para el restaurante. Para fincas con aves: vacunación y corte de espuelas.",
+  granja:"Asistencia técnica: vacunación, corte de espuelas, plan sanitario y pollitas de levante. Paquete \"Monta tu galpón\" si están empezando.",
+  repro:"Cuadrilla técnica por jornada: corte de espuelas a machos reproductores, vacunación, selección y pesaje. Pregunta por el jefe de granja o talento humano y cuántas horas de vacío sanitario exigen entre granjas.",
+  asociacion:"Asistencia técnica a los socios (vacunación, corte de espuelas, plan sanitario) y alianza para vender huevo al PAE por la Ley 2046."
+};
+const WA_MSG={
+  asadero:n=>`Hola, buen día. Soy Juliana, de Julitas Farm en Fusagasugá. Estudio Medicina Veterinaria y Zootecnia y produzco pollo con plan sanitario y registro de cada lote. Me gustaría ofrecerles pollo para ${n} con entregas fijas. ¿Les puedo enviar el catálogo?`,
+  restaurante:n=>`Hola, buen día. Soy Juliana, de Julitas Farm (Fusagasugá). Ofrezco huevo de granja y pollo con entrega semanal para restaurantes. ¿Les interesa recibir una cubeta de prueba en ${n}?`,
+  distribuidor:n=>`Hola, buen día. Soy Juliana, de Julitas Farm. Tengo pollo en pie y gallina con plan sanitario y registro del lote. ¿Podemos hablar de un pedido semanal para ${n}?`,
+  plaza:n=>`Hola, soy Juliana, de Julitas Farm (Fusagasugá). Vendo pollo en pie, gallina y huevo, y presto servicio de vacunación y corte de espuelas. ¿Le interesa?`,
+  agro:n=>`Hola, buen día. Soy Juliana, de Julitas Farm. Estudio Medicina Veterinaria y Zootecnia y ofrezco pollitas vacunadas, asesoría de galpón, vacunación y corte de espuelas. Me gustaría proponerle a ${n} una alianza para sus clientes criadores.`,
+  panaderia:n=>`Hola, buen día. Soy Juliana, de Julitas Farm (Fusagasugá). Ofrezco huevo de granja por cubeta con entrega semanal. ¿Les puedo llevar una cubeta de prueba a ${n}?`,
+  hotel:n=>`Hola, buen día. Soy Juliana, de Julitas Farm (Fusagasugá). Ofrezco huevo de granja y gallina campesina para desayunos y restaurante, con entrega semanal. ¿Con quién puedo hablar en ${n}?`,
+  granja:n=>`Hola, buen día. Soy Juliana, estudiante de Medicina Veterinaria y Zootecnia (UDCA) y trabajo con aves en Fusagasugá. Ofrezco vacunación, corte de espuelas, plan sanitario y pollitas de levante. ¿Les puedo contar más?`,
+  repro:n=>`Hola, buen día. Soy Juliana, estudiante de Medicina Veterinaria y Zootecnia (UDCA), con experiencia en manejo de aves en galpón. Ofrezco servicio técnico por jornada: corte de espuelas en reproductores, vacunación, selección y pesaje, cumpliendo el vacío sanitario que ustedes exijan. ¿Con quién puedo hablar en ${n}?`,
+  asociacion:n=>`Hola, buen día. Soy Juliana, de Julitas Farm. Ofrezco asistencia técnica avícola a los socios (vacunación, corte de espuelas, plan sanitario) y me interesa una alianza para compras públicas de alimentos. ¿Podemos hablar?`
+};
+const PST=["Por contactar","Contactado","Interesado","Cliente","No le interesa"];
+const PROSPECTS=[{"n":"Asadero - Piqueteadero Don Fabio","cat":"asadero","muni":"Fusagasugá","tel":"+573228264492","dir":"Cl. 5 #8-94, Sabaneta","lat":4.34463,"lng":-74.36332,"pid":"ChIJIY1g4fkEP44R3f47kG0Kgts","prio":"alta","rat":"4.3 · 975 reseñas","note":"Muy concurrido; también vende lechona y tamal: gasta huevo y pollo todos los días.","id":"p001"},{"n":"Brasas y Broaster Gran C SAS","cat":"asadero","muni":"Fusagasugá","tel":"+573105549181","dir":"Cl. 21 #49-07","lat":4.32914,"lng":-74.3927,"pid":"ChIJEd7hFLoEP44RJnXXRTYdoA4","prio":"alta","rat":"4.3 · 274 reseñas","note":"Broaster con domicilio gratis: alto volumen de pollo.","id":"p002"},{"n":"San Marcos Pollos y Carnes","cat":"asadero","muni":"Fusagasugá","tel":"+573013504747","dir":"Av. Las Palmas #9-05","lat":4.34174,"lng":-74.36397,"pid":"ChIJ2Xsk1_YEP44RsTthYP3i9xQ","prio":"alta","rat":"4.0 · 67 reseñas","note":"Sus clientes valoran el pollo sin colorante: argumento de pollo natural.","id":"p003"},{"n":"Asadero La Parrilla de Fusa","cat":"asadero","muni":"Fusagasugá","tel":"+576018864225","dir":"Cl. 22 #3-13, Obrero","lat":4.32654,"lng":-74.36347,"pid":"ChIJZfIMw4gEP44RlrGjUwV4O3U","prio":"media","rat":"4.2 · 268 reseñas","note":"","id":"p004"},{"n":"Asadero Brasa Campo","cat":"asadero","muni":"Fusagasugá","tel":"+573214198945","dir":"Cl. 2 #9-29, Sabaneta","lat":4.34702,"lng":-74.36436,"pid":"ChIJFb2l-JgFP44RCiqBJRaPBBk","prio":"media","rat":"3.9 · 19 reseñas","note":"","id":"p005"},{"n":"Piqueteadero Donde Edwin","cat":"restaurante","muni":"Fusagasugá","tel":"+573143556213","dir":"Cra. 12 #3-19, Sabaneta","lat":4.34577,"lng":-74.36606,"pid":"ChIJ4cjEFPoEP44RriSJYc1MQ4U","prio":"media","rat":"4.3 · 613 reseñas","note":"","id":"p006"},{"n":"La Parrilla del Gordo","cat":"restaurante","muni":"Fusagasugá","tel":"+573212691629","dir":"Av. Manuel Humberto #20-141","lat":4.33371,"lng":-74.36918,"pid":"ChIJIe6SQY0EP44RxerzO-9diAg","prio":"media","rat":"4.3 · 387 reseñas","note":"Corrientazo desde $11.000: gasta huevo a diario.","id":"p007"},{"n":"Charrascos Lechonería Ancestral","cat":"restaurante","muni":"Fusagasugá","tel":"+573132913562","dir":"Cra. 24 #5-58","lat":4.34388,"lng":-74.37356,"pid":"ChIJWXPgdO8EP44RYrmu9TjQEvA","prio":"media","rat":"4.2 · 156 reseñas","note":"","id":"p008"},{"n":"Piqueteadero La Talanquera","cat":"restaurante","muni":"Fusagasugá","tel":"+573506279068","dir":"Sabaneta","lat":4.35442,"lng":-74.36981,"pid":"ChIJ-dce9esFP44R156XuVlf1nw","prio":"baja","rat":"5.0 · 5 reseñas","note":"","id":"p009"},{"n":"Distribuidora El Gran Pollo","cat":"distribuidor","muni":"Fusagasugá","tel":"+576018722010","dir":"Cra. 9 #A-18, Centro","lat":4.34515,"lng":-74.36182,"pid":"ChIJvSalS9wFP44RHw2cZTmqkoI","prio":"alta","rat":"4.9 · 65 reseñas","note":"Distribuidor de pollo fresco muy bien calificado.","id":"p010"},{"n":"Comercializadora de Carnes Juliana #2","cat":"distribuidor","muni":"Fusagasugá","tel":"+573112444550","dir":"Cl. 21D #48-34","lat":4.32915,"lng":-74.39207,"pid":"ChIJ54X5M50FP44RUfyzksjSnJ8","prio":"media","rat":"4.5 · 8 reseñas","note":"Fama de carnes.","id":"p011"},{"n":"Plaza de Mercado de Fusagasugá","cat":"plaza","muni":"Fusagasugá","tel":"+573112371717","dir":"Av. Las Palmas #10-97","lat":4.34182,"lng":-74.365,"pid":"ChIJj6MmL_EEP44REeoCt34cIQQ","prio":"alta","rat":"4.4 · 2.365 reseñas","note":"Recorrer los puestos de pollo, gallina y huevo de 6 a 9 a. m.","id":"p012"},{"n":"Las gallinas de Pedro Jr (plaza)","cat":"plaza","muni":"Fusagasugá","tel":"+573102987343","dir":"Plaza de mercado, Av. Las Palmas","lat":4.34239,"lng":-74.36535,"pid":"ChIJJyesH34FP44Rqcn--CkIx3Q","prio":"alta","rat":"4.7 · 14 reseñas","note":"Puesto de gallinas en la plaza: compra aves en pie.","id":"p013"},{"n":"Distribuidora Picos y Plumas","cat":"agro","muni":"Fusagasugá","tel":"+573124074294","dir":"Cra. 11 #7-07, Sabaneta","lat":4.34308,"lng":-74.36519,"pid":"ChIJd3dPA4gFP44RVu52tQd0P-E","prio":"alta","rat":"4.2 · 83 reseñas","note":"Ya vende aves e insumos con guía veterinaria: aliado ideal.","id":"p014"},{"n":"Agropecuaria Fusagro","cat":"agro","muni":"Fusagasugá","tel":"+576019229802","dir":"Av. Las Palmas #13-24","lat":4.34142,"lng":-74.3672,"pid":"ChIJOxzWCPEEP44Rch1a_q55rZE","prio":"media","rat":"4.5 · 105 reseñas","note":"","id":"p015"},{"n":"Agroquímicos Oriente","cat":"agro","muni":"Fusagasugá","tel":"+573176667595","dir":"Cl. 8 #16-76","lat":4.34217,"lng":-74.36846,"pid":"ChIJ85-Gs_EEP44RQwvh-Mtp7ww","prio":"baja","rat":"4.3 · 73 reseñas","note":"Tiene sede también en Pasca.","id":"p016"},{"n":"EXPOJAULAS (criadoras, jaulas, bebederos)","cat":"agro","muni":"Fusagasugá","tel":"+573112301386","dir":"Cl. 1A #3-23, La Esmeralda","lat":4.34822,"lng":-74.35946,"pid":"ChIJtxG7ovgEP44Rm1fh_pSok0Q","prio":"alta","rat":"4.4 · 10 reseñas","note":"Sus clientes están montando galpones: le pueden referir a Juli.","id":"p017"},{"n":"Panadería Filipo (centro)","cat":"panaderia","muni":"Fusagasugá","tel":"+573115683058","dir":"Cl. 9 #7A-75","lat":4.34176,"lng":-74.36305,"pid":"ChIJ1bQ93vYEP44Rqlt8y-WKxXM","prio":"media","rat":"4.3 · 596 reseñas","note":"Paga en efectivo.","id":"p018"},{"n":"Panadería Filipo (Cra. 1)","cat":"panaderia","muni":"Fusagasugá","tel":"+573208504123","dir":"Cra. 1 #8-16","lat":4.34357,"lng":-74.35793,"pid":"ChIJaxBDgpcFP44RmAGVO9pnUgw","prio":"media","rat":"4.3 · 396 reseñas","note":"","id":"p019"},{"n":"Panadería Sabrosuras & Arte","cat":"panaderia","muni":"Fusagasugá","tel":"+573142037703","dir":"Cra. 9 #17A-01","lat":4.33376,"lng":-74.36552,"pid":"ChIJX2KHvIwEP44R2ZKZwqP-yZo","prio":"media","rat":"4.2 · 683 reseñas","note":"","id":"p020"},{"n":"Zaragoza Panadería - La Querencia","cat":"panaderia","muni":"Fusagasugá","tel":"+573138308137","dir":"C. C. La Querencia","lat":4.32869,"lng":-74.38838,"pid":"ChIJWTVQmQoFP44REiulmX-nVTA","prio":"media","rat":"4.0 · 526 reseñas","note":"Sirve desayunos con huevo.","id":"p021"},{"n":"Hotel Catama Inn","cat":"hotel","muni":"Fusagasugá","tel":"+573105792573","dir":"Cl. 22 #36-91","lat":4.32984,"lng":-74.37989,"pid":"ChIJOaWweZYEP44RsXgn9DwqSVQ","prio":"media","rat":"4.2 · 1.275 reseñas","note":"Desayuno incluido.","id":"p022"},{"n":"Bed & Breakfast El Estoril","cat":"hotel","muni":"Fusagasugá","tel":"+573158978015","dir":"Cra. 9 #22B-16, Manila","lat":4.32975,"lng":-74.36983,"pid":"ChIJEXfAB44EP44RufyY-cSvg2k","prio":"baja","rat":"4.1 · 241 reseñas","note":"Tiene restaurante.","id":"p023"},{"n":"Casa Orquídeas","cat":"hotel","muni":"Fusagasugá","tel":"+573103845444","dir":"Cra. 6 #16A-86","lat":4.33385,"lng":-74.36346,"pid":"ChIJSbQzznkFP44RahQ42P_z5hE","prio":"baja","rat":"4.4 · 23 reseñas","note":"","id":"p024"},{"n":"Granja Avícola El Paraíso","cat":"granja","muni":"Fusagasugá","tel":"+573153358091","dir":"Fusagasugá","lat":4.33061,"lng":-74.36338,"pid":"ChIJ4y_Y4AsFP44RrjWZ-AJmWrQ","prio":"alta","rat":"5.0 · 1 reseña","note":"Granja avícola vecina.","id":"p025"},{"n":"Granja Fonque SAS","cat":"granja","muni":"Fusagasugá","tel":"+573224424969","dir":"Finca El Lucero, vereda Bermejal","lat":4.34515,"lng":-74.36182,"pid":"ChIJT5mOtPsFP44R9A0nIngFcNU","prio":"media","rat":"","note":"","id":"p026"},{"n":"Granja Avícola La Fortaleza","cat":"granja","muni":"Silvania","tel":"+573124927902","dir":"Vía Fusagasugá - Sibaté","lat":4.3929,"lng":-74.32403,"pid":"ChIJgXudcwAFP44Rx6aJVaouRA4","prio":"media","rat":"5.0 · 2 reseñas","note":"","id":"p027"},{"n":"Huevos criollos La Esmeralda","cat":"granja","muni":"Fusagasugá","tel":"+573134264059","dir":"Dg. 1","lat":4.30269,"lng":-74.37666,"pid":"ChIJy4LwwjADP44RfOeGaaIoPSE","prio":"media","rat":"5.0 · 1 reseña","note":"Vende huevo criollo a domicilio: puede comprar gallinas o asesoría.","id":"p028"},{"n":"Codornices Yayatá","cat":"granja","muni":"Silvania","tel":"+573023218480","dir":"Yayatá","lat":4.37706,"lng":-74.3982,"pid":"ChIJvUoyIucPP44RBY1ngjudJcs","prio":"baja","rat":"4.8 · 5 reseñas","note":"Criadero de codorniz: asesoría sanitaria.","id":"p029"},{"n":"Brasas y Broaster J C","cat":"asadero","muni":"Silvania","tel":"+573114849115","dir":"Cl. 10 #5-31","lat":4.40359,"lng":-74.38703,"pid":"ChIJVQy36qoPP44R2Cl9jwoYd_8","prio":"alta","rat":"4.4 · 40 reseñas","note":"Según reseñas, \"el mejor pollo de Silvania\".","id":"p030"},{"n":"Croki Pollo Silvania","cat":"asadero","muni":"Silvania","tel":"+573102075802","dir":"Cl. 10 #6-04","lat":4.40417,"lng":-74.38655,"pid":"ChIJVSaN4KwFP44RyMeTySuyb5g","prio":"baja","rat":"3.0 · 2 reseñas","note":"","id":"p031"},{"n":"La Brasa de Rojas","cat":"asadero","muni":"Silvania","tel":"+573202144264","dir":"Cl. 10 #5-61","lat":4.40332,"lng":-74.38756,"pid":"ChIJqZ--froPP44RQfeVNjygGh8","prio":"baja","rat":"2.9 · 18 reseñas","note":"","id":"p032"},{"n":"Asadero Restaurante Mi Ranchito","cat":"asadero","muni":"Silvania","tel":"+573142997371","dir":"Vía Silvania - Granada","lat":4.486,"lng":-74.37386,"pid":"ChIJBeGb-MQNP44Ro4TvayPeFYY","prio":"alta","rat":"4.4 · 1.329 reseñas","note":"Restaurante de carretera de alto volumen.","id":"p033"},{"n":"Asadero Tío Mono","cat":"asadero","muni":"Silvania","tel":"","dir":"Subia, vía Silvania - Granada","lat":4.46942,"lng":-74.38411,"pid":"ChIJ9Rf5YQsOP44RpbYLt_qoBmQ","prio":"media","rat":"3.6 · 187 reseñas","note":"Sin teléfono en Google: visita en persona.","id":"p034"},{"n":"Venta de Pollo Subia","cat":"distribuidor","muni":"Silvania","tel":"","dir":"Subia, vía Silvania - Granada","lat":4.46674,"lng":-74.38372,"pid":"ChIJPxMCldEPP44RTLc5I6rH_cc","prio":"media","rat":"","note":"Sin teléfono en Google: visita en persona.","id":"p035"},{"n":"Agropecuaria San Luis","cat":"agro","muni":"Silvania","tel":"+573123212775","dir":"Silvania centro","lat":4.40348,"lng":-74.38589,"pid":"ChIJJ_VyaPIPP44RzWlJKyiOKFg","prio":"media","rat":"3.5 · 12 reseñas","note":"","id":"p036"},{"n":"Agrocentro Vida Animal","cat":"agro","muni":"Silvania","tel":"+573134993971","dir":"Cl. 9 #6-16, Centro","lat":4.40313,"lng":-74.38729,"pid":"ChIJ4fH2hhoPP44RH3ZU4ydRQpY","prio":"media","rat":"4.0 · 2 reseñas","note":"","id":"p037"},{"n":"ASAGUC - Asociación Agropecuaria Guaqueta Curubos","cat":"asociacion","muni":"Silvania","tel":"+573105553851","dir":"Finca La Perla, vereda Noruega Baja","lat":4.3828,"lng":-74.40859,"pid":"ChIJiw_yZPsbP44RzJxrRLy8Qzs","prio":"alta","rat":"","note":"Asociación campesina: socios con aves y aliada para compras públicas.","id":"p038"},{"n":"Granja Ecológica San Francisco","cat":"granja","muni":"Silvania","tel":"+573108565734","dir":"Vía Santa Rita Baja","lat":4.40871,"lng":-74.35608,"pid":"ChIJLSvYQ6oPP44R4bWs0NwxNyA","prio":"media","rat":"","note":"Granja educativa.","id":"p039"},{"n":"EcoGranja San Francisco","cat":"hotel","muni":"Silvania","tel":"+573125755037","dir":"Finca La Esperanza, Azafranal","lat":4.44461,"lng":-74.3933,"pid":"ChIJa6_glDgPP44RTlNiPSJEjqg","prio":"media","rat":"4.7 · 30 reseñas","note":"Ecoturismo: huevo de granja y gallinas para la finca.","id":"p040"},{"n":"Panadería y Pastelería Emmanuel David","cat":"panaderia","muni":"Silvania","tel":"+573117901767","dir":"Barrio El Progreso","lat":4.40213,"lng":-74.38596,"pid":"ChIJkQXNNyYPP44RqoqHg81fWfg","prio":"media","rat":"4.8 · 28 reseñas","note":"","id":"p041"},{"n":"Pastelería Turispan","cat":"panaderia","muni":"Silvania","tel":"","dir":"Subia","lat":4.46905,"lng":-74.38399,"pid":"ChIJgzm7ngwOP44RTL24nLtwP94","prio":"media","rat":"4.1 · 540 reseñas","note":"Parada de carretera muy concurrida; sin teléfono en Google.","id":"p042"},{"n":"Las Delicias - Panadería","cat":"panaderia","muni":"Silvania","tel":"+573143282329","dir":"Silvania centro","lat":4.40373,"lng":-74.387,"pid":"ChIJbadqaAAbP44Rd1AuPhdyC8w","prio":"baja","rat":"5.0 · 4 reseñas","note":"","id":"p043"},{"n":"Asadero El Sabor Chinauta","cat":"asadero","muni":"Chinauta","tel":"+573142103385","dir":"Chinauta","lat":4.31268,"lng":-74.43738,"pid":"ChIJC09HNNwdP44R3TPe5OQMuWY","prio":"media","rat":"3.5 · 12 reseñas","note":"","id":"p044"},{"n":"Asadero y Restaurante Mabel","cat":"asadero","muni":"Chinauta","tel":"","dir":"Porta Bello La Vuelta","lat":4.30293,"lng":-74.44857,"pid":"ChIJsyTeTBkdP44R1Jasd5RcIm8","prio":"media","rat":"4.5 · 26 reseñas","note":"Sin teléfono en Google.","id":"p045"},{"n":"Asados Donde William","cat":"asadero","muni":"Chinauta","tel":"+573125583151","dir":"Km 63 vía Bogotá - Girardot","lat":4.31848,"lng":-74.43026,"pid":"ChIJx0iN7lobP44RQTTpVsznYqw","prio":"alta","rat":"4.3 · 134 reseñas","note":"Sobre la vía: mucho turista los fines de semana.","id":"p046"},{"n":"Asados Donde Anita","cat":"asadero","muni":"Chinauta","tel":"+573123487648","dir":"Chinauta","lat":4.29919,"lng":-74.45279,"pid":"ChIJDZiq1WEcP44Rs56B-61vZy4","prio":"alta","rat":"4.4 · 500 reseñas","note":"","id":"p047"},{"n":"Restaurante Chinauta (vía)","cat":"restaurante","muni":"Chinauta","tel":"+573022927483","dir":"Chinauta","lat":4.30019,"lng":-74.45237,"pid":"ChIJKfO3doocP44R0NBJrOHMD8U","prio":"media","rat":"4.1 · 399 reseñas","note":"","id":"p048"},{"n":"Hotel Chinauta Real","cat":"hotel","muni":"Chinauta","tel":"+573208376798","dir":"Km 68.5 vía Bogotá - Melgar","lat":4.29002,"lng":-74.46568,"pid":"ChIJz6JQG0UcP44RbrXMj0fxNqQ","prio":"alta","rat":"4.3 · 1.725 reseñas","note":"Hotel grande con restaurante.","id":"p049"},{"n":"Ecoparque Chinauta","cat":"hotel","muni":"Chinauta","tel":"+573168326873","dir":"Chinauta","lat":4.28461,"lng":-74.472,"pid":"ChIJ5WxG5EgcP44Rk9ftXbDA2Sg","prio":"alta","rat":"4.2 · 3.127 reseñas","note":"Parque-hotel de alto flujo.","id":"p050"},{"n":"Hotel Barcelona - Chinauta","cat":"hotel","muni":"Chinauta","tel":"+573103002667","dir":"Chinauta","lat":4.309,"lng":-74.44185,"pid":"ChIJd6tc34QcP44RQ9ebRIPs0vg","prio":"media","rat":"4.4 · 554 reseñas","note":"","id":"p051"},{"n":"Finca Villa Alegría","cat":"hotel","muni":"Chinauta","tel":"+573195535065","dir":"Cutucumayo","lat":4.30219,"lng":-74.44773,"pid":"ChIJR9O8W4kcP44RlEryzmUmjX4","prio":"media","rat":"4.3 · 303 reseñas","note":"","id":"p052"},{"n":"Finca San Jorge Shaloom","cat":"hotel","muni":"Chinauta","tel":"+573134369614","dir":"Chinauta","lat":4.30235,"lng":-74.44731,"pid":"ChIJkwnPTokcP44RDXraNmgDwYw","prio":"baja","rat":"4.3 · 32 reseñas","note":"","id":"p053"},{"n":"Asadero Doña Gallina","cat":"asadero","muni":"Arbeláez","tel":"+573103360964","dir":"Dg. 7 #11A-39","lat":4.27186,"lng":-74.41845,"pid":"ChIJc3oYZSIFP44R4qqgN8PZCnM","prio":"media","rat":"4.2 · 9 reseñas","note":"","id":"p054"},{"n":"Asadero El Fogón del Triángulo","cat":"asadero","muni":"Arbeláez","tel":"+573144506914","dir":"Cl. 7 #10-2","lat":4.27183,"lng":-74.41733,"pid":"ChIJobAcqCgdP44RyJ8DqaONwjs","prio":"alta","rat":"4.2 · 138 reseñas","note":"","id":"p055"},{"n":"Deli Pollo","cat":"asadero","muni":"Arbeláez","tel":"+573134595868","dir":"Cra. 8 #4-05","lat":4.27124,"lng":-74.41556,"pid":"ChIJdUvsI6wdP44RJBpJVzbgHTU","prio":"baja","rat":"3.5 · 2 reseñas","note":"","id":"p056"},{"n":"Agropecuaria El Finquero del Sumapaz","cat":"agro","muni":"Arbeláez","tel":"+573118729077","dir":"Cra. 7 #4-37","lat":4.27187,"lng":-74.41534,"pid":"ChIJPxLTzygdP44RC4xW1sWQOys","prio":"media","rat":"","note":"","id":"p057"},{"n":"Central de Negocios Agropecuarios SAS","cat":"agro","muni":"Arbeláez","tel":"+573132639422","dir":"Cra. 8 #8-39","lat":4.27323,"lng":-74.41676,"pid":"ChIJA0cYf9IdP44R3GLVFOPqqy8","prio":"media","rat":"4.0 · 2 reseñas","note":"","id":"p058"},{"n":"Agropecuaria La Ceiba","cat":"agro","muni":"Arbeláez","tel":"","dir":"Cl. 6 #7-10","lat":4.27241,"lng":-74.41574,"pid":"ChIJ63LPJwgdP44RgnmJsH_MDFY","prio":"baja","rat":"5.0 · 1 reseña","note":"Veterinaria: posible aliada.","id":"p059"},{"n":"Pandi Gourmet","cat":"restaurante","muni":"Pandi","tel":"+573114422652","dir":"Cra. 3 #3-39","lat":4.19114,"lng":-74.48664,"pid":"ChIJK7SWGHHjPo4R2TGvamZKgLk","prio":"media","rat":"4.8 · 130 reseñas","note":"","id":"p060"},{"n":"Estadero El Trapiche","cat":"restaurante","muni":"Pandi","tel":"+573112945361","dir":"Pandi","lat":4.2006,"lng":-74.46961,"pid":"ChIJsWo3_s7jPo4RjmUkB8mkABA","prio":"baja","rat":"4.6 · 62 reseñas","note":"","id":"p061"},{"n":"Asadero Las Sombrillas","cat":"asadero","muni":"Pandi","tel":"+573224774970","dir":"Cl. 3 #4-12","lat":4.19102,"lng":-74.48708,"pid":"ChIJ9RhXIgDjPo4R-OLWLuhx_u8","prio":"baja","rat":"5.0 · 2 reseñas","note":"","id":"p062"},{"n":"Restaurante El Mirador","cat":"restaurante","muni":"Tibacuy","tel":"+573103103451","dir":"Cumaca","lat":4.32993,"lng":-74.46338,"pid":"ChIJCyueOu8bP44RUtGfWtB55bE","prio":"baja","rat":"4.5 · 40 reseñas","note":"","id":"p063"},{"n":"Agroquímicos Oriente Pasca","cat":"agro","muni":"Pasca","tel":"+573176667595","dir":"Cl. 7 #5-18","lat":4.30885,"lng":-74.29984,"pid":"ChIJU7q4-oMBP44RKyBWgdKAgVU","prio":"baja","rat":"3.0 · 2 reseñas","note":"Misma empresa que la sede de Fusa.","id":"p064"},{"n":"Exi Campo Pasca","cat":"agro","muni":"Pasca","tel":"+573178051206","dir":"Tv. 6 #3-44","lat":4.30807,"lng":-74.30122,"pid":"ChIJmdlg0lgBP44ROUWTH1AwcdA","prio":"baja","rat":"5.0 · 1 reseña","note":"","id":"p065"},{"n":"Incubadora Los Cambulos","cat":"granja","muni":"Ricaurte","tel":"","dir":"Vereda Llano del Pozo","lat":4.28687,"lng":-74.72928,"pid":"ChIJTwDfHfQnP44RKevDAy5qWVQ","prio":"baja","rat":"4.0 · 12 reseñas","note":"Proveedor de pollito de un día; contacto útil.","id":"p066"}];
+PROSPECTS.push(...[{"n":"Incubadora Internacional de Aves Ltda","cat":"repro","muni":"Fusagasugá","tel":"+573138790536","dir":"Fusagasugá (directorio empresarial)","lat":4.3367,"lng":-74.3638,"pid":"","prio":"alta","rat":"","note":"Teléfono de directorio empresarial, no de Google: confírmalo.","id":"p067"},{"n":"Karioco SAS (granja de reproductoras)","cat":"repro","muni":"Fusagasugá","tel":"","dir":"Corregimiento La Aguadita","lat":4.3929,"lng":-74.324,"pid":"","prio":"alta","rat":"","note":"Granja de reproductoras citada en un trabajo de la U. de Cundinamarca. Sin teléfono público: busca el contacto por LinkedIn o en la portería.","id":"p068"},{"n":"Granja de reproductoras Shejina","cat":"repro","muni":"Fusagasugá","tel":"","dir":"Fusagasugá","lat":4.3367,"lng":-74.3638,"pid":"","prio":"media","rat":"","note":"Aparece en una pasantía de la U. de Cundinamarca. Sin teléfono público.","id":"p069"},{"n":"Incubacol (reproductoras y abuelas en Sumapaz)","cat":"repro","muni":"Sumapaz","tel":"","dir":"Granjas en la región de Sumapaz","lat":4.3367,"lng":-74.3638,"pid":"","prio":"media","rat":"","note":"Empresa de genética con granjas de reproductoras en Sumapaz. Contacto por la oficina principal o LinkedIn.","id":"p070"}]);
 const KEY="julitas-hq-v1";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -397,10 +500,11 @@ const parseQuests=t=>t.split("\n").map(l=>l.trim()).filter(Boolean).map((l,i)=>{
 
 function fresh(){return{name:"Juli",pin:"",xp:0,karma:60,season:"baja",goal:20,site:"",questsTxt:DEFAULT_QUESTS,
   daily:{date:today(),done:[]},feedDay:{date:today(),done:[]},streak:0,bestStreak:0,streakDay:null,lastOpen:today(),
-  feedKg:0,feedDaily:0,water:100,waterDate:null,eggs:[],lotes:[],clients:[],sales:[],log:[],ach:[],
+  feedKg:0,feedDaily:0,water:100,waterDate:null,eggs:[],lotes:[],clients:[],sales:[],log:[],ach:[],pros:{},red:[],deals:[],
   stats:{vaxOnTime:0,vaxTotal:0,fullFeedDays:0}}}
 let S;
 try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"null")||{})}catch(e){S=fresh()}
+S.pros=S.pros||{};S.red=S.red||[];S.deals=S.deals||[];
 S.stats=Object.assign({vaxOnTime:0,vaxTotal:0,fullFeedDays:0},S.stats);
 S.lotes.forEach(l=>{if(l.age0==null)l.age0=1;if(!l.code)l.code="LOT-"+String(S.lotes.indexOf(l)+1).padStart(3,"0")});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("No se pudo guardar en este navegador")}};
@@ -599,7 +703,7 @@ function render(){
   const soon=vaxList().filter(x=>x.d<=3).slice(0,6);
   $("#alertSec").style.display=soon.length?"block":"none";
   $("#alerts").innerHTML=soon.map(x=>`<div class="row"><div><b>${esc(x.v.name)}</b><small>${esc(x.l.name)} · día ${x.v.day}</small></div><div class="row__a"><span class="badge ${x.d<0?"bad":x.d===0?"warn":"n"}">${x.d<0?`atrasada ${-x.d}d`:x.d===0?"hoy":`en ${x.d}d`}</span><button class="btn btn--sm btn--g" data-vx="${x.l.id}|${x.v.id}">Aplicada</button></div></div>`).join("");
-  renderAves();renderClients();renderSales();renderAch();
+  renderAves();renderClients();renderPros();renderRed();renderSales();renderCalc();renderAch();
 }
 let cat="engorde";
 function ring(p,color){const r=32,c=2*Math.PI*r,v=Math.max(0,Math.min(1,p));return`<svg viewBox="0 0 78 78"><circle cx="39" cy="39" r="${r}" fill="none" stroke="#ECE7DC" stroke-width="7"/><circle cx="39" cy="39" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-v)}" style="transition:stroke-dashoffset .8s"/></svg>`}
@@ -630,6 +734,50 @@ function renderAves(){
   $("#closedWrap").innerHTML=cl.length?`<div class="sec__h" style="margin-top:18px"><h2 style="font-size:16px">Cerrados</h2></div><div class="card" style="padding-block:4px">${cl.map(l=>`<div class="row"><div><b>${esc(l.name)}</b><small>${l.code} · ${num(l.qty)} aves · ${mortPct(l).toFixed(1)}% mortalidad · ${l.closedDate||""}</small></div></div>`).join("")}</div>`:"";
 }
 function waLink(p,m){p=String(p||"").replace(/\D/g,"");if(p.length===10)p="57"+p;return`https://wa.me/${p}?text=${encodeURIComponent(m)}`}
+let cview="pros",pf={muni:"Todos",cat:"todas"};
+const isCel=t=>/^\+573\d{9}$/.test(t||"");
+const telFmt=t=>t?t.replace(/^\+57/,"").replace(/(\d{3})(\d{3})(\d{4})/,"$1 $2 $3"):"";
+function mapsLink(p){return`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.n+" "+p.muni)}${p.pid?"&query_place_id="+p.pid:""}`}
+function renderPros(){
+  const st=id=>(S.pros[id]||{}).st||0;
+  const c=[0,1,2,3].map(k=>PROSPECTS.filter(p=>st(p.id)===k).length);
+  $("#funnel").innerHTML=[["Por contactar",c[0]],["Contactados",c[1]],["Interesados",c[2]],["Clientes",c[3]]].map(([t,n])=>`<div><b>${n}</b><span>${t}</span></div>`).join("");
+  const munis=["Todos",...new Set(PROSPECTS.map(p=>p.muni))];
+  $("#prosMuni").innerHTML=munis.map(m=>`<button class="chip ${pf.muni===m?"on":""}" data-pmuni="${esc(m)}">${esc(m)} <span style="opacity:.6">${m==="Todos"?PROSPECTS.length:PROSPECTS.filter(p=>p.muni===m).length}</span></button>`).join("");
+  $("#prosCat").innerHTML=[["todas","Todos los tipos"],...Object.entries(CAT_N)].map(([k,v])=>`<button class="chip ${pf.cat===k?"on":""}" data-pcat="${k}">${v}</button>`).join("");
+  const q=($("#pSearch").value||"").toLowerCase(),pr={alta:0,media:1,baja:2};
+  const list=PROSPECTS.filter(p=>(pf.muni==="Todos"||p.muni===pf.muni)&&(pf.cat==="todas"||p.cat===pf.cat)&&(p.n+" "+p.dir).toLowerCase().includes(q))
+    .sort((a,b)=>((st(a.id)===4)-(st(b.id)===4))||(pr[a.prio]-pr[b.prio]));
+  $("#pros").innerHTML=list.length?list.map(p=>{const s0=S.pros[p.id]||{},k=s0.st||0;
+    return`<div class="pc st${k}"><div class="pc__h"><div><b>${esc(p.n)}</b><small>${CAT_N[p.cat]} · ${esc(p.muni)}${p.rat?" · ★ "+esc(p.rat):""}</small><small>${esc(p.dir)}${p.tel?" · "+telFmt(p.tel):""}</small></div><span class="prio ${p.prio}">${p.prio}</span></div>
+    <div class="offer"><em>Qué ofrecerle</em>${esc(OFFER[p.cat])}</div>
+    ${p.note?`<p class="why">${esc(p.note)}</p>`:""}${s0.note?`<p class="why" style="color:var(--ink)">Nota: ${esc(s0.note)}</p>`:""}
+    <div class="acts">${p.tel?`<a class="btn btn--sm" href="tel:${p.tel}">Llamar</a>`:""}${isCel(p.tel)?`<a class="btn btn--sm btn--g" target="_blank" rel="noopener" href="${waLink(p.tel,WA_MSG[p.cat](p.n)+(S.site?"\n\n"+S.site:""))}">WhatsApp</a>`:""}<a class="btn btn--sm" target="_blank" rel="noopener" href="${mapsLink(p)}">Cómo llegar</a><button class="btn btn--sm" data-pnote="${p.id}">Nota</button>
+    <select data-pst="${p.id}" aria-label="Estado">${PST.map((t,i)=>`<option value="${i}" ${i===k?"selected":""}>${t}</option>`).join("")}</select></div></div>`}).join("")
+    :`<div class="card empty">Nada con esos filtros.</div>`;
+}
+function setProsState(id,k,el){
+  const p=PROSPECTS.find(x=>x.id===id),s0=S.pros[id]||(S.pros[id]={st:0,max:0});
+  s0.st=k;s0.date=today();const prev=s0.max||0;
+  if(k>prev&&k<=3){s0.max=k;
+    if(k===3&&!S.clients.some(c=>c.pros===id))S.clients.unshift({id:uid(),pros:id,name:p.n,phone:p.tel,town:p.muni,notes:CAT_N[p.cat],created:today()});
+    const xp=[0,10,15,30][k],ka=[0,1,1,3][k];
+    return reward(xp+(k===3&&prev<3?0:0),ka,`${["","Contactaste a","Interesado:","Nuevo cliente:"][k]} ${p.n}`,el)}
+  save();render();
+}
+const DST=["Propuesta","Comisión acordada","Negocio cerrado","Comisión cobrada"];
+const comOf=d=>Math.round((+d.valor||0)*(+d.pct||0)/100);
+function renderRed(){
+  const cob=S.deals.filter(d=>d.st===3).reduce((a,d)=>a+comOf(d),0),pend=S.deals.filter(d=>d.st===2).reduce((a,d)=>a+comOf(d),0);
+  $("#redStats").innerHTML=[[cop(cob),"Comisiones cobradas"],[cop(pend),"Por cobrar"],[S.deals.filter(d=>d.st<2).length,"En conversación"]].map(([n,t])=>`<div><b style="font-size:16px">${n}</b><span>${t}</span></div>`).join("");
+  $("#deals").innerHTML=S.deals.length?S.deals.map(d=>`<div class="row" style="flex-wrap:wrap"><div style="flex:1;min-width:0"><b>${esc(d.a)} → ${esc(d.b)}</b><small>${esc(d.prod)} · ${cop(d.valor)} · ${d.pct}% = <b style="color:var(--leaf)">${cop(comOf(d))}</b></small></div><div class="row__a"><select data-dst="${d.id}" aria-label="Estado" style="background:var(--bg);border:0;border-radius:11px;padding:8px;font-weight:800;font-size:12px">${DST.map((t,i)=>`<option value="${i}" ${i===d.st?"selected":""}>${t}</option>`).join("")}</select><button class="btn btn--sm" data-deld="${d.id}" aria-label="Borrar">×</button></div></div>`).join("")
+    :`<p class="empty">Cuando presentes a dos contactos para un negocio, regístralo aquí con tu comisión.</p>`;
+  $("#red").innerHTML=S.red.length?S.red.map(c=>`<div class="row"><div><b>${esc(c.name)}</b><small>${esc(c.rol)}${c.ofrece?" · Tiene: "+esc(c.ofrece):""}${c.busca?" · Busca: "+esc(c.busca):""}</small></div><div class="row__a">${c.phone?`<a class="btn btn--sm btn--g" target="_blank" rel="noopener" href="${waLink(c.phone,"Hola "+c.name.split(" ")[0])}">WA</a>`:""}<button class="btn btn--sm" data-delr="${c.id}" aria-label="Borrar">×</button></div></div>`).join("")
+    :`<p class="empty">Anota aquí a la gente que ya conoces: granjas, compradores, proveedores, veterinarios. Cada contacto da +8 XP.</p>`;
+}
+function setDeal(id,k,el){const d=S.deals.find(x=>x.id===id);if(!d)return;const prev=d.max||0;d.st=k;
+  if(k>prev){d.max=k;return reward([0,5,15,25][k],k===3?2:1,`${DST[k]}: ${d.a} → ${d.b}${k===3?" ("+cop(comOf(d))+")":""}`,el)}
+  save();render()}
 function renderClients(){
   const q=($("#cSearch").value||"").toLowerCase(),list=S.clients.filter(c=>(c.name+" "+c.town).toLowerCase().includes(q));
   const site=S.site||location.origin+location.pathname.replace(/admin\.html$/,"");
@@ -657,9 +805,32 @@ function renderAch(){
   $("#log").innerHTML=S.log.slice(0,15).map(l=>`<div class="row"><div><b style="font-weight:600">${esc(l.text)}</b><small>${new Date(l.t).toLocaleString("es-CO",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</small></div>${l.xp||l.karma?`<span class="badge">${l.xp?"+"+l.xp+" XP":""}${l.karma?` ${l.karma>0?"+":""}${l.karma}K`:""}</span>`:""}</div>`).join("")||'<p class="empty">Aquí queda la historia de la granja.</p>';
 }
 
+
+/* ---------- calculadora ---------- */
+const CALC_DEF={com:{valor:2000000,pct:5,negocios:4},serv:{aves:800,tarifa:150,jornadas:8,transporte:30000,ayudante:60000},
+  huevo:{gallinas:100,postura:85,gramos:115,precioAlim:2200,otrosMes:150000,precioCubeta:16000},
+  engorde:{aves:200,pollito:2600,kgAlim:3.8,precioAlim:2300,mort:5,otros:900,peso:2.2,precioKg:6500}};
+const CALC_F={com:[["valor","Valor promedio del negocio ($)"],["pct","Tu comisión (%)"],["negocios","Negocios cerrados al mes"]],serv:[["aves","Aves atendidas por jornada"],["tarifa","Tarifa por ave ($)"],["jornadas","Jornadas al mes"],["transporte","Transporte por jornada ($)"],["ayudante","Ayudante por jornada ($)"]],
+  huevo:[["gallinas","Gallinas en postura"],["postura","Postura (%)"],["gramos","Alimento por ave al día (g)"],["precioAlim","Precio del alimento ($/kg)"],["otrosMes","Otros costos al mes ($)"],["precioCubeta","Precio de venta por cubeta ($)"]],
+  engorde:[["aves","Aves que entran"],["pollito","Pollito de un día ($)"],["kgAlim","Alimento por ave (kg)"],["precioAlim","Precio del alimento ($/kg)"],["mort","Mortalidad (%)"],["otros","Otros costos por ave ($)"],["peso","Peso de venta (kg)"],["precioKg","Precio de venta ($/kg en pie)"]]};
+function calcState(){S.calc=S.calc||{};S.calc.tab=S.calc.tab||"serv";for(const k in CALC_DEF)S.calc[k]=Object.assign({},CALC_DEF[k],S.calc[k]);return S.calc}
+function renderCalc(full=true){
+  const c=calcState(),t=c.tab,v=c[t];
+  $$("#calcSeg button").forEach(b=>b.classList.toggle("on",b.dataset.ct===t));
+  if(full)$("#calcIn").innerHTML=CALC_F[t].map(([k,l])=>`<div class="f"><label for="ci-${k}">${l}</label><input id="ci-${k}" data-ck="${k}" type="number" inputmode="decimal" min="0" step="any" value="${v[k]}"></div>`).join("");
+  const kv=(l,x,cls="")=>`<div class="kv ${cls}"><span>${l}</span><b>${x}</b></div>`;let h="";
+  if(t==="serv"){const ing=v.aves*v.tarifa*v.jornadas,cos=(v.transporte+v.ayudante)*v.jornadas,u=ing-cos;
+    h=kv("Ingreso por jornada",cop(v.aves*v.tarifa))+kv("Costo por jornada",cop(v.transporte+v.ayudante))+kv("Ingreso al mes",cop(ing))+kv("Te queda al mes",`<span class="${u>=0?"pos":"neg"}">${cop(u)}</span>`,"big")}
+  if(t==="com"){const c1=v.valor*v.pct/100;h=kv("Comisión por negocio",cop(c1))+kv("Te queda al mes",`<span class="pos">${cop(c1*v.negocios)}</span>`,"big")}
+  if(t==="huevo"){const cub=v.gallinas*v.postura/100,alim=v.gallinas*v.gramos/1000*30*v.precioAlim,cos=alim+v.otrosMes,ing=cub*v.precioCubeta,u=ing-cos;
+    h=kv("Cubetas al mes",num(cub))+kv("Alimento al mes",cop(alim))+kv("Costo por cubeta",cub?cop(cos/cub):"—")+kv("Ingreso al mes",cop(ing))+kv("Te queda al mes",`<span class="${u>=0?"pos":"neg"}">${cop(u)}</span>`,"big")+`<p class="hint2" style="font-size:12px;color:var(--muted);font-weight:600">No incluye el costo de comprar o levantar la gallina.</p>`}
+  if(t==="engorde"){const vivos=v.aves*(1-v.mort/100),kg=vivos*v.peso,cos=v.aves*(v.pollito+v.otros+v.kgAlim*v.precioAlim),ing=kg*v.precioKg,u=ing-cos;
+    h=kv("Aves que salen",num(vivos))+kv("Costo del lote",cop(cos))+kv("Precio mínimo para no perder",kg?cop(cos/kg)+"/kg":"—")+kv("Ingreso del lote",cop(ing))+kv("Te queda por lote",`<span class="${u>=0?"pos":"neg"}">${cop(u)}</span>`,"big")+kv("Margen",ing?Math.round(u/ing*100)+"%":"—")}
+  $("#calcOut").innerHTML=h;
+}
 /* ---------- diálogo genérico ---------- */
-function ask(t,p,val,input=true,ok="Guardar"){return new Promise(res=>{const d=$("#dAsk");$("#askT").textContent=t;$("#askP").textContent=p||"";$("#askF").style.display=input?"block":"none";$("#askI").value=val??"";$("#askOk").textContent=ok;
-  d.returnValue="";d.showModal();if(input)setTimeout(()=>$("#askI").focus(),50);d.addEventListener("close",()=>res(d.returnValue==="ok"?(input?parseFloat($("#askI").value):true):null),{once:true})})}
+function ask(t,p,val,input=true,ok="Guardar",kind="number"){return new Promise(res=>{const d=$("#dAsk");$("#askI").type=kind;$("#askI").inputMode=kind==="number"?"decimal":"text";$("#askT").textContent=t;$("#askP").textContent=p||"";$("#askF").style.display=input?"block":"none";$("#askI").value=val??"";$("#askOk").textContent=ok;
+  d.returnValue="";d.showModal();if(input)setTimeout(()=>$("#askI").focus(),50);d.addEventListener("close",()=>res(d.returnValue==="ok"?(input?(kind==="number"?parseFloat($("#askI").value):$("#askI").value):true):null),{once:true})})}
 
 /* ---------- acciones ---------- */
 function doVax(lid,vid,el){const l=S.lotes.find(x=>x.id===lid),v=l.plan.find(x=>x.id===vid),late=diffDays(dueOf(l,v),today());
@@ -668,6 +839,7 @@ function doVax(lid,vid,el){const l=S.lotes.find(x=>x.id===lid),v=l.plan.find(x=>
 function openDlg(id,type){const d=$("#"+id),f=d.querySelector("form");f.reset();
   if(id==="dLote"){f.date.value=today();f.type.value=type||cat;$("#planTxt").value=TEMPLATES[f.type.value]}
   if(id==="dSale"){f.date.value=today();$("#saleClient").innerHTML=`<option value="">Cliente de paso</option>`+S.clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");$("#saleProduct").innerHTML=PRODUCTS.map(p=>`<option>${p}</option>`).join("")}
+  if(id==="dDeal")$("#dlNames").innerHTML=[...new Set([...S.red.map(c=>c.name),...S.clients.map(c=>c.name),...PROSPECTS.map(p=>p.n)])].map(n=>`<option value="${esc(n)}">`).join("");
   d.showModal()}
 function goTab(t){$$(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));$$(".view").forEach(v=>v.classList.toggle("on",v.dataset.view===t));scrollTo({top:0,behavior:"smooth"})}
 
@@ -687,6 +859,13 @@ document.addEventListener("click",async e=>{
     if(S.feedDay.done.length===3)S.stats.fullFeedDays++;
     return reward(late?5:12,late?0:2,`Ración ${FEEDS[i].t} servida${late?" (tarde)":""}`,b)}
   if(D.cat){cat=D.cat;return renderAves()}
+  if(D.ct){calcState().tab=D.ct;save();return renderCalc()}
+  if(D.cs){cview=D.cs;$$("#cSeg button").forEach(x=>x.classList.toggle("on",x===b));$("#prosWrap").hidden=cview!=="pros";$("#misWrap").hidden=cview!=="mis";$("#redWrap").hidden=cview!=="red";return}
+  if(D.deld){if(await ask("¿Borrar esta conexión?","",null,false,"Borrar")){S.deals=S.deals.filter(x=>x.id!==D.deld);save();render()}return}
+  if(D.delr){if(await ask("¿Borrar este contacto?","",null,false,"Borrar")){S.red=S.red.filter(x=>x.id!==D.delr);save();render()}return}
+  if(D.pmuni){pf.muni=D.pmuni;return renderPros()}
+  if(D.pcat){pf.cat=D.pcat;return renderPros()}
+  if(D.pnote){const s0=S.pros[D.pnote]||(S.pros[D.pnote]={st:0,max:0});const t=await ask("Nota del prospecto","Ej: hablar con el administrador el lunes",s0.note||"",true,"Guardar","text");if(t==null)return;s0.note=String(t).trim();save();return renderPros()}
   if(D.toggle){$("#l-"+D.toggle).classList.toggle("open");return}
   if(D.goaves){cat=D.goaves;renderAves();return goTab("galpones")}
   if(D.newlote)return openDlg("dLote",D.newlote);
@@ -708,6 +887,9 @@ document.addEventListener("click",async e=>{
   if(D.open)return openDlg(D.open);
 });
 $("#cSearch").addEventListener("input",renderClients);
+$("#pSearch").addEventListener("input",renderPros);
+$("#calcIn").addEventListener("input",e=>{const k=e.target.dataset.ck;if(!k)return;const c=calcState();c[c.tab][k]=Math.max(0,parseFloat(e.target.value)||0);save();renderCalc(false)});
+document.addEventListener("change",e=>{const el=e.target.closest("[data-pst]");if(el)return setProsState(el.dataset.pst,+el.value,el);const dl=e.target.closest("[data-dst]");if(dl)setDeal(dl.dataset.dst,+dl.value,dl)});
 $("#loteType").addEventListener("change",e=>$("#planTxt").value=TEMPLATES[e.target.value]);
 $("#dLote").addEventListener("close",function(){if(this.returnValue!=="ok")return;const f=$("#fLote");
   const a0=Math.max(1,+f.age0.value||1);
@@ -717,6 +899,10 @@ $("#dLote").addEventListener("close",function(){if(this.returnValue!=="ok")retur
   cat=f.type.value;reward(30,2,"Nuevo lote: "+f.name.value.trim());goTab("galpones")});
 $("#dClient").addEventListener("close",function(){if(this.returnValue!=="ok")return;const f=$("#fClient");
   S.clients.unshift({id:uid(),name:f.name.value.trim(),phone:f.phone.value.trim(),town:f.town.value.trim(),notes:f.notes.value.trim(),created:today()});reward(15,1,"Nuevo cliente: "+f.name.value.trim())});
+$("#dRed").addEventListener("close",function(){if(this.returnValue!=="ok")return;const f=$("#fRed");
+  S.red.unshift({id:uid(),name:f.name.value.trim(),phone:f.phone.value.trim(),rol:f.rol.value,ofrece:f.ofrece.value.trim(),busca:f.busca.value.trim()});reward(8,1,"Nuevo contacto en tu red: "+f.name.value.trim())});
+$("#dDeal").addEventListener("close",function(){if(this.returnValue!=="ok")return;const f=$("#fDeal");
+  S.deals.unshift({id:uid(),a:f.a.value.trim(),b:f.b.value.trim(),prod:f.prod.value.trim(),valor:+f.valor.value,pct:+f.pct.value,st:0,max:0,date:today()});reward(10,1,`Conexión propuesta: ${f.a.value.trim()} → ${f.b.value.trim()}`)});
 $("#dSale").addEventListener("close",function(){if(this.returnValue!=="ok")return;const f=$("#fSale");
   const s={id:uid(),clientId:f.client.value,product:f.product.value,qty:+f.qty.value,total:+f.total.value,status:f.status.value,date:f.date.value};S.sales.push(s);
   const bonus=Math.min(30,Math.floor(s.total/100000)*2);reward(s.status==="pagado"?20+bonus:10,s.status==="pagado"?2:1,(s.status==="pagado"?"Venta: ":"Reserva: ")+`${s.product} × ${s.qty}`)});

@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"Julitas Farm","description":"Pollo de engorde, pollitas para postura, gallinas ponedoras y huevo de granja.","areaServed":"Fusagasugá, Cundinamarca, Colombia","address":{"@type":"PostalAddress","addressLocality":"Fusagasugá","addressRegion":"Cundinamarca","addressCountry":"CO"}}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Julitas Farm","description":"Pollo de engorde, pollitas para postura, gallinas ponedoras, huevo de granja y servicios técnicos avícolas: vacunación y corte de espuelas.","areaServed":"Fusagasugá, Cundinamarca, Colombia","address":{"@type":"PostalAddress","addressLocality":"Fusagasugá","addressRegion":"Cundinamarca","addressCountry":"CO"}}
 </script>
 <style>
 :root{
@@ -46,10 +46,21 @@ img{max-width:100%;display:block}
 @media(max-width:760px){.nav ul{display:none}}
 
 /* HERO */
-.hero{position:relative;min-height:100svh;background:var(--ink);color:var(--cream);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero{position:relative;height:260svh;background:var(--ink);color:var(--cream)}
+.hero.no3d{height:auto}
+.hero__sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero.no3d .hero__sticky{position:relative}
+.hero__content.hero__b{position:absolute;left:0;right:0;bottom:0;opacity:0}
+.hero.no3d .hero__b,.hero.no3d .hero__hint{display:none}
+.hero__h2{font-family:var(--serif);font-weight:350;font-size:clamp(44px,8vw,128px);line-height:.92;letter-spacing:-.04em;max-width:11ch}
+.hero__h2 em{font-style:italic;font-weight:300;color:var(--yolk)}
+.hero__hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,237,226,.55);display:flex;flex-direction:column;align-items:center;gap:8px;white-space:nowrap}
+.hero__hint i{width:1px;height:34px;background:linear-gradient(var(--yolk),transparent);animation:hint 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes hint{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media(max-width:760px){.hero__hint{display:none}}
 #egg{position:absolute;inset:0;width:100%;height:100%}
 .hero__grain{position:absolute;inset:0;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero__content{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,8vh,90px);pointer-events:none}
+.hero__content{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,8vh,90px);pointer-events:none;will-change:opacity,transform}
 .hero__content a{pointer-events:auto}
 .hero h1{font-family:var(--serif);font-weight:350;font-size:clamp(54px,11vw,176px);line-height:.88;letter-spacing:-.045em}
 .hero h1 em{font-style:italic;font-weight:300;color:var(--yolk)}
@@ -74,8 +85,12 @@ img{max-width:100%;display:block}
 .about__grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,100px);align-items:start}
 .portrait{position:relative;aspect-ratio:4/5;border-radius:220px 220px 18px 18px;overflow:hidden;background:var(--field)}
 .portrait img{width:100%;height:100%;object-fit:cover}
-.portrait__fallback{position:absolute;inset:0;display:grid;place-items:center;color:var(--cream);font-family:var(--serif);font-size:clamp(80px,12vw,160px);font-style:italic;font-weight:300}
-.portrait__tag{position:absolute;left:16px;bottom:16px;background:var(--paper);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:600}
+.portrait img{position:relative;z-index:2}
+.portrait__art{position:absolute;inset:-6% 0 0 0;width:100%;height:112%}
+.portrait__art .pk{animation:peck 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.portrait__art .chk>g:nth-child(2) .pk{animation-delay:.8s}.portrait__art .chk>g:nth-child(3) .pk{animation-delay:1.5s}
+@keyframes peck{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(14deg)}90%{transform:rotate(-4deg)}}
+.portrait__tag{position:absolute;z-index:3;left:16px;bottom:16px;background:var(--paper);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:600}
 .about h2{font-family:var(--serif);font-weight:350;font-size:clamp(36px,5.2vw,78px);line-height:1;letter-spacing:-.03em;margin:18px 0 28px}
 .about h2 em{color:var(--field)}
 .about p{max-width:620px;color:var(--ink-2);margin-bottom:18px;font-size:18px}
@@ -91,7 +106,7 @@ img{max-width:100%;display:block}
 .catalog h2{font-family:var(--serif);font-weight:350;font-size:clamp(44px,7vw,110px);line-height:.92;letter-spacing:-.04em}
 .catalog h2 em{color:var(--yolk)}
 .catalog__head p{max-width:380px;color:rgba(243,237,226,.7)}
-.prod{display:grid;grid-template-columns:70px 1.3fr 1.6fr auto;gap:24px;align-items:center;padding:30px 0;border-top:1px solid rgba(243,237,226,.16);position:relative;transition:padding .4s}
+.prod{display:grid;grid-template-columns:36px 104px 1.3fr 1.5fr auto;gap:24px;align-items:center;padding:30px 0;border-top:1px solid rgba(243,237,226,.16);position:relative;transition:padding .4s}
 .prod:last-child{border-bottom:1px solid rgba(243,237,226,.16)}
 .prod__n{font-family:var(--serif);font-style:italic;color:var(--yolk);font-size:22px}
 .prod h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,48px);letter-spacing:-.02em;line-height:1}
@@ -102,7 +117,13 @@ img{max-width:100%;display:block}
 .prod:hover .btn{background:var(--yolk);color:var(--ink);border-color:var(--yolk)}
 .prod::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--yolk);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .prod:hover::before{transform:scaleX(1)}
-@media(max-width:900px){.prod{grid-template-columns:44px 1fr;row-gap:16px}.prod ul,.prod .btn{grid-column:2}.prod .btn{justify-self:start}}
+.ill{width:104px;height:104px;border-radius:26px;background:#23211c;display:grid;place-items:center;transition:transform .5s cubic-bezier(.2,.8,.2,1),background .4s;position:relative;overflow:hidden}
+.ill::after{content:"";position:absolute;inset:auto -20% -55% -20%;height:80%;background:radial-gradient(closest-side,rgba(232,163,61,.35),transparent);transition:opacity .4s;opacity:.5}
+.ill svg{width:76%;height:76%;position:relative;z-index:1;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.prod:hover .ill{transform:rotate(-4deg) scale(1.05);background:#2c2922}.prod:hover .ill svg{transform:translateY(-4px) scale(1.06)}.prod:hover .ill::after{opacity:1}
+.prod.in .ill svg{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@media(max-width:900px){.prod{grid-template-columns:76px 1fr;row-gap:14px;column-gap:16px;align-items:start}.prod__n{display:none}.ill{width:76px;height:76px;border-radius:20px;grid-row:span 3}.prod ul,.prod .btn{grid-column:2}.prod .btn{justify-self:start}}
 
 /* CYCLE (pinned horizontal) */
 .cycle{background:var(--cream);overflow:hidden}
@@ -110,8 +131,10 @@ img{max-width:100%;display:block}
 .cycle__intro{padding-inline:var(--pad);margin-bottom:40px}
 .cycle__intro h2{font-family:var(--serif);font-weight:350;font-size:clamp(36px,5vw,72px);letter-spacing:-.03em;line-height:1}
 .cycle__track{display:flex;gap:clamp(16px,2vw,28px);padding-inline:var(--pad);width:max-content}
-.stage{width:clamp(270px,30vw,420px);flex:none;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px;min-height:360px;display:flex;flex-direction:column}
+.stage{width:clamp(270px,30vw,420px);flex:none;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px;min-height:430px;display:flex;flex-direction:column}
 .stage--dark{background:var(--field);color:var(--cream);border-color:transparent}
+.stage__art{height:124px;margin:-6px 0 10px;display:flex;align-items:flex-end}
+.stage__art svg{height:100%;width:auto;overflow:visible}
 .stage__day{font-family:var(--serif);font-size:clamp(56px,6vw,92px);line-height:.9;letter-spacing:-.04em;font-weight:300}
 .stage__day sup{font-size:.28em;letter-spacing:0;vertical-align:top;margin-left:6px;font-family:var(--sans);font-weight:600;text-transform:uppercase}
 .stage h3{font-family:var(--serif);font-weight:500;font-size:24px;margin:auto 0 10px}
@@ -121,20 +144,47 @@ img{max-width:100%;display:block}
 .cycle__label{writing-mode:vertical-rl;transform:rotate(180deg);align-self:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--muted);flex:none;padding:0 6px}
 @media(max-width:760px){.cycle__pin{height:auto;padding-block:90px}.cycle__track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.stage{scroll-snap-align:start;width:80vw}}
 
+/* GRANJA */
+.farm{background:var(--field);color:var(--cream);padding-block:clamp(90px,12vw,160px);overflow:hidden}
+.farm__grid{display:grid;grid-template-columns:1fr minmax(0,440px);gap:clamp(30px,6vw,90px);align-items:center}
+.farm h2{font-family:var(--serif);font-weight:350;font-size:clamp(40px,5.6vw,84px);line-height:.96;letter-spacing:-.035em;margin:16px 0 30px}
+.farm h2 em{color:var(--yolk-2)}
+.zones{list-style:none}
+.zones li{border-top:1px solid rgba(243,237,226,.18);padding:16px 0;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;transition:padding .4s,opacity .4s;opacity:.55}
+.zones li:last-child{border-bottom:1px solid rgba(243,237,226,.18)}
+.zones li b{font-family:var(--serif);font-weight:500;font-size:22px}
+.zones li i{font-style:normal;font-family:var(--serif);color:var(--yolk-2);font-size:15px;padding-top:5px}
+.zones li p{grid-column:2;font-size:15px;color:rgba(243,237,226,.8);max-height:0;overflow:hidden;transition:max-height .5s}
+.zones li.on{opacity:1;padding-left:10px}.zones li.on p{max-height:90px}
+.farm__map{border-radius:28px;overflow:hidden;aspect-ratio:400/560;box-shadow:0 30px 80px rgba(0,0,0,.35);background:#8DB36B;transform:rotate(2deg)}
+.farm__map svg{width:100%;height:100%;display:block}
+.farm__map .zone{transition:opacity .5s;cursor:pointer}
+.farm__map.focus .zone{opacity:.5}.farm__map.focus .zone.sel{opacity:1}
+.ck{animation:peck2 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes peck2{0%,70%,100%{transform:translate(0,0)}78%{transform:translate(1.4px,.8px)}86%{transform:translate(-1px,.4px)}}
+.glow{animation:glow 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes glow{50%{opacity:.55;transform:scale(1.08)}}
+@media(max-width:860px){.farm__grid{grid-template-columns:1fr}.farm__map{max-width:420px;transform:none;order:-1;width:100%;margin-bottom:8px}}
+
 /* SANIDAD */
 .care{padding-block:clamp(90px,12vw,160px)}
 .care__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px)}
 .care h2{font-family:var(--serif);font-weight:350;font-size:clamp(40px,5.6vw,84px);line-height:.96;letter-spacing:-.035em;position:sticky;top:110px}
 .care h2 em{color:var(--yolk);font-style:italic}
 .pledge{padding:28px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:48px 1fr;gap:16px}
-.pledge svg{width:32px;height:32px;stroke:var(--field)}
+.pledge svg{width:38px;height:38px;stroke:var(--field);stroke-linecap:round;stroke-linejoin:round}
+.pledge svg *{stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1) .2s}
+.pledge.in svg *{stroke-dashoffset:0}
 .pledge h3{font-family:var(--serif);font-weight:500;font-size:24px;margin-bottom:6px;letter-spacing:-.01em}
 .pledge p{color:var(--ink-2)}
 @media(max-width:860px){.care__grid{grid-template-columns:1fr}.care h2{position:static}}
 
 /* RESERVA */
 .reserve{background:var(--field);color:var(--cream);padding-block:clamp(90px,12vw,160px);position:relative;overflow:hidden}
-.reserve__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.floaters i{position:absolute;display:block;width:var(--s,80px);height:calc(var(--s,80px)*1.3);border-radius:50%/60% 60% 40% 40%;border:1.5px solid rgba(244,196,107,.28);animation:floaty var(--d,14s) ease-in-out infinite;left:var(--x);top:var(--y)}
+.floaters i:nth-child(1){--x:4%;--y:12%;--s:120px;--d:16s}.floaters i:nth-child(2){--x:38%;--y:70%;--s:60px;--d:12s}.floaters i:nth-child(3){--x:46%;--y:8%;--s:44px;--d:10s}.floaters i:nth-child(4){--x:88%;--y:78%;--s:150px;--d:19s}.floaters i:nth-child(5){--x:20%;--y:84%;--s:36px;--d:11s}.floaters i:nth-child(6){--x:92%;--y:6%;--s:70px;--d:13s;background:rgba(244,196,107,.08)}
+@keyframes floaty{50%{transform:translateY(-26px) rotate(12deg)}}
+.reserve__grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:start}
 .reserve h2{font-family:var(--serif);font-weight:350;font-size:clamp(42px,6vw,96px);line-height:.92;letter-spacing:-.04em}
 .reserve h2 em{color:var(--yolk-2)}
 .reserve__lead{margin-top:24px;max-width:460px;color:rgba(243,237,226,.8)}
@@ -182,17 +232,19 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(70px,10vw,130px) 0
   <ul>
     <li><a href="#quien">Quién soy</a></li>
     <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#granja">La granja</a></li>
     <li><a href="#sanidad">Sanidad</a></li>
     <li><a href="#reserva">Reservar lote</a></li>
   </ul>
 </nav>
 
-<header class="hero">
+<header class="hero" id="hero">
+ <div class="hero__sticky">
   <canvas id="egg" aria-hidden="true"></canvas>
   <div class="hero__grain"></div>
   <div class="hero__meta">Fusagasugá · Sumapaz<br>Cundinamarca, CO<br><span data-cfg="season-label">Reservas abiertas</span></div>
-  <div class="wrap hero__content">
-    <p class="eyebrow" style="color:rgba(243,237,226,.6);margin-bottom:22px">Avicultura con criterio veterinario</p>
+  <div class="wrap hero__content" id="heroA">
+    <p class="eyebrow" style="color:rgba(243,237,226,.6);margin-bottom:22px">Avicultura con formación veterinaria</p>
     <h1>
       <span class="line"><span>Aves sanas,</span></span>
       <span class="line"><span><em>negocio</em> claro.</span></span>
@@ -205,25 +257,52 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(70px,10vw,130px) 0
       </div>
     </div>
   </div>
+  <div class="wrap hero__content hero__b" id="heroB" aria-hidden="true">
+    <p class="eyebrow" style="color:rgba(243,237,226,.6);margin-bottom:22px">Del huevo al galpón</p>
+    <p class="hero__h2">Todo empieza con un <em>buen pollito</em>.</p>
+    <div class="hero__foot"><p>Cada ave que entregamos tiene fecha de llegada, vacunas anotadas y un seguimiento que puedes pedir cuando quieras.</p></div>
+  </div>
+  <div class="hero__hint" id="heroHint"><i></i>Desliza y mira qué hay dentro</div>
+ </div>
 </header>
 
 <div class="marquee" aria-hidden="true"><div class="marquee__track">
-  <span>Pollo de engorde</span><span>Pollitas de levante</span><span>Gallinas ponedoras</span><span>Huevo de granja</span><span>Plan de vacunación</span><span>Asesoría de galpón</span>
-  <span>Pollo de engorde</span><span>Pollitas de levante</span><span>Gallinas ponedoras</span><span>Huevo de granja</span><span>Plan de vacunación</span><span>Asesoría de galpón</span>
+  <span>Pollo de engorde</span><span>Pollitas de levante</span><span>Gallinas ponedoras</span><span>Huevo de granja</span><span>Plan de vacunación</span><span>Corte de espuelas</span><span>Asesoría de galpón</span>
+  <span>Pollo de engorde</span><span>Pollitas de levante</span><span>Gallinas ponedoras</span><span>Huevo de granja</span><span>Plan de vacunación</span><span>Corte de espuelas</span><span>Asesoría de galpón</span>
 </div></div>
 
 <section class="about wrap" id="quien">
   <div class="about__grid">
     <figure class="portrait reveal">
       <img src="img/juliana.jpg" alt="Juliana en el galpón" onerror="this.remove()">
-      <div class="portrait__fallback" style="z-index:-1">J.</div>
+      <svg class="portrait__art" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D48C"/><stop offset=".55" stop-color="#F3E3BF"/><stop offset="1" stop-color="#E9DDBE"/></linearGradient></defs>
+        <rect width="400" height="500" fill="url(#sky)"/>
+        <g data-depth=".15"><circle cx="290" cy="150" r="62" fill="#F4B24A" opacity=".9"/><circle cx="290" cy="150" r="92" fill="#F4B24A" opacity=".18"/></g>
+        <g data-depth=".3"><path d="M-20 300Q80 220 190 280T420 250V520H-20z" fill="#7FA672"/></g>
+        <g data-depth=".5"><path d="M-20 340Q120 280 240 330T420 310V520H-20z" fill="#557F52"/>
+          <g transform="translate(40 268)"><rect x="0" y="22" width="190" height="52" fill="#EFE3C8"/><path d="M-10 24L95 -8 200 24z" fill="#B5533C"/><path d="M-10 24H200" stroke="#8E3F2D" stroke-width="4"/><g fill="#C9B38A"><rect x="14" y="34" width="26" height="26"/><rect x="52" y="34" width="26" height="26"/><rect x="90" y="34" width="26" height="26"/><rect x="128" y="34" width="26" height="26"/></g><rect x="164" y="34" width="18" height="40" fill="#8E5A3C"/></g></g>
+        <g data-depth=".8"><path d="M-20 400Q160 350 420 395V520H-20z" fill="#2F4A3A"/>
+          <g stroke="#1F3528" stroke-width="5" stroke-linecap="round"><path d="M10 388V430M70 380V425M130 376V422M190 375V420M250 378V424M310 384V428M370 390V432"/><path d="M0 402Q190 372 400 404" fill="none" stroke-width="3"/></g></g>
+        <g data-depth="1.1"><g transform="translate(120 340) scale(1.25)">
+          <ellipse cx="62" cy="96" rx="64" ry="8" fill="#000" opacity=".18"/>
+          <path d="M10 52c0-30 26-44 54-38l34 10c20 7 26 28 20 48-7 22-30 32-58 30C32 100 10 80 10 52z" fill="#A65A33"/>
+          <path d="M22 50c14 12 34 12 48 0" stroke="#8A4628" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="104" cy="22" r="22" fill="#B8673C"/><path d="M92 2c0-10 10-10 10 0 3-8 11-8 11 0 3-6 10-5 9 2v6H92z" fill="#C8553D"/>
+          <path d="M124 20l16 7-16 7z" fill="#E0A33A"/><circle cx="108" cy="18" r="3.6" fill="#141310"/><circle cx="109.2" cy="16.8" r="1.2" fill="#fff"/>
+          <path d="M112 40c2 8-2 12-6 12" stroke="#C8553D" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M52 96v-10M70 96v-10" stroke="#E0A33A" stroke-width="5" stroke-linecap="round"/></g></g>
+        <g data-depth="1.3" class="chk"><g transform="translate(48 432)"><g class="pk"><circle cx="18" cy="20" r="16" fill="#F4C46B"/><circle cx="28" cy="8" r="10" fill="#F7D27F"/><path d="M37 8l8 3-8 3z" fill="#D98A2B"/><circle cx="30" cy="6" r="1.8" fill="#141310"/></g></g>
+          <g transform="translate(300 438) scale(.85)"><g class="pk"><circle cx="18" cy="20" r="16" fill="#F4C46B"/><circle cx="8" cy="8" r="10" fill="#F7D27F"/><path d="M-1 8l-8 3 8 3z" fill="#D98A2B"/><circle cx="6" cy="6" r="1.8" fill="#141310"/></g></g>
+          <g transform="translate(96 452) scale(.7)"><g class="pk"><circle cx="18" cy="20" r="16" fill="#F7D27F"/><circle cx="28" cy="8" r="10" fill="#FBE2A6"/><path d="M37 8l8 3-8 3z" fill="#D98A2B"/><circle cx="30" cy="6" r="1.8" fill="#141310"/></g></g></g>
+      </svg>
       <figcaption class="portrait__tag">Juliana · Fusagasugá</figcaption>
     </figure>
     <div>
       <p class="eyebrow reveal">Quién está detrás</p>
       <h2 class="reveal">Del aula de veterinaria al <em>galpón</em>, todos los días.</h2>
       <p class="reveal">Soy Juliana. Estudio Medicina Veterinaria y Zootecnia en la UDCA y trabajo en galpones en Fusagasugá: recibo pollitos, vacuno, sigo el peso y la mortalidad, y estoy pendiente de que cada lote salga bien.</p>
-      <p class="reveal">Por eso no te vendo solo aves. Te entrego animales con historia sanitaria y te acompaño para que tu lote rinda, sea para engorde o para producción de huevo.</p>
+      <p class="reveal">Por eso no te vendo solo aves. Te entrego animales con historia sanitaria y te acompaño en el manejo para que tu lote rinda, sea para engorde o para producción de huevo.</p>
       <div class="creds reveal">
         <div><b>MVZ</b><span>Estudiante · UDCA</span></div>
         <div><b>Campo</b><span>Trabajo diario en galpones</span></div>
@@ -239,7 +318,7 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(70px,10vw,130px) 0
       <h2 class="reveal">Lo que hay<br>en el <em>galpón</em>.</h2>
       <p class="reveal">Disponibilidad y precio cambian según temporada y lote. Toca “Cotizar” y te respondo con lo que hay hoy.</p>
     </div>
-    <div id="prods"></div>
+    <div id="prods"><article class="prod"><span class="prod__n">01</span><h3>Pollo de engorde<small>Pollito de un día o pollo en pie</small></h3><ul></ul><a class="btn" href="#reserva">Cotizar</a></article><article class="prod"><span class="prod__n">02</span><h3>Pollita para postura<small>Levante para producción de huevo</small></h3><ul></ul><a class="btn" href="#reserva">Cotizar</a></article><article class="prod"><span class="prod__n">03</span><h3>Gallina ponedora<small>Lista o en producción</small></h3><ul></ul><a class="btn" href="#reserva">Cotizar</a></article><article class="prod"><span class="prod__n">04</span><h3>Huevo de granja<small>Por cubeta de 30</small></h3><ul></ul><a class="btn" href="#reserva">Cotizar</a></article><article class="prod"><span class="prod__n">05</span><h3>Acompañamiento técnico de galpón<small>Montaje, manejo y registros</small></h3><ul></ul><a class="btn" href="#reserva">Cotizar</a></article><article class="prod"><span class="prod__n">06</span><h3>Corte de espuelas<small>Gallos y reproductores</small></h3><ul></ul><a class="btn" href="#reserva">Cotizar</a></article><article class="prod"><span class="prod__n">07</span><h3>Vacunación a domicilio<small>Para tu galpón o finca</small></h3><ul></ul><a class="btn" href="#reserva">Cotizar</a></article><article class="prod"><span class="prod__n">08</span><h3>Cuadrilla técnica para granjas<small>Servicio por jornada</small></h3><ul></ul><a class="btn" href="#reserva">Cotizar</a></article><article class="prod"><span class="prod__n">09</span><h3>Conexión comercial<small>Te presento con quien necesitas</small></h3><ul></ul><a class="btn" href="#reserva">Cotizar</a></article></div>
   </div>
 </section>
 
@@ -251,14 +330,25 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(70px,10vw,130px) 0
     </div>
     <div class="cycle__track" id="track">
       <span class="cycle__label">Engorde</span>
-      <article class="stage"><div class="stage__day">01<sup>día</sup></div><h3>Llegada del pollito</h3><p>Recepción con cama, temperatura y agua listas antes de que entre el primer animal.</p><div class="stage__bar"><i style="width:4%"></i></div></article>
-      <article class="stage"><div class="stage__day">07<sup>días</sup></div><h3>Primeras vacunas</h3><p>Plan sanitario según la zona y lo que indique el médico veterinario. Todo queda anotado.</p><div class="stage__bar"><i style="width:18%"></i></div></article>
-      <article class="stage"><div class="stage__day">21<sup>días</sup></div><h3>Crecimiento</h3><p>Seguimiento de peso, consumo y mortalidad. Si algo se sale de la curva, se ve a tiempo.</p><div class="stage__bar"><i style="width:52%"></i></div></article>
-      <article class="stage stage--dark"><div class="stage__day">35–42<sup>días</sup></div><h3>Pollo listo</h3><p>Peso de salida acordado contigo. Entrega en pie, con el registro del lote.</p><div class="stage__bar"><i style="width:100%"></i></div></article>
+      <article class="stage"><div class="stage__art"><svg viewBox="0 0 120 92"><ellipse cx="34" cy="86" rx="26" ry="4" fill="#000" opacity=".08"/><path d="M12 62a22 26 0 0044 0l-7-9-7 8-8-8-8 8-7-8z" fill="#F3E6CC"/><circle cx="34" cy="48" r="15" fill="#F4C46B"/><circle cx="34" cy="34" r="10" fill="#F7D27F"/><path d="M43 34l8 3-8 3z" fill="#D98A2B"/><circle cx="37" cy="32" r="1.8" fill="#141310"/><path d="M12 62l7-9 7 8 8-8 8 8 7-8 7 9a22 26 0 01-44 0z" fill="#F7EFE0"/><path d="M78 20l6 8 8-7 6 9" stroke="#E8A33D" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div><div class="stage__day">01<sup>día</sup></div><h3>Llegada del pollito</h3><p>Recepción con cama, temperatura y agua listas antes de que entre el primer animal.</p><div class="stage__bar"><i style="width:4%"></i></div></article>
+      <article class="stage"><div class="stage__art"><svg viewBox="0 0 120 92"><ellipse cx="40" cy="86" rx="28" ry="4" fill="#000" opacity=".08"/><circle cx="38" cy="60" r="22" fill="#F4C46B"/><circle cx="52" cy="38" r="14" fill="#F7D27F"/><path d="M65 38l10 4-10 4z" fill="#D98A2B"/><circle cx="56" cy="35" r="2.2" fill="#141310"/><g transform="translate(78 14) rotate(35)"><rect x="0" y="0" width="12" height="34" rx="3" fill="#EDF3F5" stroke="#2F4A3A" stroke-width="2.5"/><rect x="2.5" y="14" width="7" height="17" fill="#5DA9D6"/><path d="M6 34v12M-3 -1h18M6 -1v-8M0 -9h12" stroke="#2F4A3A" stroke-width="2.5" stroke-linecap="round"/></g></svg></div><div class="stage__day">07<sup>días</sup></div><h3>Primeras vacunas</h3><p>Plan sanitario según la zona y lo que indique el médico veterinario. Todo queda anotado.</p><div class="stage__bar"><i style="width:18%"></i></div></article>
+      <article class="stage"><div class="stage__art"><svg viewBox="0 0 120 92"><ellipse cx="46" cy="86" rx="34" ry="4" fill="#000" opacity=".08"/><ellipse cx="42" cy="58" rx="28" ry="24" fill="#F6E7C3"/><circle cx="64" cy="30" r="15" fill="#F6E7C3"/><path d="M58 15c1-6 8-6 8 0" fill="#C8553D"/><path d="M78 30l10 4-10 4z" fill="#D98A2B"/><circle cx="68" cy="27" r="2.3" fill="#141310"/><path d="M20 54c8 6 20 6 28 0" stroke="#DCC79A" stroke-width="4" fill="none" stroke-linecap="round"/><g stroke="#2F4A3A" stroke-width="3" fill="none" stroke-linecap="round"><path d="M92 76V30"/><path d="M86 36l6-8 6 8"/></g></svg></div><div class="stage__day">21<sup>días</sup></div><h3>Crecimiento</h3><p>Seguimiento de peso, consumo y mortalidad. Si algo se sale de la curva, se ve a tiempo.</p><div class="stage__bar"><i style="width:52%"></i></div></article>
+      <article class="stage stage--dark"><div class="stage__art"><svg viewBox="0 0 120 92"><ellipse cx="52" cy="86" rx="40" ry="4" fill="#000" opacity=".2"/><ellipse cx="46" cy="54" rx="36" ry="28" fill="#F7EFE0"/><circle cx="76" cy="24" r="16" fill="#F7EFE0"/><path d="M68 8c0-8 8-8 8 0 2-6 9-6 9 0v5H68z" fill="#E46A4F"/><path d="M91 24l12 5-12 5z" fill="#F4C46B"/><circle cx="80" cy="21" r="2.5" fill="#141310"/><path d="M82 38c2 7-2 10-5 10" stroke="#E46A4F" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M18 50c10 8 26 8 36 0" stroke="#DDD0B4" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div><div class="stage__day">35–42<sup>días</sup></div><h3>Pollo listo</h3><p>Peso de salida acordado contigo. Entrega en pie, con el registro del lote.</p><div class="stage__bar"><i style="width:100%"></i></div></article>
       <span class="cycle__label">Postura</span>
-      <article class="stage"><div class="stage__day">0–16<sup>sem</sup></div><h3>Pollita de levante</h3><p>Uniformidad, peso por semana y vacunación completa para llegar bien a la postura.</p><div class="stage__bar"><i style="width:45%"></i></div></article>
-      <article class="stage stage--dark"><div class="stage__day">18+<sup>sem</sup></div><h3>Inicio de postura</h3><p>Gallina lista para producir huevo, con su historia sanitaria completa.</p><div class="stage__bar"><i style="width:100%"></i></div></article>
+      <article class="stage"><div class="stage__art"><svg viewBox="0 0 120 92"><ellipse cx="46" cy="86" rx="34" ry="4" fill="#000" opacity=".08"/><ellipse cx="42" cy="58" rx="28" ry="23" fill="#C98455"/><circle cx="64" cy="30" r="14" fill="#D49463"/><path d="M59 16c1-5 7-5 7 0" fill="#C8553D"/><path d="M77 30l10 4-10 4z" fill="#E0A33A"/><circle cx="68" cy="27" r="2.2" fill="#141310"/><path d="M20 54c8 6 20 6 28 0" stroke="#A96A40" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div><div class="stage__day">0–16<sup>sem</sup></div><h3>Pollita de levante</h3><p>Uniformidad, peso por semana y vacunación completa para llegar bien a la postura.</p><div class="stage__bar"><i style="width:45%"></i></div></article>
+      <article class="stage stage--dark"><div class="stage__art"><svg viewBox="0 0 120 92"><ellipse cx="52" cy="86" rx="44" ry="4" fill="#000" opacity=".2"/><ellipse cx="44" cy="54" rx="34" ry="27" fill="#B8673C"/><circle cx="72" cy="24" r="15" fill="#C67646"/><path d="M64 9c0-8 8-8 8 0 2-6 9-6 9 0v5H64z" fill="#E46A4F"/><path d="M86 24l12 5-12 5z" fill="#F4C46B"/><circle cx="76" cy="21" r="2.4" fill="#141310"/><path d="M18 50c10 8 26 8 36 0" stroke="#9A522D" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="98" cy="72" rx="9" ry="12" fill="#F7EFE0"/><ellipse cx="95" cy="68" rx="2.5" ry="4" fill="#fff" opacity=".7"/></svg></div><div class="stage__day">18+<sup>sem</sup></div><h3>Inicio de postura</h3><p>Gallina lista para producir huevo, con su historia sanitaria completa.</p><div class="stage__bar"><i style="width:100%"></i></div></article>
     </div>
+  </div>
+</section>
+
+<section class="farm" id="granja">
+  <div class="wrap farm__grid">
+    <div>
+      <p class="eyebrow reveal" style="color:rgba(243,237,226,.6)">Así se organiza una granja bien llevada</p>
+      <h2 class="reveal">Cada zona tiene su <em>oficio</em>.</h2>
+      <ul class="zones" id="zones"></ul>
+    </div>
+    <div class="farm__map reveal"><svg id="farmMap" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" aria-label="Mapa ilustrado de la granja"></svg></div>
   </div>
 </section>
 
@@ -275,6 +365,7 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(70px,10vw,130px) 0
 </section>
 
 <section class="reserve" id="reserva">
+  <div class="floaters" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="wrap reserve__grid">
     <div>
       <p class="eyebrow" style="color:rgba(243,237,226,.6)">Temporada alta</p>
@@ -313,7 +404,7 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(70px,10vw,130px) 0
     <div style="margin-top:40px"><a class="btn btn--solid js-wa" data-msg="Hola Juliana, quiero cotizar un lote." href="#">Cotizar por WhatsApp</a></div>
     <div class="foot__row">
       <span>© <span id="yr"></span> <span data-cfg="brand-text">Julitas Farm</span> · Fusagasugá</span>
-      <a href="admin.html" rel="nofollow">Panel</a>
+      <span>Fusagasugá · Silvania · Chinauta · Arbeláez</span>
     </div>
   </div>
 </footer>
@@ -331,26 +422,104 @@ const CONFIG = {
     { name:"Pollita para postura", sub:"Levante para producción de huevo", tags:["Por semanas de edad","Vacunación al día","Lotes uniformes"] },
     { name:"Gallina ponedora", sub:"Lista o en producción", tags:["Desde la semana 18","Historia sanitaria","Entrega coordinada"] },
     { name:"Huevo de granja", sub:"Por cubeta de 30", tags:["Fresco","Pedidos semanales"] },
-    { name:"Asesoría de galpón", sub:"Montaje, vacunación y registros", tags:["Recepción de pollitos","Plan sanitario con tu MV","Visita en Sumapaz"] }
+    { name:"Acompañamiento técnico de galpón", sub:"Montaje, manejo y registros", tags:["Recepción de pollitos","Registros desde el día uno","Diagnóstico y fórmulas: con tu MV"] },
+    { name:"Corte de espuelas", sub:"Gallos y reproductores", tags:["Manejo cuidadoso","Desinfección","A domicilio en Sumapaz"] },
+    { name:"Vacunación a domicilio", sub:"Para tu galpón o finca", tags:["Según tu plan sanitario","Registro de cada aplicación"] },
+    { name:"Cuadrilla técnica para granjas", sub:"Servicio por jornada", tags:["Vacunación","Corte de espuelas","Selección y pesaje","Respeto del vacío sanitario"] },
+    { name:"Conexión comercial", sub:"Te presento con quien necesitas", tags:["Compradores de pollo y huevo","Proveedores de pollito e insumos","Granjas de la región"] }
   ]
 };
 /* ===================================================================== */
 
+const ILL={
+ chick:`<svg viewBox="0 0 48 44"><ellipse cx="24" cy="40" rx="14" ry="3" fill="#000" opacity=".25"/><circle cx="24" cy="26" r="13" fill="#F4C46B"/><circle cx="30" cy="16" r="8" fill="#F7D27F"/><path d="M37 16l5 2-5 2z" fill="#D98A2B"/><circle cx="32" cy="14.5" r="1.4" fill="#141310"/><path d="M14 26c3-4 8-4 10 0" stroke="#E2A94B" stroke-width="2" fill="none"/></svg>`,
+ pullet:`<svg viewBox="0 0 48 44"><ellipse cx="24" cy="40" rx="12" ry="3" fill="#000" opacity=".25"/><ellipse cx="22" cy="28" rx="13" ry="11" fill="#F1E3C6"/><circle cx="31" cy="16" r="7" fill="#F1E3C6"/><path d="M29 9c1-3 4-3 4 0" fill="#C8553D"/><path d="M37.5 16l4.5 2-4.5 2z" fill="#D98A2B"/><circle cx="32.5" cy="15" r="1.3" fill="#141310"/><path d="M9 24c4 2 8 2 12 0" stroke="#D9C7A2" stroke-width="2" fill="none"/></svg>`,
+ hen:`<svg viewBox="0 0 48 44"><ellipse cx="24" cy="40" rx="15" ry="3" fill="#000" opacity=".25"/><path d="M6 22c0-9 8-13 16-11l10 3c6 2 8 8 6 14-2 7-9 10-17 9C12 36 6 30 6 22z" fill="#A65A33"/><circle cx="33" cy="13" r="7" fill="#B8673C"/><path d="M30 6c0-3 3-3 3 0 1-2 3-2 3 0v2h-6z" fill="#C8553D"/><path d="M39.5 13l4.5 2-4.5 2z" fill="#E0A33A"/><circle cx="34.5" cy="12" r="1.3" fill="#141310"/><path d="M12 22c4 3 10 3 14 0" stroke="#8A4628" stroke-width="2" fill="none"/></svg>`,
+ eggs:`<svg viewBox="0 0 48 44"><ellipse cx="24" cy="40" rx="18" ry="3" fill="#000" opacity=".25"/><ellipse cx="13" cy="21" rx="6" ry="8" fill="#F7EFE0"/><ellipse cx="24" cy="20" rx="6" ry="8" fill="#EBD3AE"/><ellipse cx="35" cy="21" rx="6" ry="8" fill="#F7EFE0"/><path d="M4 26h40l-3 11a3 3 0 01-3 2H10a3 3 0 01-3-2z" fill="#B79F74"/><path d="M4 26h40" stroke="#8E7350" stroke-width="2"/></svg>`,
+ clip:`<svg viewBox="0 0 48 44"><rect x="10" y="6" width="28" height="34" rx="4" fill="#F7EFE0"/><rect x="18" y="3" width="12" height="7" rx="2.5" fill="#E8A33D"/><path d="M15 18l3 3 5-6M15 29l3 3 5-6" stroke="#3E7B4F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 19h7M27 30h7" stroke="#B79F74" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+ spur:`<svg viewBox="0 0 48 44"><ellipse cx="22" cy="41" rx="14" ry="2.5" fill="#000" opacity=".25"/><path d="M4 12c6-2 10 2 11 8M2 19c6-3 11 0 13 5M5 27c5-3 9-2 11 1" stroke="#2F4A3A" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="23" rx="11" ry="10" fill="#8E3F2D"/><circle cx="32" cy="12" r="6.5" fill="#A34B34"/><path d="M28 5c0-4 4-4 4 0 1-3 4-3 4 0 1-2 4-2 3 1v3h-11z" fill="#E46A4F"/><path d="M38 12l5 2-5 2z" fill="#F4C46B"/><circle cx="33.5" cy="11" r="1.3" fill="#141310"/><path d="M34 17c1 4-1 6-3 6" stroke="#E46A4F" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M20 32v8M26 32v8M17 40h6M23 40h6" stroke="#F4C46B" stroke-width="2.4" stroke-linecap="round"/><path d="M26 36l6-2" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+ vac:`<svg viewBox="0 0 48 44"><g transform="rotate(40 24 22)"><rect x="18" y="8" width="12" height="24" rx="3" fill="#EDF3F5" stroke="#F7EFE0" stroke-width="1.5"/><rect x="20.5" y="18" width="7" height="12" fill="#5DA9D6"/><path d="M24 32v8M15 8h18M24 8V2M19 2h10" stroke="#F7EFE0" stroke-width="2.6" stroke-linecap="round"/><path d="M20.5 13h4M20.5 16h3" stroke="#9AA1A8" stroke-width="1.4"/></g><path d="M9 34c0 2 1.5 3.5 3 3.5s3-1.500 3-3.5-3-6-3-6-3 4-3 6z" fill="#5DA9D6"/></svg>`,
+ crew:`<svg viewBox="0 0 48 44"><g><circle cx="12" cy="16" r="5" fill="#E7C7A0"/><path d="M5 15a7 7 0 0114 0z" fill="#F4C46B"/><path d="M4 38c0-8 3-13 8-13s8 5 8 13z" fill="#3E7B4F"/></g><g><circle cx="36" cy="16" r="5" fill="#C99872"/><path d="M29 15a7 7 0 0114 0z" fill="#F4C46B"/><path d="M28 38c0-8 3-13 8-13s8 5 8 13z" fill="#3E7B4F"/></g><g><circle cx="24" cy="13" r="6" fill="#D9B48C"/><path d="M16 12a8 8 0 0116 0z" fill="#E8A33D"/><path d="M14 40c0-10 4-16 10-16s10 6 10 16z" fill="#2F6B45"/><path d="M24 24v16" stroke="#F4C46B" stroke-width="2"/></g></svg>`,
+ link:`<svg viewBox="0 0 48 44"><path d="M12 14L36 30M12 30l24-16" stroke="#6d685e" stroke-width="2" stroke-dasharray="3 4"/><circle cx="12" cy="14" r="7" fill="#F4C46B"/><circle cx="36" cy="30" r="7" fill="#3E7B4F"/><circle cx="12" cy="30" r="5" fill="#B8673C"/><circle cx="36" cy="14" r="5" fill="#F7EFE0"/><circle cx="24" cy="22" r="8" fill="#E8A33D"/><path d="M20 22l3 3 5-6" stroke="#141310" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+const ILL_ORDER=["chick","pullet","hen","eggs","clip","spur","vac","crew","link"];
 const waLink = m => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`;
 document.querySelectorAll('.js-wa').forEach(a=>{a.href=waLink(a.dataset.msg);a.target="_blank";a.rel="noopener"});
 document.querySelectorAll('[data-cfg="season-label"]').forEach(e=>e.textContent=CONFIG.seasonLabel);
 document.getElementById('yr').textContent=new Date().getFullYear();
 
-const pw=document.getElementById('prods'), sel=document.getElementById('f-prod');
+const pw=document.getElementById('prods'), sel=document.getElementById('f-prod');pw.innerHTML='';
 CONFIG.products.forEach((p,i)=>{
   const el=document.createElement('article');el.className='prod reveal';
   el.innerHTML=`<span class="prod__n">${String(i+1).padStart(2,'0')}</span>
+  <div class="ill">${ILL[p.ill||ILL_ORDER[i]]||ILL.chick}</div>
   <h3>${p.name}<small>${p.sub}</small></h3>
   <ul>${p.tags.map(t=>`<li>${t}</li>`).join('')}</ul>
   <a class="btn" target="_blank" rel="noopener" href="${waLink(`Hola Juliana, quiero cotizar: ${p.name}.`)}">Cotizar</a>`;
   pw.appendChild(el);
   sel.insertAdjacentHTML('beforeend',`<option>${p.name}</option>`);
 });
+
+
+/* ---------- mapa ilustrado de la granja ---------- */
+{
+const Z=[{id:"cria",n:"Cría",t:"Calor, agua limpia y ojo constante los primeros días: aquí se gana o se pierde el lote.",x:256,y:298,w:132,h:146},
+ {id:"engorde",n:"Engorde",t:"Peso, consumo y mortalidad anotados cada día hasta el peso de salida que pactamos contigo.",x:12,y:150,w:376,h:136},
+ {id:"postura",n:"Postura",t:"Gallinas tranquilas, nidos limpios y huevo recogido y clasificado a diario.",x:12,y:298,w:232,h:146},
+ {id:"bodega",n:"Bodega",t:"Alimento seco, ordenado y con inventario: sin alimento no hay curva de peso.",x:180,y:12,w:208,h:126},
+ {id:"agua",n:"Agua",t:"Tanque y bebederos revisados todos los días. El agua es el primer alimento.",x:12,y:456,w:376,h:92},
+ {id:"casa",n:"Despacho",t:"De aquí salen tus aves, con su registro y la fecha que acordamos.",x:12,y:12,w:156,h:126}];
+let r=7;const R=()=>{r=(r*9301+49297)%233280;return r/233280};
+const dots=(n,x,y,w,h,f,rad)=>{let s="";for(let i=0;i<n;i++)s+=`<circle class="ck" style="animation-delay:${(R()*2.6).toFixed(2)}s" cx="${(x+rad+R()*(w-2*rad)).toFixed(1)}" cy="${(y+rad+R()*(h-2*rad)).toFixed(1)}" r="${rad}" fill="${f}"/>`;return s};
+const tree=(x,y,q)=>`<circle cx="${x+2}" cy="${y+3}" r="${q}" fill="#000" opacity=".12"/><circle cx="${x}" cy="${y}" r="${q}" fill="#4F8A47"/><circle cx="${x-q*.3}" cy="${y-q*.3}" r="${q*.55}" fill="#6BA55A"/>`;
+const svg=document.getElementById('farmMap');
+svg.innerHTML=`<defs>
+ <pattern id="grass" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#8DB36B"/><circle cx="3" cy="4" r="1" fill="#9DC27A"/><circle cx="10" cy="10" r="1.2" fill="#7FA65E"/></pattern>
+ <pattern id="roof" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#C3C8CC"/><rect width="2" height="6" fill="#AEB4BA"/></pattern>
+ <pattern id="roof2" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#9A5E3E"/><rect width="2" height="6" fill="#86502F"/></pattern>
+ <pattern id="cama" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#D9BE8C"/><circle cx="2" cy="2" r="1" fill="#CBAE79"/><circle cx="6" cy="6" r=".8" fill="#E4CC9E"/></pattern>
+ <radialGradient id="heat"><stop offset="0" stop-color="#FFB547" stop-opacity=".95"/><stop offset="1" stop-color="#FFB547" stop-opacity="0"/></radialGradient></defs>
+ <rect width="400" height="560" fill="url(#grass)"/>
+ <path d="M0 144H400M0 292H400M0 450H400M174 0V144M250 292V450" stroke="#D9C39A" stroke-width="9"/>
+ <path d="M0 144H400M0 292H400M0 450H400M174 0V144M250 292V450" stroke="#E6D3AE" stroke-width="3" stroke-dasharray="2 10"/>
+ <g class="zone" data-z="casa"><rect x="12" y="12" width="156" height="126" rx="10" fill="#A9C98A"/>${tree(30,30,12)}${tree(150,120,10)}
+  <rect x="55" y="38" width="74" height="58" rx="3" fill="#000" opacity=".12"/><rect x="52" y="34" width="74" height="58" rx="3" fill="#B5533C"/><path d="M52 63H126" stroke="#9A4230" stroke-width="3"/><path d="M52 34L89 63 52 92M126 34L89 63 126 92" stroke="#C4644C" stroke-width="1.5" fill="none"/>
+  <g transform="translate(104 104)"><rect width="34" height="18" rx="4" fill="#F4F1EA"/><rect x="26" y="2" width="12" height="14" rx="3" fill="#1F3A2B"/><circle cx="8" cy="19" r="3.500" fill="#17211B"/><circle cx="30" cy="19" r="3.5" fill="#17211B"/></g></g>
+ <g class="zone" data-z="bodega"><rect x="180" y="12" width="208" height="126" rx="10" fill="#B7C99A"/>
+  ${[214,262].map(cx=>`<circle cx="${cx+3}" cy="68" r="25" fill="#000" opacity=".14"/><circle cx="${cx}" cy="65" r="25" fill="#C9CDD1"/><circle cx="${cx}" cy="65" r="17" fill="#B7BDC3"/><circle cx="${cx}" cy="65" r="12" fill="#E7C77F"/><circle cx="${cx}" cy="65" r="4" fill="#9AA1A8"/>`).join("")}
+  <rect x="300" y="34" width="76" height="62" rx="4" fill="#8E7350"/>${[0,1,2].map(a=>[0,1,2].map(c=>`<rect x="${306+c*23}" y="${40+a*18}" width="19" height="14" rx="4" fill="${(a+c)%2?"#E7D7B0":"#DCC898"}"/>`).join("")).join("")}</g>
+ <g class="zone" data-z="engorde"><rect x="12" y="150" width="376" height="136" rx="10" fill="#A9C98A"/>
+  <rect x="27" y="167" width="236" height="74" rx="4" fill="#000" opacity=".14"/><rect x="24" y="164" width="236" height="74" rx="4" fill="url(#roof)"/><path d="M24 201H260" stroke="#E9ECEE" stroke-width="3"/>
+  <rect x="24" y="246" width="236" height="30" rx="5" fill="url(#cama)"/>${dots(34,28,248,228,26,"#F4C46B",2.6)}
+  <rect x="272" y="164" width="104" height="112" rx="6" fill="url(#cama)"/><rect x="272" y="164" width="104" height="112" rx="6" fill="none" stroke="#8E7350" stroke-width="2" stroke-dasharray="3 3"/>${dots(26,276,168,96,104,"#F7D27F",2.8)}
+  ${[300,348].map(x=>`<circle cx="${x}" cy="220" r="7" fill="#9AA1A8"/><circle cx="${x}" cy="220" r="3" fill="#5DA9D6"/>`).join("")}</g>
+ <g class="zone" data-z="postura"><rect x="12" y="298" width="232" height="146" rx="10" fill="#A9C98A"/>
+  <rect x="27" y="315" width="140" height="78" rx="4" fill="#000" opacity=".14"/><rect x="24" y="312" width="140" height="78" rx="4" fill="url(#roof2)"/><path d="M24 351H164" stroke="#B07450" stroke-width="3"/>
+  <rect x="172" y="312" width="62" height="122" rx="6" fill="url(#cama)"/>${dots(16,176,316,54,114,"#A65A33",3)}
+  <rect x="24" y="400" width="140" height="34" rx="5" fill="#8E7350"/>${Array.from({length:10},(_,i)=>`<rect x="${28+i*13.4}" y="404" width="11" height="26" rx="2" fill="#6E5638"/><ellipse cx="${33.5+i*13.4}" cy="421" rx="3.4" ry="4.4" fill="#F7EFE0"/>`).join("")}</g>
+ <g class="zone" data-z="cria"><rect x="256" y="298" width="132" height="146" rx="10" fill="#A9C98A"/><rect x="266" y="308" width="112" height="126" rx="6" fill="url(#cama)"/>
+  ${[[300,345],[344,398]].map(([x,y])=>`<circle class="glow" cx="${x}" cy="${y}" r="30" fill="url(#heat)"/><circle cx="${x}" cy="${y}" r="7" fill="#C8553D"/><circle cx="${x}" cy="${y}" r="22" fill="none" stroke="#E7D7B0" stroke-width="2.5"/>`).join("")}${dots(18,270,312,104,118,"#F6EBD2",2.4)}</g>
+ <g class="zone" data-z="agua"><rect x="12" y="456" width="376" height="92" rx="10" fill="#A9C98A"/>${tree(360,476,12)}${tree(338,528,9)}
+  <circle cx="73" cy="505" r="36" fill="#000" opacity=".14"/><circle cx="70" cy="502" r="36" fill="#C9CDD1"/><circle cx="70" cy="502" r="29" fill="#2E6F96"/><circle cx="70" cy="502" r="25" fill="#5DA9D6"/>
+  <circle cx="150" cy="512" r="22" fill="#C9CDD1"/><circle cx="150" cy="512" r="16" fill="#5DA9D6"/><path d="M106 502H128M172 512H230V466" stroke="#7E8890" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+ <rect id="hl" rx="12" fill="none" stroke="#fff" stroke-width="5" opacity="0"/>`;
+const ul=document.getElementById('zones'),map=svg.parentElement;
+ul.innerHTML=Z.map((z,i)=>`<li data-z="${z.id}"><i>${String(i+1).padStart(2,'0')}</i><b>${z.n}</b><p>${z.t}</p></li>`).join('');
+let vb=[0,0,400,560],an,cur=-1,auto=true,timer;
+const tween=to=>{cancelAnimationFrame(an);const f=vb.slice(),t0=performance.now(),D=reduce0?1:700;const st=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);vb=f.map((v,i)=>v+(to[i]-v)*e);svg.setAttribute('viewBox',vb.join(' '));if(k<1)an=requestAnimationFrame(st)};an=requestAnimationFrame(st)};
+const reduce0=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function pick(i){cur=i;const z=Z[i];map.classList.add('focus');svg.querySelectorAll('.zone').forEach(g=>g.classList.toggle('sel',g.dataset.z===z.id));
+  ul.querySelectorAll('li').forEach((li,k)=>li.classList.toggle('on',k===i));
+  const hl=svg.querySelector('#hl');Object.entries({x:z.x-3,y:z.y-3,width:z.w+6,height:z.h+6,opacity:1}).forEach(([k,v])=>hl.setAttribute(k,v));
+  const pad=40,ra=400/560;let w=z.w+pad*2,h=z.h+pad*2;if(w/h>ra)h=w/ra;else w=h*ra;tween([z.x+z.w/2-w/2,z.y+z.h/2-h/2,w,h])}
+ul.addEventListener('click',e=>{const li=e.target.closest('li');if(li){auto=false;pick(Z.findIndex(z=>z.id===li.dataset.z))}});
+svg.addEventListener('click',e=>{const g=e.target.closest('.zone');if(g){auto=false;pick(Z.findIndex(z=>z.id===(g.dataset.z)))}});
+new IntersectionObserver(es=>{es.forEach(en=>{clearInterval(timer);if(en.isIntersecting){if(cur<0)pick(0);if(!reduce0)timer=setInterval(()=>{if(auto)pick((cur+1)%Z.length)},3400)}})},{threshold:.35}).observe(map);
+}
+
+/* marcar elementos en pantalla (ilustraciones e íconos) */
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.3});
+document.querySelectorAll('.prod,.pledge').forEach(el=>io.observe(el));}
 
 document.getElementById('resForm').addEventListener('submit',e=>{
   e.preventDefault();
@@ -366,8 +535,11 @@ document.getElementById('resForm').addEventListener('submit',e=>{
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(window.gsap && !reduce){
   gsap.registerPlugin(ScrollTrigger);
-  gsap.from('.hero h1 .line>span',{yPercent:110,duration:1.3,ease:'expo.out',stagger:.12,delay:.15});
-  gsap.from('.hero__foot > *',{opacity:0,y:20,duration:1,ease:'power3.out',delay:.7,stagger:.1});
+  gsap.from('#heroA h1 .line>span',{yPercent:110,duration:1.3,ease:'expo.out',stagger:.12,delay:.15});
+  gsap.from('#heroA .hero__foot > *',{opacity:0,y:20,duration:1,ease:'power3.out',delay:.7,stagger:.1});
+  gsap.utils.toArray('.portrait__art [data-depth]').forEach(g=>gsap.fromTo(g,{y:()=>30*g.dataset.depth},{y:()=>-30*g.dataset.depth,ease:'none',scrollTrigger:{trigger:'.portrait',start:'top bottom',end:'bottom top',scrub:true}}));
+  gsap.from('.farm__map',{y:80,rotate:8,scrollTrigger:{trigger:'.farm',start:'top 85%',end:'top 20%',scrub:1}});
+  gsap.utils.toArray('.stage').forEach((s,i)=>gsap.from(s.querySelector('.stage__art'),{scale:.6,opacity:0,duration:.8,ease:'back.out(1.8)',scrollTrigger:{trigger:'.cycle',start:'top 60%'},delay:i*.08}));
   gsap.utils.toArray('.reveal').forEach(el=>{
     gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
   });
@@ -385,53 +557,84 @@ if(window.gsap && !reduce){
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
-const canvas=document.getElementById('egg');
+const hero=document.getElementById('hero'),canvas=document.getElementById('egg'),A=document.getElementById('heroA'),B=document.getElementById('heroB'),hint=document.getElementById('heroHint');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-const scene=new THREE.Scene();
-const cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.z=9;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){hero.classList.add('no3d')}
+if(renderer&&!reduce){
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.set(0,0,9);
+scene.add(new THREE.HemisphereLight(0xfff1d0,0x2a2118,1.25));
+const key=new THREE.DirectionalLight(0xfff0d8,2.6);key.position.set(4,6,5);scene.add(key);
+const rim=new THREE.PointLight(0xE8A33D,60,20);rim.position.set(-4,1.5,-3);scene.add(rim);
+const fill=new THREE.PointLight(0x7bc497,14,20);fill.position.set(3,-3,3);scene.add(fill);
+const rig=new THREE.Group();scene.add(rig);
 
-/* huevo hecho de partículas */
-const N=innerWidth<760?4200:8000;
-const base=new Float32Array(N*3), pos=new Float32Array(N*3), seed=new Float32Array(N);
-for(let i=0;i<N;i++){
-  const u=Math.random()*2-1, th=Math.random()*Math.PI*2;
-  const y=u, r=Math.sqrt(1-u*u)*(1-0.16*y);           /* más ancho abajo */
-  const j=1+ (Math.random()-.5)*0.04;
-  base[i*3]=Math.cos(th)*r*1.55*j; base[i*3+1]=y*2.05*j; base[i*3+2]=Math.sin(th)*r*1.55*j;
-  seed[i]=Math.random();
-}
-pos.set(base);
-const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-const cols=new Float32Array(N*3);const c1=new THREE.Color('#E8A33D'),c2=new THREE.Color('#F3EDE2');
-for(let i=0;i<N;i++){const c=c1.clone().lerp(c2,Math.pow(seed[i],3));cols.set([c.r,c.g,c.b],i*3)}
-geo.setAttribute('color',new THREE.BufferAttribute(cols,3));
-const mat=new THREE.PointsMaterial({size:.028,vertexColors:true,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending});
-const egg=new THREE.Points(geo,mat);scene.add(egg);
+/* cáscara: una sola geometría, dos mitades cortadas en zigzag por el sombreador */
+const g=new THREE.SphereGeometry(1,72,56),pa=g.attributes.position;
+for(let i=0;i<pa.count;i++){const y=pa.getY(i),k=1-.16*y;pa.setXYZ(i,pa.getX(i)*k,y*1.32,pa.getZ(i)*k)}g.computeVertexNormals();
+const shellMat=top=>{const m=new THREE.MeshStandardMaterial({color:0xF4E7CF,roughness:.55,side:THREE.DoubleSide,transparent:true});
+  m.onBeforeCompile=s=>{s.uniforms.uTop={value:top};
+    s.vertexShader='varying vec3 vP;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;');
+    s.fragmentShader='varying vec3 vP;uniform float uTop;\n'+s.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nfloat a=atan(vP.z,vP.x);float c=.16+.2*abs(fract(a*9./6.2831853)*2.-1.)-.1;if((vP.y-c)*uTop<0.)discard;')};
+  m.customProgramCacheKey=()=>'shell';return m};
+const top=new THREE.Mesh(g,shellMat(1)),bot=new THREE.Mesh(g,shellMat(-1));
+const topPivot=new THREE.Group();topPivot.position.set(.95,.2,0);top.position.set(-.95,-.2,0);topPivot.add(top);rig.add(topPivot,bot);
 
-function size(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
-  egg.position.x = w>900 ? 2.2 : 0; egg.position.y = w>900 ? .1 : 1.5; egg.scale.setScalar(w>900?1:.68);}
+/* pollito */
+const M=(c,r=.75)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const yel=M(0xF6C453),yel2=M(0xF9D77E),ora=M(0xE2852B,.6),blk=M(0x141310,.3);
+const chick=new THREE.Group();
+const body=new THREE.Mesh(new THREE.SphereGeometry(.62,40,32),yel);body.scale.set(1,.92,1);
+const head=new THREE.Group();head.position.y=.72;
+const skull=new THREE.Mesh(new THREE.SphereGeometry(.44,40,32),yel2);
+const beak=new THREE.Mesh(new THREE.ConeGeometry(.11,.24,20),ora);beak.rotation.x=Math.PI/2;beak.position.set(0,-.04,.47);
+const eye=x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.06,16,12),blk);e.position.set(x,.08,.38);const gl=new THREE.Mesh(new THREE.SphereGeometry(.02,8,8),M(0xffffff,.2));gl.position.set(.02,.03,.05);e.add(gl);return e};
+const eL=eye(-.17),eR=eye(.17);
+const tuft=new THREE.Group();[-.1,0,.1].forEach((x,i)=>{const t=new THREE.Mesh(new THREE.ConeGeometry(.045,.2,10),yel);t.position.set(x,.46,0);t.rotation.z=-x*3;tuft.add(t)});
+const cheek=x=>{const c=new THREE.Mesh(new THREE.SphereGeometry(.07,12,10),M(0xF2A07B,.9));c.scale.z=.3;c.position.set(x,-.07,.36);return c};
+head.add(skull,beak,eL,eR,tuft,cheek(-.26),cheek(.26));
+const wing=s=>{const w=new THREE.Group();const m=new THREE.Mesh(new THREE.SphereGeometry(.3,24,18),yel2);m.scale.set(.32,.7,.9);m.position.y=-.2;w.add(m);w.position.set(s*.58,.18,0);return w};
+const wL=wing(-1),wR=wing(1);
+chick.add(body,head,wL,wR);rig.add(chick);
+
+/* sombra de contacto y polvo dorado */
+const sc=document.createElement('canvas');sc.width=sc.height=128;const cx=sc.getContext('2d'),gr=cx.createRadialGradient(64,64,4,64,64,62);gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=gr;cx.fillRect(0,0,128,128);
+const shadow=new THREE.Mesh(new THREE.PlaneGeometry(3.6,3.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.36;rig.add(shadow);
+const N=innerWidth<760?260:520,dp=new Float32Array(N*3),ds=new Float32Array(N);
+for(let i=0;i<N;i++){const a=Math.random()*6.283,r=1.7+Math.random()*2.6;dp[i*3]=Math.cos(a)*r;dp[i*3+1]=(Math.random()-.5)*5;dp[i*3+2]=Math.sin(a)*r-1;ds[i]=Math.random()}
+const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dp,3));
+const dust=new THREE.Points(dg,new THREE.PointsMaterial({color:0xF4C46B,size:.035,transparent:true,opacity:.7,depthWrite:false,blending:THREE.AdditiveBlending}));rig.add(dust);
+
+let wide=true;
+function size(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();wide=w>900;
+  rig.position.set(wide?2.35:0,wide?-.15:1.15,0);rig.scale.setScalar(wide?1.12:.6)}
 size();addEventListener('resize',size);
-
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-let t=0;
-function frame(){
-  t+=.016;
-  const sp=Math.min(scrollY/innerHeight,1.2);           /* el huevo se abre al hacer scroll */
-  for(let i=0;i<N;i++){
-    const k=i*3, s=seed[i];
-    const burst=1+sp*(0.6+s*1.8);
-    const wob=Math.sin(t*1.4+s*20)*0.012;
-    pos[k]=base[k]*burst*(1+wob); pos[k+1]=base[k+1]*burst+sp*(s-.5)*1.5; pos[k+2]=base[k+2]*burst*(1+wob);
-  }
-  geo.attributes.position.needsUpdate=true;
-  egg.rotation.y+=.0035; egg.rotation.x+=((my*.4)-egg.rotation.x)*.05; egg.rotation.z+=((-mx*.3)-egg.rotation.z)*.05;
-  mat.opacity=Math.max(0,.95-sp*.7);
-  renderer.render(scene,cam);
-  if(!reduce) requestAnimationFrame(frame);
-}
+const ss=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+const clock=new THREE.Clock();let vis=true;
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+function frame(){requestAnimationFrame(frame);if(!vis)return;
+  const t=clock.getElapsedTime(),span=hero.offsetHeight-innerHeight,p=span>0?Math.min(1,Math.max(0,scrollY/span)):0;
+  const wob=ss(.03,.2,p)*(1-ss(.2,.3,p)),t1=ss(.22,.55,p),t2=ss(.55,.9,p);
+  bot.rotation.z=top.rotation.z=Math.sin(t*22)*.07*wob;
+  topPivot.rotation.z=-t1*1.25-t2*.8;topPivot.position.set(.95+t2*2.6,.2+t1*.35+t2*1.4,-t2*1.5);top.material.opacity=1-t2;top.visible=t2<.99;
+  const hop=Math.abs(Math.sin(t*3.2))*.14*t2;
+  chick.scale.setScalar(.5+.5*t1);chick.position.y=-.62+t1*.5+t2*.22+hop;
+  wL.rotation.z=-.15-Math.abs(Math.sin(t*9))*.9*t2;wR.rotation.z=.15+Math.abs(Math.sin(t*9))*.9*t2;
+  head.rotation.y+=((mx*1.1)-head.rotation.y)*.08;head.rotation.x+=((my*.6+Math.sin(t*1.7)*.06)-head.rotation.x)*.08;
+  const blink=(t%3.4)<.12?.1:1;eL.scale.y=eR.scale.y=blink;
+  rig.rotation.y=Math.sin(t*.35)*.22+mx*.5-.25+t2*.25;rig.rotation.x=my*.12+.05;
+  rig.position.y=(wide?-.15:1.15)-(wide?0:t2*.25)+Math.sin(t*1.1)*.05;
+  dust.rotation.y=t*.04;dust.material.opacity=.35+.4*t1;
+  cam.position.z=9-t2*.9;
+  /* textos de la portada */
+  const a=1-ss(.26,.4,p),b=ss(.5,.64,p);
+  A.style.opacity=a;A.style.transform=`translateY(${-(1-a)*40}px)`;A.style.visibility=a<.02?'hidden':'visible';
+  B.style.opacity=b;B.style.transform=`translateY(${(1-b)*40}px)`;hint.style.opacity=1-ss(.02,.12,p);
+  renderer.render(scene,cam)}
 frame();
+}else{hero.classList.add('no3d');canvas.style.display='none'}
 </script>
 </body>
 </html>
