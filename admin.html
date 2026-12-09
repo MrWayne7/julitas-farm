@@ -225,6 +225,16 @@ a{color:inherit;text-decoration:none}
 .g3d__hint{position:absolute;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%);font-size:11px;font-weight:700;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px;white-space:nowrap;transition:opacity .6s}
 .g3d [hidden]{display:none!important}
 .g3d__load{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:14px;opacity:.8}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.qa{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:18px;padding:14px 12px;text-align:left;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.qa svg{width:34px;height:34px;padding:7px;border-radius:12px;background:var(--bg);flex:none}
+.qa b{display:block;font-size:14px;font-weight:800}
+.qa small{display:block;font-size:11px;color:var(--muted);font-weight:600;line-height:1.25}
+.qa--g{background:var(--green);color:#fff}.qa--g svg{background:rgba(255,255,255,.15)}.qa--g small{color:rgba(255,255,255,.75)}
+.pick{display:grid;gap:8px}
+.pick button{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:16px;padding:14px;text-align:left}
+.pick .zic{width:50px;height:50px;background:#fff;flex:none}
+.pick b{display:block;font-size:16px}.pick small{display:block;color:var(--muted);font-size:12px;font-weight:600}
 /* tabs */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 .tabs div{display:flex;max-width:520px;margin:0 auto;justify-content:space-around}
@@ -276,6 +286,10 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
     <b id="lvlN">NV 1</b>
     <div class="t"><span>Experiencia <em id="xpTxt">0/100</em></span><div class="mini y"><i id="xpBar"></i></div></div>
     <div class="t"><span>Karma <em id="kTxt">60</em></span><div class="mini"><i id="kBar"></i></div></div>
+  </div>
+  <div class="quick">
+    <button class="qa qa--g" data-addaves><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg><span><b>Agregar aves</b><small>Lote o animal con nombre</small></span></button>
+    <button class="qa" data-g3dmain><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-6 9 6v9H3z"/><path d="M8 20v-5h8v5M3 11h18"/></svg><span><b>Galpón en 3D</b><small>Entra y mira tus aves</small></span></button>
   </div>
   <div class="chips" id="zChips"></div>
   <div class="map" id="map">
@@ -440,6 +454,15 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
   <div class="f2"><div class="f"><label>Valor del negocio (COP)</label><input name="valor" type="number" min="0" inputmode="numeric" required></div>
   <div class="f"><label>Tu comisión (%)</label><input name="pct" type="number" min="0" max="100" step="any" inputmode="decimal" value="5" required></div></div>
   <div class="dlg__a"><button class="btn" type="button" onclick="this.closest('dialog').close('cancel')">Cancelar</button><button class="btn btn--g" value="ok">Guardar</button></div>
+</form></dialog>
+
+<dialog id="dAdd"><form method="dialog">
+  <h3>¿Qué vas a agregar?</h3>
+  <div class="pick">
+    <button type="button" data-addkind="lote"><span class="zic" id="icLote"></span><div><b>Un lote de aves</b><small>Muchas aves juntas: engorde, pollitas, ponedoras, criollas, codornices, patos o pavos</small></div></button>
+    <button type="button" data-addkind="animal"><span class="zic" id="icAn"></span><div><b>Un animal con nombre</b><small>Tu gallina, gallo, pato o pavo favorito, con nombre propio</small></div></button>
+  </div>
+  <div class="dlg__a"><button class="btn" type="button" onclick="this.closest('dialog').close('cancel')">Cancelar</button></div>
 </form></dialog>
 
 <dialog id="dAnimal"><form method="dialog" id="fAnimal">
@@ -746,7 +769,9 @@ function zoneCard(id){
 function renderZone(){
   if(!sel){const h=health(),[st,cl]=status(h);
     $("#zcard").innerHTML=`<div class="zc__h"><span class="zic">${ICON.engorde}</span><div><h3>Toda la granja</h3><small>${active().length} lotes activos · ${num(birds())} aves</small></div><span class="badge ${cl}">${st}</span></div>
-     <div class="mets"><div><span>Engorde</span><b>${num(birds("engorde"))}</b></div><div><span>Pollitas</span><b>${num(birds("levante"))}</b></div><div><span>Ponedoras</span><b>${num(birds("postura"))}</b></div></div>`;return}
+     <div class="mets"><div><span>Engorde</span><b>${num(birds("engorde"))}</b></div><div><span>Pollitas</span><b>${num(birds("levante"))}</b></div><div><span>Ponedoras</span><b>${num(birds("postura"))}</b></div></div>
+     ${active().length?"":`<p class="empty" style="padding:14px 0 0">Tu granja está vacía. Empieza agregando un lote o tu primera gallina con nombre.</p>`}
+     <div class="acts"><button class="btn btn--g" data-addaves>+ Agregar aves</button><button class="btn" data-g3dmain>Ver en 3D</button></div>`;return}
   $("#zcard").innerHTML=zoneCard(sel);
 }
 
@@ -936,6 +961,9 @@ document.addEventListener("click",async e=>{
   if(D.cat){cat=D.cat;return renderAves()}
   if(D.ct){calcState().tab=D.ct;save();return renderCalc()}
   if(D.cs){cview=D.cs;$$("#cSeg button").forEach(x=>x.classList.toggle("on",x===b));$("#prosWrap").hidden=cview!=="pros";$("#misWrap").hidden=cview!=="mis";$("#redWrap").hidden=cview!=="red";return}
+  if(b.hasAttribute("data-addaves")){$("#icLote").innerHTML=ICON.postura;$("#icAn").innerHTML=ICON.gallo;return $("#dAdd").showModal()}
+  if(D.addkind){$("#dAdd").close();return D.addkind==="lote"?openDlg("dLote","postura"):openAnimal(null)}
+  if(b.hasAttribute("data-g3dmain")){const id=active()[0]?.id||(S.animals.some(a=>!a.lote)?"patio":"vacio");if(window.openBarn3D)return window.openBarn3D(id);return toast("El 3D todavía está cargando, intenta en un segundo")}
   if(D.sp){anSp=D.sp;$$("#spGrid .sp").forEach(x=>x.classList.toggle("on",x===b));return}
   if(D.editan)return openAnimal(D.editan);
   if(D.g3d){if(window.openBarn3D)return window.openBarn3D(D.g3d);return toast("El 3D todavía está cargando, intenta en un segundo")}
@@ -1090,7 +1118,7 @@ function label(text){const c=document.createElement('canvas');c.width=512;c.heig
 /* ---------- escena ---------- */
 const W=12,L=34;
 function build(id){
-  const S=F.S,isPatio=id==='patio',lote=isPatio?null:S.lotes.find(l=>l.id===id);
+  const S=F.S,isPatio=id==='patio',lote=(isPatio||id==='vacio')?null:S.lotes.find(l=>l.id===id);
   scene=new THREE.Scene();flock=[];named=[];
   const sky=new THREE.Color(isPatio?'#CFE6F2':'#E8EEF0');scene.background=sky;scene.fog=new THREE.Fog(sky,isPatio?25:30,isPatio?70:80);
   scene.add(new THREE.HemisphereLight(0xfffaf0,0x6b5a3e,isPatio?1.5:1.25));
@@ -1161,7 +1189,7 @@ function build(id){
     mesh.count=n;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;mesh.userData.flock=true;scene.add(mesh);flock.mesh=mesh;
   }
   // animales con nombre
-  S.animals.filter(a=>isPatio?!a.lote||!S.lotes.some(l=>l.id===a.lote&&!l.closed):a.lote===id).forEach(a=>{
+  S.animals.filter(a=>id==='vacio'?false:isPatio?!a.lote||!S.lotes.some(l=>l.id===a.lote&&!l.closed):a.lote===id).forEach(a=>{
     const k=F.SP[a.sp]?.m||'hen';const g=new THREE.Group();const m=new THREE.Mesh(birdGeo(k),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7}));
     const sc=k==='chick'?3:k==='quail'?2.6:1.9;m.scale.setScalar(sc);g.add(m);const lb=label(a.name);lb.position.y=(MODELS[k].hy+MODELS[k].hr)*sc+.28;g.add(lb);
     const ring=new THREE.Mesh(new THREE.RingGeometry(.26*sc,.31*sc,32),new THREE.MeshBasicMaterial({color:'#F4C46B',transparent:true,opacity:.8}));ring.rotation.x=-Math.PI/2;ring.position.y=.015;g.add(ring);
@@ -1216,6 +1244,7 @@ function chips(sel){const S=F.S,ls=F.active();
   $('#g3dChips').innerHTML=ls.map(l=>`<button data-gl="${l.id}" class="${l.id===sel?'on':''}">${F.esc(l.name)}</button>`).join('')+`<button data-gl="patio" class="${sel==='patio'?'on':''}">Patio</button>`;
   $('#g3dChips').querySelectorAll('button').forEach(b=>b.onclick=()=>open3d(b.dataset.gl))}
 function info(r){const S=F.S;
+  if(!r.isPatio&&!r.lote){$('#g3dT').textContent='Tu galpón';$('#g3dS').textContent='Está vacío: registra un lote y aquí verás tus aves';return}
   if(r.isPatio){const n=named.length;$('#g3dT').textContent='Patio';$('#g3dS').textContent=n?`${n} animal${n>1?'es':''} con nombre`:'Agrega animales con nombre sin lote para verlos aquí';return}
   const l=r.lote,al=F.alive(l),shown=flock.length;
   $('#g3dT').textContent=l.name;$('#g3dS').textContent=`${F.TYPE_N[l.type]} · ${F.num(al)} aves · ${F.ageOf(l)} días · ${F.mortPct(l).toFixed(1)}% mortalidad${shown<al?` · se ven ${shown}`:''}${named.length?` · ${named.length} con nombre`:''}`}
@@ -1224,7 +1253,7 @@ function open3d(id){
   ov.hidden=false;document.body.style.overflow='hidden';$('#g3dLoad').hidden=false;$('#g3dCard').hidden=true;
   if(!renderer){try{renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.5:2));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;cam=new THREE.PerspectiveCamera(55,1,.05,200)}
     catch(e){$('#g3dLoad').textContent='Este celular no puede mostrar 3D.';return}}
-  if(id!=='patio'&&!F.S.lotes.some(l=>l.id===id&&!l.closed))id=F.active()[0]?.id||'patio';
+  if(id!=='patio'&&id!=='vacio'&&!F.S.lotes.some(l=>l.id===id&&!l.closed))id=F.active()[0]?.id||'vacio';
   dispose();const r=build(id);current=id;info(r);chips(id);resize();orbit.auto=!reduce;$('#g3dHint').style.opacity=1;
   $('#g3dLoad').hidden=true;if(!running){running=true;clock.getDelta();loop()}
 }
