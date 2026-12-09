@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="Mi Granja">
 <title>Mi Granja — Julitas Farm</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3A2B'/%3E%3Cellipse cx='32' cy='35' rx='15' ry='19' fill='%23F4C46B'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231F3A2B'/%3E%3Cellipse cx='32' cy='35' rx='15' ry='19' fill='%23F4C46B'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -235,6 +236,22 @@ a{color:inherit;text-decoration:none}
 .pick button{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:16px;padding:14px;text-align:left}
 .pick .zic{width:50px;height:50px;background:#fff;flex:none}
 .pick b{display:block;font-size:16px}.pick small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.sync{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--muted);margin-top:4px}
+.sync::before{content:"";width:7px;height:7px;border-radius:50%;background:#cfcabd}
+.sync.ok::before{background:var(--leaf)}.sync.busy::before{background:var(--yolk)}.sync.off::before{background:var(--orange)}
+.wx{display:flex;gap:12px;align-items:center;margin-bottom:12px;padding:12px 14px}
+.wx__t{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.wx div{flex:1;min-width:0}.wx b{display:block;font-size:13px}.wx small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.wx .al{margin-top:6px;font-size:12px;font-weight:700;color:var(--orange)}.wx .al.cold{color:#2E6F96}
+.wx[hidden],.sensor[hidden],.sec[hidden]{display:none!important}
+.sensor{margin-bottom:12px}.sensor svg{width:100%;height:46px;display:block;margin-top:8px}
+.dot-n{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:10px;margin-left:4px;padding:0 5px}
+.tab{position:relative}.tab .dot-n{position:absolute;top:0;right:8px;margin:0}
+.items .it{display:grid;grid-template-columns:minmax(0,1fr) 64px 100px 28px;gap:6px;margin-bottom:6px}
+.items input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 8px;font-size:15px}
+.items .x{color:var(--red);font-size:18px}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-top:8px}
+.qrbox{display:grid;place-items:center;padding:10px}.qrbox img{width:220px;height:220px;image-rendering:pixelated}
 /* tabs */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 .tabs div{display:flex;max-width:520px;margin:0 auto;justify-content:space-around}
@@ -279,7 +296,7 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
 <!-- ============ GRANJA ============ -->
 <section class="view on" data-view="granja">
   <div class="top">
-    <div><h1>Mi Granja</h1><p id="farmSub">Julitas Farm · Fusagasugá</p></div>
+    <div><h1>Mi Granja</h1><p id="farmSub">Julitas Farm · Fusagasugá</p><span class="sync" id="sync">Solo en este celular</span></div>
     <button class="round" id="openSettings" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="#17211B" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
   </div>
   <div class="lvl">
@@ -291,6 +308,8 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
     <button class="qa qa--g" data-addaves><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg><span><b>Agregar aves</b><small>Lote o animal con nombre</small></span></button>
     <button class="qa" data-g3dmain><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-6 9 6v9H3z"/><path d="M8 20v-5h8v5M3 11h18"/></svg><span><b>Galpón en 3D</b><small>Entra y mira tus aves</small></span></button>
   </div>
+  <div class="wx card" id="wx" hidden></div>
+  <div class="card sensor" id="sensorCard" hidden></div>
   <div class="chips" id="zChips"></div>
   <div class="map" id="map">
     <svg id="farm" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" aria-label="Mapa de la granja"></svg>
@@ -306,6 +325,10 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
   <div class="sec" id="alertSec">
     <div class="sec__h"><h2>Vacunas próximas</h2><small>3 días</small></div>
     <div class="card" id="alerts" style="padding-block:4px"></div>
+  </div>
+  <div class="sec" id="webSec" hidden>
+    <div class="sec__h"><h2>Tu página web</h2><small>últimos 30 días</small></div>
+    <div class="funnel" id="webStats"></div>
   </div>
   <div class="sec"><a class="btn btn--g" style="width:100%" href="index.html#catalogo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Mostrar catálogo a un cliente</a></div>
 </section>
@@ -340,7 +363,11 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
 <!-- ============ CLIENTES ============ -->
 <section class="view" data-view="clientes">
   <div class="top"><div><h1>Clientes</h1><p id="cSub"></p></div><button class="round" data-open="dClient" aria-label="Nuevo cliente"><svg viewBox="0 0 24 24" fill="none" stroke="#17211B" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></button></div>
-  <div class="seg" id="cSeg" style="margin-bottom:14px"><button type="button" data-cs="pros" class="on">Prospectos</button><button type="button" data-cs="mis">Mis clientes</button><button type="button" data-cs="red">Mi red</button></div>
+  <div class="seg" id="cSeg" style="margin-bottom:14px"><button type="button" data-cs="ped">Pedidos <span class="dot-n" id="pedN" hidden></span></button><button type="button" data-cs="pros" class="on">Prospectos</button><button type="button" data-cs="mis">Mis clientes</button><button type="button" data-cs="red">Mi red</button></div>
+  <div id="pedWrap" hidden>
+    <div class="card" id="leads" style="padding-block:4px"></div>
+    <p class="hint2" style="color:var(--muted);font-size:12px;font-weight:600;margin-top:10px">Aquí llega cada pedido que alguien hace desde "Aparta tu lote" en la página, aunque no termine de enviar el WhatsApp.</p>
+  </div>
   <div id="prosWrap">
     <div class="funnel" id="funnel"></div>
     <div class="chips" id="prosMuni" style="padding-top:12px"></div>
@@ -381,6 +408,17 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
     <div class="seg" id="calcSeg" style="margin-bottom:10px"><button type="button" data-ct="serv">Servicios</button><button type="button" data-ct="com">Comisión</button><button type="button" data-ct="huevo">Huevo</button><button type="button" data-ct="engorde">Engorde</button></div>
     <div class="card"><div class="f2" id="calcIn"></div><div id="calcOut"></div>
     <p class="hint2" style="font-size:12px;color:var(--muted);font-weight:600;margin-top:10px">Los valores iniciales son de ejemplo: cámbialos por tus precios reales. Se guardan solos.</p></div>
+  </div>
+  <div class="sec">
+    <div class="sec__h"><h2>Cotizaciones y cobros</h2></div>
+    <div class="quick" style="margin-bottom:10px"><button class="qa qa--g" data-newdoc="cot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span><b>Cotización</b><small>PDF con tu marca</small></span></button>
+    <button class="qa" data-newdoc="cc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span><b>Cuenta de cobro</b><small>Para cobrar un trabajo</small></span></button></div>
+    <div class="card" id="docs" style="padding-block:4px"></div>
+  </div>
+  <div class="sec">
+    <div class="sec__h"><h2>Precios de mercado</h2><a class="btn btn--sm" href="https://www.dane.gov.co/index.php/estadisticas-por-tema/agropecuario/sistema-de-informacion-de-precios-sipsa" target="_blank" rel="noopener">Ver SIPSA</a></div>
+    <div class="card" id="market" style="padding-block:4px"></div>
+    <p class="hint2" style="color:var(--muted);font-size:12px;font-weight:600;margin-top:8px">Referencia para cotizar. Toca un precio para actualizarlo con el boletín del DANE o lo que te paguen en la zona.</p>
   </div>
   <div class="sec"><div class="sec__h"><h2>Movimientos</h2></div><div class="card" id="sales" style="padding-block:4px"></div></div>
 </section>
@@ -486,6 +524,26 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
   <div class="g3d__chips" id="g3dChips"></div>
 </div>
 
+<dialog id="dDoc"><form method="dialog" id="fDoc">
+  <h3 id="docTitle">Nueva cotización</h3>
+  <datalist id="dlClients"></datalist><datalist id="dlProds"></datalist>
+  <div class="f2"><div class="f"><label>Cliente</label><input name="client" list="dlClients" required></div><div class="f"><label>WhatsApp</label><input name="phone" type="tel" inputmode="tel"></div></div>
+  <div class="f"><label>Cédula o NIT del cliente (opcional)</label><input name="cid"></div>
+  <div class="f"><label>Detalle</label><div class="items" id="docItems"></div><button type="button" class="btn btn--sm" id="addItem">+ Agregar línea</button>
+    <div class="tot"><span>Total</span><span id="docTotal">$ 0</span></div></div>
+  <div class="f2"><div class="f" id="validF"><label>Válida por (días)</label><input name="valid" type="number" min="1" value="8"></div><div class="f"><label>Fecha</label><input name="date" type="date" required></div></div>
+  <div class="f"><label>Notas</label><textarea name="notes" rows="2" placeholder="Condiciones de entrega, abono, etc."></textarea></div>
+  <div class="dlg__a"><button class="btn" type="button" onclick="this.closest('dialog').close('cancel')">Cancelar</button><button class="btn btn--g" value="ok">Guardar y crear PDF</button></div>
+</form></dialog>
+
+<dialog id="dQR"><form method="dialog">
+  <h3 id="qrTitle">QR del catálogo</h3>
+  <div class="qrbox" id="qrBox"></div>
+  <p class="hint2" id="qrUrl" style="text-align:center;word-break:break-all;font-size:12px;color:var(--muted)"></p>
+  <p class="hint2" style="font-size:12px;color:var(--muted);font-weight:600">Imprímelo o muéstralo en la visita. Cuando lo escaneen, el panel marca que este negocio abrió tu catálogo.</p>
+  <div class="dlg__a"><button class="btn" type="button" id="qrShare">Compartir</button><button class="btn btn--g" value="ok">Listo</button></div>
+</form></dialog>
+
 <dialog id="dAsk"><form method="dialog">
   <h3 id="askT"></h3><p id="askP" style="color:var(--muted);font-weight:600;margin:-6px 0 12px"></p>
   <div class="f" id="askF"><input id="askI" type="number" inputmode="decimal" min="0" step="any"></div>
@@ -495,8 +553,18 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
 <dialog id="dSettings"><form method="dialog" id="fSettings">
   <h3>Ajustes</h3>
   <div class="f"><label>Temporada</label><div class="seg" id="seasonSw"><button type="button" data-s="baja">Baja · preparar</button><button type="button" data-s="alta">Alta · vender</button></div></div>
-  <div class="f2"><div class="f"><label>Tu nombre</label><input name="name"></div><div class="f"><label>Nueva contraseña</label><input name="pin" type="password" autocomplete="new-password" placeholder="Déjala vacía para no cambiarla"></div></div>
+  <div class="f"><label>Tu nombre</label><input name="name"></div>
+  <div class="f2"><div class="f"><label>Contraseña actual</label><input name="pinCur" type="password" autocomplete="current-password" placeholder="Solo para cambiarla"></div><div class="f"><label>Nueva contraseña</label><input name="pin" type="password" autocomplete="new-password" placeholder="Déjala vacía para no cambiarla"></div></div>
   <div class="f2"><div class="f"><label>Meta de reservas</label><input name="goal" type="number" min="1" inputmode="numeric"></div><div class="f"><label>Consumo diario de alimento (kg)</label><input name="feedDaily" type="number" min="0" step="any" inputmode="decimal"></div></div>
+  <div class="f"><label>Datos para cotizaciones y cuentas de cobro</label>
+    <div class="f2"><input name="bizName" placeholder="Nombre completo"><input name="bizId" placeholder="Cédula o NIT"></div>
+    <div class="f2" style="margin-top:8px"><input name="bizCity" placeholder="Ciudad"><input name="bizPhone" type="tel" placeholder="Celular / WhatsApp"></div>
+    <input name="bizMail" type="email" placeholder="Correo" style="margin-top:8px">
+    <textarea name="bizPay" rows="2" placeholder="Medios de pago (ej: Nequi 300..., Bancolombia ahorros ...)" style="margin-top:8px"></textarea>
+    <input name="bizLink" type="url" placeholder="Link de pago (Wompi, Bold, etc.) opcional" style="margin-top:8px">
+    <input name="bizNote" placeholder="Nota al pie (ej: régimen tributario) opcional" style="margin-top:8px">
+  </div>
+  <div class="f2"><div class="f"><label>Latitud (clima)</label><input name="lat" inputmode="decimal"></div><div class="f"><label>Longitud (clima)</label><input name="lng" inputmode="decimal"></div></div>
   <div class="f"><label>Link de tu página (para clientes)</label><input name="site" type="url" placeholder="https://julitas-farm.pages.dev"></div>
   <div class="f"><label>Tareas diarias (texto | XP)</label><textarea name="quests" rows="6"></textarea></div>
   <div class="f"><label>Respaldo</label>
@@ -506,6 +574,8 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
 </form></dialog>
 <div class="toast" id="toast"></div>
 
+<script src="vendor/jspdf.umd.min.js" defer></script>
+<script src="vendor/qrcode.js" defer></script>
 <script>
 {
 /* ============ CONFIG ============ */
@@ -581,10 +651,26 @@ function fresh(){return{name:"Juli",pin:"",xp:0,karma:60,season:"baja",goal:20,s
   stats:{vaxOnTime:0,vaxTotal:0,fullFeedDays:0}}}
 let S;
 try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"null")||{})}catch(e){S=fresh()}
-S.pros=S.pros||{};S.animals=S.animals||[];S.red=S.red||[];S.deals=S.deals||[];
-S.stats=Object.assign({vaxOnTime:0,vaxTotal:0,fullFeedDays:0},S.stats);
-S.lotes.forEach(l=>{if(l.age0==null)l.age0=1;if(!l.code)l.code="LOT-"+String(S.lotes.indexOf(l)+1).padStart(3,"0")});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("No se pudo guardar en este navegador")}};
+function norm(){S.pros=S.pros||{};S.animals=S.animals||[];S.red=S.red||[];S.deals=S.deals||[];S.docs=S.docs||[];S.biz=S.biz||{};S.geo=S.geo||{lat:4.3367,lng:-74.3638};
+  S.market=S.market||[{id:"pollo",n:"Pollo entero sin vísceras, mayorista Bogotá",v:15250,u:"kg",d:"2026-12-07",src:"SIPSA-DANE"},{id:"huevoAA",n:"Huevo blanco AA, región Andina",v:600,u:"unidad",d:"2026-10-26",src:"SIPSA-DANE vía Agronegocios"},{id:"pollito",n:"Pollito de un día",v:2600,u:"ave",d:"2024",src:"Agronegocios (actualizar)"},{id:"enpie",n:"Pollo en pie en Fusagasugá",v:0,u:"kg",d:"",src:"Pregunta en la plaza"}];
+  S.stats=Object.assign({vaxOnTime:0,vaxTotal:0,fullFeedDays:0},S.stats);
+  S.lotes.forEach(l=>{if(l.age0==null)l.age0=1;if(!l.code)l.code="LOT-"+String(S.lotes.indexOf(l)+1).padStart(3,"0")})}
+norm();
+/* ---------- servidor ---------- */
+const API={on:false,dirty:false,timer:null,busy:false};
+async function api(path,opt={}){const r=await fetch("/api"+path,{credentials:"same-origin",headers:{"content-type":"application/json"},...opt,body:opt.body?JSON.stringify(opt.body):undefined});
+  let d={};try{d=await r.json()}catch(_){}if(!r.ok){const e=new Error(d.error||("Error "+r.status));e.status=r.status;throw e}return d}
+function setSync(t,c){const el=document.getElementById("sync");if(el){el.textContent=t;el.className="sync "+(c||"")}}
+function localSave(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("No se pudo guardar en este navegador")}}
+const save=()=>{localSave();if(API.on){API.dirty=true;clearTimeout(API.timer);API.timer=setTimeout(push,1200);setSync("Guardando…","busy")}};
+async function push(){if(!API.on||API.busy||!API.dirty)return;if(!navigator.onLine){setSync("Sin señal · se guarda en el celular","off");return}
+  API.busy=true;API.dirty=false;try{const r=await api("/state",{method:"PUT",body:{data:S,base:S._synced||0}});S._synced=r.updated;localSave();setSync("Sincronizado","ok")}
+  catch(e){API.dirty=true;if(e.status===401){API.on=false;lockOn()}setSync("Sin señal · se guarda en el celular","off")}finally{API.busy=false;if(API.dirty)API.timer=setTimeout(push,5000)}}
+async function pull(first){try{const r=await api("/state");
+    if(r.data&&r.updated>(S._synced||0)&&!API.dirty){S=Object.assign(fresh(),r.data);S._synced=r.updated;norm();localSave();if(typeof render==="function")render()}
+    else if(!r.data||first&&(S._synced||0)===0&&S.log.length>1){API.dirty=true;await push()}
+    setSync("Sincronizado","ok")}catch(e){if(e.status===401){API.on=false;lockOn()}else setSync("Sin señal · se guarda en el celular","off")}}
+addEventListener("online",()=>{if(API.on){API.dirty=true;push();refreshRemote()}});
 
 /* ---------- juego ---------- */
 function levelInfo(xp){let L=1,need=100,r=xp;while(r>=need){r-=need;L++;need=100+(L-1)*50}return{level:L,cur:r,need}}
@@ -789,7 +875,7 @@ function render(){
   const soon=vaxList().filter(x=>x.d<=3).slice(0,6);
   $("#alertSec").style.display=soon.length?"block":"none";
   $("#alerts").innerHTML=soon.map(x=>`<div class="row"><div><b>${esc(x.v.name)}</b><small>${esc(x.l.name)} · día ${x.v.day}</small></div><div class="row__a"><span class="badge ${x.d<0?"bad":x.d===0?"warn":"n"}">${x.d<0?`atrasada ${-x.d}d`:x.d===0?"hoy":`en ${x.d}d`}</span><button class="btn btn--sm btn--g" data-vx="${x.l.id}|${x.v.id}">Aplicada</button></div></div>`).join("");
-  renderAves();renderClients();renderPros();renderRed();renderAnimals();renderSales();renderCalc();renderAch();
+  renderAves();renderClients();renderPros();renderRed();renderAnimals();renderDocs();renderMarket();renderLeads();renderWeb();renderSales();renderCalc();renderAch();
 }
 let cat="engorde";
 function ring(p,color){const r=32,c=2*Math.PI*r,v=Math.max(0,Math.min(1,p));return`<svg viewBox="0 0 78 78"><circle cx="39" cy="39" r="${r}" fill="none" stroke="#ECE7DC" stroke-width="7"/><circle cx="39" cy="39" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-v)}" style="transition:stroke-dashoffset .8s"/></svg>`}
@@ -837,8 +923,8 @@ function renderPros(){
   $("#pros").innerHTML=list.length?list.map(p=>{const s0=S.pros[p.id]||{},k=s0.st||0;
     return`<div class="pc st${k}"><div class="pc__h"><div><b>${esc(p.n)}</b><small>${CAT_N[p.cat]} · ${esc(p.muni)}${p.rat?" · ★ "+esc(p.rat):""}</small><small>${esc(p.dir)}${p.tel?" · "+telFmt(p.tel):""}</small></div><span class="prio ${p.prio}">${p.prio}</span></div>
     <div class="offer"><em>Qué ofrecerle</em>${esc(OFFER[p.cat])}</div>
-    ${p.note?`<p class="why">${esc(p.note)}</p>`:""}${s0.note?`<p class="why" style="color:var(--ink)">Nota: ${esc(s0.note)}</p>`:""}
-    <div class="acts">${p.tel?`<a class="btn btn--sm" href="tel:${p.tel}">Llamar</a>`:""}${isCel(p.tel)?`<a class="btn btn--sm btn--g" target="_blank" rel="noopener" href="${waLink(p.tel,WA_MSG[p.cat](p.n)+(S.site?"\n\n"+S.site:""))}">WhatsApp</a>`:""}<a class="btn btn--sm" target="_blank" rel="noopener" href="${mapsLink(p)}">Cómo llegar</a><button class="btn btn--sm" data-pnote="${p.id}">Nota</button>
+    ${STATS&&STATS.refs.some(r=>r.ref===p.id&&r.ev==="visita")?`<p class="badge" style="margin-top:8px">Abrió tu catálogo</p>`:""}${p.note?`<p class="why">${esc(p.note)}</p>`:""}${s0.note?`<p class="why" style="color:var(--ink)">Nota: ${esc(s0.note)}</p>`:""}
+    <div class="acts">${p.tel?`<a class="btn btn--sm" href="tel:${p.tel}">Llamar</a>`:""}${isCel(p.tel)?`<a class="btn btn--sm btn--g" target="_blank" rel="noopener" href="${waLink(p.tel,WA_MSG[p.cat](p.n)+"\n\n"+siteUrl()+"?r="+p.id)}">WhatsApp</a>`:""}<button class="btn btn--sm" data-qr="${p.id}">QR</button><a class="btn btn--sm" target="_blank" rel="noopener" href="${mapsLink(p)}">Cómo llegar</a><button class="btn btn--sm" data-pnote="${p.id}">Nota</button>
     <select data-pst="${p.id}" aria-label="Estado">${PST.map((t,i)=>`<option value="${i}" ${i===k?"selected":""}>${t}</option>`).join("")}</select></div></div>`}).join("")
     :`<div class="card empty">Nada con esos filtros.</div>`;
 }
@@ -880,7 +966,7 @@ function openAnimal(id){
   $("#dAnimal").showModal()}
 function renderClients(){
   const q=($("#cSearch").value||"").toLowerCase(),list=S.clients.filter(c=>(c.name+" "+c.town).toLowerCase().includes(q));
-  const site=S.site||location.origin+location.pathname.replace(/admin\.html$/,"");
+  const site=siteUrl();
   $("#cSub").textContent=`${S.clients.length} en tu cartera`;
   $("#clients").innerHTML=list.length?list.map(c=>{const n=S.sales.filter(s=>s.clientId===c.id).length,f=c.name.split(" ")[0];
     return`<div class="row"><div><b>${esc(c.name)}</b><small>${esc(c.town||"—")} · ${n} compra${n===1?"":"s"}${c.notes?" · "+esc(c.notes):""}</small></div><div class="row__a">${c.phone?`<a class="btn btn--sm btn--g" target="_blank" rel="noopener" href="${waLink(c.phone,`Hola ${f}, te comparto el catálogo de Julitas Farm: ${site}`)}">Catálogo</a><a class="btn btn--sm" target="_blank" rel="noopener" href="${waLink(c.phone,"Hola "+f)}">WA</a>`:""}<button class="btn btn--sm" data-delc="${c.id}" aria-label="Borrar">×</button></div></div>`}).join("")
@@ -960,10 +1046,19 @@ document.addEventListener("click",async e=>{
     return reward(late?5:12,late?0:2,`Ración ${FEEDS[i].t} servida${late?" (tarde)":""}`,b)}
   if(D.cat){cat=D.cat;return renderAves()}
   if(D.ct){calcState().tab=D.ct;save();return renderCalc()}
-  if(D.cs){cview=D.cs;$$("#cSeg button").forEach(x=>x.classList.toggle("on",x===b));$("#prosWrap").hidden=cview!=="pros";$("#misWrap").hidden=cview!=="mis";$("#redWrap").hidden=cview!=="red";return}
+  if(D.cs){cview=D.cs;$$("#cSeg button").forEach(x=>x.classList.toggle("on",x===b));$("#prosWrap").hidden=cview!=="pros";$("#pedWrap").hidden=cview!=="ped";$("#misWrap").hidden=cview!=="mis";$("#redWrap").hidden=cview!=="red";return}
   if(b.hasAttribute("data-addaves")){$("#icLote").innerHTML=ICON.postura;$("#icAn").innerHTML=ICON.gallo;return $("#dAdd").showModal()}
   if(D.addkind){$("#dAdd").close();return D.addkind==="lote"?openDlg("dLote","postura"):openAnimal(null)}
   if(b.hasAttribute("data-g3dmain")){const id=active()[0]?.id||(S.animals.some(a=>!a.lote)?"patio":"vacio");if(window.openBarn3D)return window.openBarn3D(id);return toast("El 3D todavía está cargando, intenta en un segundo")}
+  if(D.newdoc)return openDoc(D.newdoc);
+  if(D.pdf){const d=S.docs.find(x=>x.id===D.pdf);return d&&sharePDF(d)}
+  if(D.docst){const[id,st]=D.docst.split("|");return setDocStatus(id,st,b)}
+  if(D.mkt){const m=S.market.find(x=>x.id===D.mkt);const v=await ask(m.n,"Precio en pesos por "+m.u,m.v||null);if(v==null||isNaN(v))return;m.v=Math.round(v);m.d=today();m.src="Actualizado por ti";save();return renderMarket()}
+  if(D.qr){const p=PROSPECTS.find(x=>x.id===D.qr);return p&&showQR(p)}
+  if(D.lead2res){const l=LEADS.find(x=>String(x.id)===D.lead2res);if(!l)return;const v=await ask("Valor de la reserva",`${l.qty||""} ${l.product||""} para ${l.name}`,null);if(v==null||isNaN(v))return;
+    let c=S.clients.find(c=>c.name===l.name);if(!c){c={id:uid(),name:l.name,phone:l.phone,town:l.town,notes:"Pedido web",created:today()};S.clients.unshift(c)}
+    S.sales.push({id:uid(),clientId:c.id,product:l.product||"Pedido web",qty:+l.qty||1,total:Math.round(v),status:"reservado",date:today()});
+    try{await api("/leads/"+l.id,{method:"PATCH",body:{status:"reservado"}});l.status="reservado"}catch(_){}return reward(20,2,"Pedido web convertido en reserva: "+l.name,b)}
   if(D.sp){anSp=D.sp;$$("#spGrid .sp").forEach(x=>x.classList.toggle("on",x===b));return}
   if(D.editan)return openAnimal(D.editan);
   if(D.g3d){if(window.openBarn3D)return window.openBarn3D(D.g3d);return toast("El 3D todavía está cargando, intenta en un segundo")}
@@ -996,7 +1091,8 @@ document.addEventListener("click",async e=>{
 $("#cSearch").addEventListener("input",renderClients);
 $("#pSearch").addEventListener("input",renderPros);
 $("#calcIn").addEventListener("input",e=>{const k=e.target.dataset.ck;if(!k)return;const c=calcState();c[c.tab][k]=Math.max(0,parseFloat(e.target.value)||0);save();renderCalc(false)});
-document.addEventListener("change",e=>{const el=e.target.closest("[data-pst]");if(el)return setProsState(el.dataset.pst,+el.value,el);const dl=e.target.closest("[data-dst]");if(dl)setDeal(dl.dataset.dst,+dl.value,dl)});
+document.addEventListener("change",async e=>{const ls=e.target.closest("[data-lst]");if(ls){try{await api("/leads/"+ls.dataset.lst,{method:"PATCH",body:{status:ls.value}});const l=LEADS.find(x=>String(x.id)===ls.dataset.lst);if(l)l.status=ls.value;renderLeads()}catch(err){toast(err.message)}return}
+  const el=e.target.closest("[data-pst]");if(el)return setProsState(el.dataset.pst,+el.value,el);const dl=e.target.closest("[data-dst]");if(dl)setDeal(dl.dataset.dst,+dl.value,dl)});
 $("#loteType").addEventListener("change",e=>$("#planTxt").value=TEMPLATES[e.target.value]||"");
 $("#dLote").addEventListener("close",function(){if(this.returnValue!=="ok")return;const f=$("#fLote");
   const a0=Math.max(1,+f.age0.value||1);
@@ -1019,27 +1115,156 @@ $("#dSale").addEventListener("close",function(){if(this.returnValue!=="ok")retur
   const bonus=Math.min(30,Math.floor(s.total/100000)*2);reward(s.status==="pagado"?20+bonus:10,s.status==="pagado"?2:1,(s.status==="pagado"?"Venta: ":"Reserva: ")+`${s.product} × ${s.qty}`)});
 
 let seasonTmp;
-$("#openSettings").addEventListener("click",()=>{const f=$("#fSettings");f.name.value=S.name;f.pin.value="";f.goal.value=S.goal;f.site.value=S.site;f.feedDaily.value=S.feedDaily||"";f.quests.value=S.questsTxt;seasonTmp=S.season;paintSeason();$("#dSettings").showModal()});
+$("#openSettings").addEventListener("click",()=>{const f=$("#fSettings");f.name.value=S.name;f.pin.value="";f.pinCur.value="";["bizName","bizId","bizCity","bizPhone","bizMail","bizPay","bizLink","bizNote"].forEach(k=>f[k].value=S.biz[k]||"");f.lat.value=S.geo.lat;f.lng.value=S.geo.lng;f.goal.value=S.goal;f.site.value=S.site;f.feedDaily.value=S.feedDaily||"";f.quests.value=S.questsTxt;seasonTmp=S.season;paintSeason();$("#dSettings").showModal()});
 function paintSeason(){$$("#seasonSw button").forEach(b=>b.classList.toggle("on",b.dataset.s===seasonTmp))}
 $("#seasonSw").addEventListener("click",e=>{const b=e.target.closest("button");if(b){seasonTmp=b.dataset.s;paintSeason()}});
-$("#dSettings").addEventListener("close",function(){if(this.returnValue!=="ok")return;const f=$("#fSettings");
-  S.name=f.name.value.trim()||"Juli";const np=f.pin.value.trim();if(np){sha(np).then(h=>{S.pwHash=h;try{localStorage.setItem("mg-ok",h)}catch(_){}save();toast("Contraseña cambiada")})}S.goal=Math.max(1,+f.goal.value||20);S.site=f.site.value.trim();S.feedDaily=Math.max(0,+f.feedDaily.value||0);
+$("#dSettings").addEventListener("close",async function(){if(this.returnValue!=="ok")return;const f=$("#fSettings");
+  S.name=f.name.value.trim()||"Juli";S.goal=Math.max(1,+f.goal.value||20);S.site=f.site.value.trim();S.feedDaily=Math.max(0,+f.feedDaily.value||0);
+  ["bizName","bizId","bizCity","bizPhone","bizMail","bizPay","bizLink","bizNote"].forEach(k=>S.biz[k]=f[k].value.trim());
+  const la=parseFloat(f.lat.value),ln=parseFloat(f.lng.value);if(!isNaN(la)&&!isNaN(ln)&&(la!==S.geo.lat||ln!==S.geo.lng)){S.geo={lat:la,lng:ln};try{localStorage.removeItem("jf-wx")}catch(_){}loadWeather()}
   if(f.quests.value.trim()!==S.questsTxt){S.questsTxt=f.quests.value.trim()||DEFAULT_QUESTS;S.daily.done=[]}
   if(seasonTmp!==S.season){S.season=seasonTmp;S.log.unshift({t:Date.now(),text:"Cambio a temporada "+seasonTmp,xp:0,karma:0})}
-  save();render();toast("Ajustes guardados")});
+  save();render();toast("Ajustes guardados");
+  const np=f.pin.value.trim();if(np){if(API.on){try{await api("/password",{method:"POST",body:{current:f.pinCur.value.trim(),next:np}});toast("Contraseña cambiada")}catch(e){toast(e.message)}}
+    else{S.pwHash=await sha(np);try{localStorage.setItem("mg-ok",S.pwHash)}catch(_){}save();toast("Contraseña cambiada en este celular")}}});
 $("#exp").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"}));a.download=`mi-granja-${today()}.json`;a.click()});
-$("#imp").addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{const d=JSON.parse(t);if(!d.lotes)throw 0;S=Object.assign(fresh(),d);save();render();toast("Respaldo cargado")}catch(_){toast("Ese archivo no es un respaldo válido")}})});
-$("#logout").addEventListener("click",()=>{try{localStorage.removeItem("mg-ok")}catch(_){}location.reload()});
-$("#wipe").addEventListener("click",async()=>{$("#dSettings").close();if(await ask("¿Borrar todo?","Se pierde el progreso guardado en este celular.",null,false,"Borrar todo")){S=fresh();save();render()}});
+$("#imp").addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{const d=JSON.parse(t);if(!d.lotes)throw 0;S=Object.assign(fresh(),d);norm();save();render();toast("Respaldo cargado")}catch(_){toast("Ese archivo no es un respaldo válido")}})});
+$("#logout").addEventListener("click",async()=>{try{localStorage.removeItem("mg-ok")}catch(_){}if(API.on){try{await push();await api("/logout",{method:"POST"})}catch(_){}}location.reload()});
+$("#wipe").addEventListener("click",async()=>{$("#dSettings").close();if(await ask("¿Borrar todo?","Se pierde todo el progreso, también en la nube.",null,false,"Borrar todo")){S=fresh();norm();save();render()}});
 
 const DEFAULT_PW="54bcea844d099e6b6b58446cf93395141bbf4d62568b829e13cb508319e9fea1";
 async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-async function unlock(){const ok=(await sha($("#pinIn").value.trim()))===(S.pwHash||DEFAULT_PW);
-  if(ok){$("#lock").classList.remove("on");try{localStorage.setItem("mg-ok",S.pwHash||DEFAULT_PW)}catch(_){}}else{$("#pinIn").value="";toast("Contraseña incorrecta")}}
+function lockOn(){$("#lock").classList.add("on")}
+async function unlock(){const pw=$("#pinIn").value.trim();if(!pw)return;
+  try{await api("/login",{method:"POST",body:{password:pw}});API.on=true;$("#lock").classList.remove("on");$("#pinIn").value="";setSync("Conectando…","busy");await pull(true);refreshRemote();return}
+  catch(e){if(e.status===401||e.status===429){$("#pinIn").value="";return toast(e.message)}}
+  const ok=(await sha(pw))===(S.pwHash||DEFAULT_PW);
+  if(ok){$("#lock").classList.remove("on");try{localStorage.setItem("mg-ok",S.pwHash||DEFAULT_PW)}catch(_){}setSync("Solo en este celular")}else{$("#pinIn").value="";toast("Contraseña incorrecta")}}
 $("#pinGo").addEventListener("click",unlock);$("#pinIn").addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
-let okKey=null;try{okKey=localStorage.getItem("mg-ok")}catch(_){}if(okKey!==(S.pwHash||DEFAULT_PW))$("#lock").classList.add("on");
+(async()=>{try{await api("/me");API.on=true;setSync("Conectando…","busy");await pull(true);refreshRemote()}
+  catch(e){if(e.status===401){lockOn()}else{let okKey=null;try{okKey=localStorage.getItem("mg-ok")}catch(_){}if(okKey!==(S.pwHash||DEFAULT_PW))lockOn();setSync(navigator.onLine?"Solo en este celular":"Sin señal · se guarda en el celular","off")}}})();
+setInterval(()=>{if(API.on&&!API.dirty&&document.visibilityState==="visible"){pull();refreshRemote()}},60000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&API.on){pull();refreshRemote()}else if(API.on)push()});
 
-window.FARM={get S(){return S},alive,ageOf,active,TYPE_N,SP,ICON,esc,mortPct,ageTxt,openAnimal,num};
+/* ---------- pedidos web, estadísticas, sensores ---------- */
+let LEADS=[],STATS=null,SENS=[];
+async function refreshRemote(){if(!API.on)return;
+  try{LEADS=(await api("/leads")).leads||[]}catch(_){}
+  try{STATS=await api("/stats")}catch(_){}
+  try{SENS=(await api("/sensor")).readings||[]}catch(_){}
+  renderLeads();renderWeb();renderSensor();renderPros()}
+const LST={nuevo:"Nuevo",contactado:"Contactado",reservado:"Reservado",cerrado:"Cerrado",descartado:"Descartado"};
+function renderLeads(){const n=LEADS.filter(l=>l.status==="nuevo").length;
+  $("#pedN").hidden=!n;$("#pedN").textContent=n;
+  let tb=document.querySelector('[data-tab="clientes"] .dot-n');if(!tb){tb=document.createElement("span");tb.className="dot-n";document.querySelector('[data-tab="clientes"]').appendChild(tb)}tb.hidden=!n;tb.textContent=n;
+  $("#leads").innerHTML=!API.on?`<p class="empty">Los pedidos web aparecen cuando el panel está conectado a la base de datos.</p>`:LEADS.length?LEADS.map(l=>`<div class="row" style="flex-wrap:wrap"><div style="flex:1;min-width:0"><b>${esc(l.name)}${l.status==="nuevo"?' <span class="badge warn" style="font-size:10px">Nuevo</span>':""}</b>
+    <small>${esc(l.product||"")} · ${esc(l.qty||"?")} aves · ${esc(l.town||"")} · para ${esc(l.when_txt||"por definir")}</small><small>${new Date(l.created).toLocaleString("es-CO",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}${l.phone?" · "+esc(l.phone):""}${l.ref?" · vino de un QR":""}</small>${l.notes?`<small>${esc(l.notes)}</small>`:""}</div>
+    <div class="acts" style="width:100%;margin-top:8px">${l.phone?`<a class="btn btn--sm btn--g" target="_blank" rel="noopener" href="${waLink(l.phone,`Hola ${String(l.name).split(" ")[0]}, soy Juliana de Julitas Farm. Recibí tu pedido de ${l.qty||""} ${l.product||"aves"}. `)}">WhatsApp</a>`:""}<button class="btn btn--sm" data-lead2res="${l.id}">Pasar a reserva</button>
+    <select data-lst="${l.id}" style="flex:1;min-width:120px;background:var(--bg);border:0;border-radius:11px;padding:8px;font-weight:800;font-size:12px">${Object.entries(LST).map(([k,v])=>`<option value="${k}" ${k===l.status?"selected":""}>${v}</option>`).join("")}</select></div></div>`).join("")
+    :`<p class="empty">Todavía no hay pedidos desde la página. Comparte el link en tu Instagram y WhatsApp.</p>`}
+function renderWeb(){if(!STATS){$("#webSec").hidden=true;return}$("#webSec").hidden=false;
+  const c=ev=>STATS.byDay.filter(r=>r.ev===ev).reduce((a,r)=>a+r.n,0);
+  $("#webStats").innerHTML=[["Visitas",c("visita")],["Clics WhatsApp",c("whatsapp")+c("cotizar")],["Pedidos",c("pedido")],["QR abiertos",new Set(STATS.refs.filter(r=>r.ev==="visita").map(r=>r.ref)).size]].map(([t,n])=>`<div><b>${num(n)}</b><span>${t}</span></div>`).join("")}
+function renderSensor(){const el=$("#sensorCard");if(!SENS.length){el.hidden=true;window.FARM&&(window.FARM.sensor=null);return}el.hidden=false;
+  const last=SENS[SENS.length-1],ago=Math.round((Date.now()-last.ts)/60000),temps=SENS.map(r=>r.temp).filter(v=>v!=null);
+  const mn=Math.min(...temps),mx=Math.max(...temps),W=300,H=46;const pts=SENS.filter(r=>r.temp!=null).map((r,i,a)=>`${(i/(a.length-1||1)*W).toFixed(1)},${(H-4-(r.temp-mn)/((mx-mn)||1)*(H-8)).toFixed(1)}`).join(" ");
+  const warn=last.temp>=30?"Temperatura alta: ventila y revisa agua":last.temp!=null&&last.temp<=14?"Frío: revisa criadoras y cortinas":last.nh3>=25?"Amoníaco alto: ventila y cambia la cama húmeda":"";
+  el.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline"><b>Sensor del galpón</b><small style="color:var(--muted);font-weight:600">hace ${ago<1?"menos de 1":ago} min</small></div>
+  <div class="mets" style="margin-top:8px"><div><span>Temperatura</span><b>${last.temp!=null?last.temp.toFixed(1)+"°":"—"}</b></div><div><span>Humedad</span><b>${last.hum!=null?Math.round(last.hum)+"%":"—"}</b></div><div><span>Amoníaco</span><b>${last.nh3!=null?Math.round(last.nh3)+" ppm":"—"}</b></div></div>
+  ${temps.length>1?`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="#3E7B4F" stroke-width="2"/></svg><small style="color:var(--muted);font-size:11px;font-weight:600">Últimas 24 h · mín ${mn.toFixed(1)}° · máx ${mx.toFixed(1)}°</small>`:""}
+  ${warn?`<p class="badge warn" style="margin-top:8px">${warn}</p>`:""}`;if(window.FARM)window.FARM.sensor=last}
+
+/* ---------- clima (Open-Meteo) ---------- */
+const WXC={0:"Despejado",1:"Mayormente despejado",2:"Parcialmente nublado",3:"Nublado",45:"Niebla",48:"Niebla",51:"Llovizna",53:"Llovizna",55:"Llovizna",61:"Lluvia",63:"Lluvia",65:"Lluvia fuerte",80:"Chubascos",81:"Chubascos",82:"Chubascos fuertes",95:"Tormenta",96:"Tormenta",99:"Tormenta"};
+async function loadWeather(){let c=null;try{c=JSON.parse(localStorage.getItem("jf-wx")||"null")}catch(_){}
+  if(c&&Date.now()-c.t<30*60e3)return renderWeather(c.d);
+  try{const u=`https://api.open-meteo.com/v1/forecast?latitude=${S.geo.lat}&longitude=${S.geo.lng}&current=temperature_2m,relative_humidity_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FBogota&forecast_days=2`;
+    const d=await (await fetch(u)).json();try{localStorage.setItem("jf-wx",JSON.stringify({t:Date.now(),d}))}catch(_){}renderWeather(d)}catch(_){if(c)renderWeather(c.d)}}
+function renderWeather(d){if(!d||!d.current)return;const el=$("#wx");el.hidden=false;
+  const cur=d.current,mx=d.daily.temperature_2m_max[0],mn=d.daily.temperature_2m_min[0],rain=d.daily.precipitation_probability_max[0];
+  const young=active().some(l=>(l.type==="engorde"&&ageOf(l)<21)||(l.type==="levante"&&ageOf(l)<28));
+  const al=[];if(mx>=30)al.push(["Calor fuerte hoy: abre cortinas, agua fresca y evita manejar aves al mediodía",""]);
+  if(mn<=13&&young)al.push(["Noche fría con aves pequeñas: revisa criadoras y cierra cortinas","cold"]);
+  if(rain>=70)al.push(["Alta probabilidad de lluvia: revisa cortinas y que no se moje la cama",""]);
+  el.innerHTML=`<span class="wx__t">${Math.round(cur.temperature_2m)}°</span><div><b>${WXC[cur.weather_code]||"Clima"} · ${Math.round(cur.relative_humidity_2m)}% humedad</b><small>Hoy máx ${Math.round(mx)}° · mín ${Math.round(mn)}° · lluvia ${rain??0}%</small>${al.map(([t,c])=>`<p class="al ${c}">${t}</p>`).join("")}</div>`}
+
+/* ---------- precios de mercado ---------- */
+function renderMarket(){$("#market").innerHTML=S.market.map(m=>`<button class="row" style="width:100%;text-align:left" data-mkt="${m.id}"><div><b style="font-weight:700">${esc(m.n)}</b><small>${esc(m.src)}${m.d?" · "+esc(m.d):""}</small></div><b>${m.v?cop(m.v)+" / "+esc(m.u):"Toca para poner"}</b></button>`).join("")}
+
+/* ---------- QR por prospecto ---------- */
+const siteUrl=()=>(S.site||location.origin+"/").replace(/\/?$/,"/");
+function showQR(p){const url=siteUrl()+"?r="+p.id;$("#qrTitle").textContent=p.n;$("#qrUrl").textContent=url;
+  try{const q=qrcode(0,"M");q.addData(url);q.make();$("#qrBox").innerHTML=q.createImgTag(8,16)}catch(_){$("#qrBox").textContent="No se pudo generar el QR"}
+  $("#qrShare").onclick=async()=>{try{const img=$("#qrBox img");const blob=await (await fetch(img.src)).blob();const file=new File([blob],"QR-"+p.n.replace(/[^\w]+/g,"-")+".gif",{type:blob.type});
+    if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:"Catálogo Julitas Farm"});else{const a=document.createElement("a");a.href=img.src;a.download=file.name;a.click()}}catch(_){}};
+  $("#dQR").showModal()}
+
+/* ---------- cotizaciones y cuentas de cobro ---------- */
+let docKind="cot",docItems=[];
+function numLetras(n){n=Math.round(n);if(n===0)return"cero";
+  const U=["","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte","veintiuno","veintidós","veintitrés","veinticuatro","veinticinco","veintiséis","veintisiete","veintiocho","veintinueve"];
+  const D=["","","","treinta","cuarenta","cincuenta","sesenta","setenta","ochenta","noventa"],C=["","ciento","doscientos","trescientos","cuatrocientos","quinientos","seiscientos","setecientos","ochocientos","novecientos"];
+  const h=x=>{if(x===0)return"";if(x===100)return"cien";const c=Math.floor(x/100),r=x%100;let t=C[c];if(r){t+=(t?" ":"")+(r<30?U[r]:D[Math.floor(r/10)]+(r%10?" y "+U[r%10]:""))}return t};
+  const blk=(x,sing,plur)=>x===0?"":x===1?sing:h(x).replace(/uno$/,"un")+" "+plur;
+  const mill=Math.floor(n/1e6),miles=Math.floor(n%1e6/1000),rest=n%1000;
+  return [blk(mill,"un millón","millones"),miles===1?"mil":miles?h(miles).replace(/uno$/,"un")+" mil":"",h(rest)].filter(Boolean).join(" ").trim()}
+function docItemsHTML(){$("#docItems").innerHTML=docItems.map((it,i)=>`<div class="it"><input data-di="${i}" data-dk="d" list="dlProds" placeholder="Producto o servicio" value="${esc(it.d)}"><input data-di="${i}" data-dk="q" type="number" inputmode="decimal" min="0" step="any" placeholder="Cant." value="${it.q}"><input data-di="${i}" data-dk="p" type="number" inputmode="numeric" min="0" placeholder="Valor unit." value="${it.p}"><button type="button" class="x" data-delitem="${i}" aria-label="Quitar">×</button></div>`).join("");docTotal()}
+const docSum=items=>items.reduce((a,it)=>a+(+it.q||0)*(+it.p||0),0);
+function docTotal(){$("#docTotal").textContent=cop(docSum(docItems))}
+function openDoc(kind){docKind=kind;docItems=[{d:"",q:1,p:""}];const f=$("#fDoc");f.reset();f.date.value=today();
+  $("#docTitle").textContent=kind==="cot"?"Nueva cotización":"Nueva cuenta de cobro";$("#validF").style.display=kind==="cot"?"":"none";
+  $("#dlClients").innerHTML=[...new Set([...S.clients.map(c=>c.name),...S.red.map(c=>c.name)])].map(n=>`<option value="${esc(n)}">`).join("");
+  $("#dlProds").innerHTML=PRODUCTS.map(p=>`<option value="${esc(p)}">`).join("");docItemsHTML();$("#dDoc").showModal()}
+$("#fDoc").addEventListener("input",e=>{const t=e.target;if(t.dataset.di!=null){docItems[+t.dataset.di][t.dataset.dk]=t.value;docTotal()}
+  if(t.name==="client"){const c=S.clients.find(c=>c.name===t.value)||S.red.find(c=>c.name===t.value);if(c&&c.phone&&!$("#fDoc").phone.value)$("#fDoc").phone.value=c.phone}});
+$("#addItem").addEventListener("click",()=>{docItems.push({d:"",q:1,p:""});docItemsHTML()});
+$("#docItems").addEventListener("click",e=>{const b=e.target.closest("[data-delitem]");if(b&&docItems.length>1){docItems.splice(+b.dataset.delitem,1);docItemsHTML()}});
+$("#dDoc").addEventListener("close",function(){if(this.returnValue!=="ok")return;const f=$("#fDoc");const items=docItems.filter(it=>it.d&&+it.q&&+it.p).map(it=>({d:it.d.trim(),q:+it.q,p:+it.p}));
+  if(!items.length)return toast("Agrega al menos una línea con cantidad y valor");
+  const pre=docKind==="cot"?"COT":"CC",n=S.docs.filter(d=>d.kind===docKind).length+1;
+  const d={id:uid(),kind:docKind,num:pre+"-"+String(n).padStart(4,"0"),client:f.client.value.trim(),phone:f.phone.value.trim(),cid:f.cid.value.trim(),items,total:docSum(items),date:f.date.value,valid:+f.valid.value||8,notes:f.notes.value.trim(),status:"enviada"};
+  S.docs.unshift(d);reward(15,1,`${docKind==="cot"?"Cotización":"Cuenta de cobro"} ${d.num}: ${d.client}`);sharePDF(d)});
+const DST2={enviada:"Enviada",aceptada:"Aceptada",pagada:"Pagada",anulada:"Anulada"};
+function renderDocs(){$("#docs").innerHTML=S.docs.length?S.docs.slice(0,40).map(d=>`<div class="row" style="flex-wrap:wrap"><div style="flex:1;min-width:0"><b>${d.num} · ${esc(d.client)}</b><small>${d.kind==="cot"?"Cotización":"Cuenta de cobro"} · ${d.date} · ${DST2[d.status]}</small></div><b>${cop(d.total)}</b>
+  <div class="acts" style="width:100%;margin-top:8px"><button class="btn btn--sm btn--g" data-pdf="${d.id}">PDF</button>${d.phone&&d.status!=="pagada"&&d.status!=="anulada"?`<a class="btn btn--sm" target="_blank" rel="noopener" href="${waLink(d.phone,remindMsg(d))}">${d.kind==="cot"?"Hacer seguimiento":"Recordar pago"}</a>`:""}
+  ${d.kind==="cot"&&d.status==="enviada"?`<button class="btn btn--sm" data-docst="${d.id}|aceptada">Aceptada</button>`:""}${d.status!=="pagada"&&d.status!=="anulada"?`<button class="btn btn--sm" data-docst="${d.id}|pagada">Pagada</button>`:""}</div></div>`).join("")
+  :`<p class="empty">Crea tu primera cotización: sale en PDF con tu marca, lista para mandar por WhatsApp.</p>`}
+function payInfo(){return [S.biz.bizPay,S.biz.bizLink?"Link de pago: "+S.biz.bizLink:""].filter(Boolean).join("\n")}
+function remindMsg(d){const f=(d.client||"").split(" ")[0];return d.kind==="cot"
+  ?`Hola ${f}, soy Juliana de Julitas Farm. ¿Pudiste revisar la cotización ${d.num} por ${cop(d.total)}? Si te sirve, te aparto el pedido.`
+  :`Hola ${f}, soy Juliana de Julitas Farm. Te recuerdo la cuenta de cobro ${d.num} por ${cop(d.total)}.${payInfo()?"\n\nPuedes pagar por:\n"+payInfo():""}\n\n¡Gracias!`}
+function setDocStatus(id,st,el){const d=S.docs.find(x=>x.id===id);if(!d)return;d.status=st;
+  if(st==="aceptada"||st==="pagada"){let c=S.clients.find(c=>c.name===d.client);if(!c&&d.client){c={id:uid(),name:d.client,phone:d.phone,town:"",notes:"Desde "+d.num,created:today()};S.clients.unshift(c)}
+    let sale=S.sales.find(x=>x.doc===d.id);if(!sale){sale={id:uid(),doc:d.id,clientId:c?c.id:"",product:d.items.map(i=>i.d).join(", ").slice(0,60),qty:d.items.reduce((a,i)=>a+i.q,0),total:d.total,status:"reservado",date:today()};S.sales.push(sale)}
+    if(st==="pagada")sale.status="pagado";return reward(st==="pagada"?30:15,2,`${d.num} ${st}: ${cop(d.total)}`,el)}
+  save();render()}
+function sharePDF(d){if(!window.jspdf)return toast("El generador de PDF aún carga, intenta de nuevo");
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:"mm",format:"letter"}),W=215.9,M=18,B=S.biz;let y=0;
+  const green=[31,58,43],yolk=[244,196,107],ink=[23,33,27],mut=[110,110,100];
+  doc.setFillColor(...green);doc.rect(0,0,W,38,"F");doc.setFillColor(...yolk);doc.ellipse(M+7,19,6,8,"F");
+  doc.setTextColor(255,255,255);doc.setFont("times","bold");doc.setFontSize(22);doc.text("Julitas Farm",M+17,20);
+  doc.setFont("helvetica","normal");doc.setFontSize(9);doc.text("Avicultura con formación veterinaria · "+(B.bizCity||"Fusagasugá"),M+17,26);
+  doc.setFont("helvetica","bold");doc.setFontSize(13);doc.text(d.kind==="cot"?"COTIZACIÓN":"CUENTA DE COBRO",W-M,18,{align:"right"});
+  doc.setFont("helvetica","normal");doc.setFontSize(10);doc.text("No. "+d.num,W-M,24,{align:"right"});doc.text((B.bizCity||"Fusagasugá")+", "+new Date(d.date+"T12:00").toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"}),W-M,29,{align:"right"});
+  y=50;doc.setTextColor(...ink);
+  if(d.kind==="cc"){doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text((d.client||"").toUpperCase(),M,y);doc.setFont("helvetica","normal");doc.setFontSize(10);if(d.cid)doc.text("NIT / C.C. "+d.cid,M,y+5);
+    y+=16;doc.setFont("helvetica","bold");doc.text("DEBE A:",M,y);doc.setFont("helvetica","normal");doc.text((B.bizName||"Juliana")+(B.bizId?"   C.C. / NIT "+B.bizId:""),M+18,y);
+    y+=8;doc.setFont("helvetica","bold");doc.text("LA SUMA DE:",M,y);doc.setFont("helvetica","normal");const sl=doc.splitTextToSize(numLetras(d.total).toUpperCase()+" PESOS M/CTE ("+cop(d.total)+")",W-M*2-26);doc.text(sl,M+26,y);y+=sl.length*5+4;
+    doc.setFont("helvetica","bold");doc.text("POR CONCEPTO DE:",M,y);y+=6}
+  else{doc.setFontSize(10);doc.setTextColor(...mut);doc.text("PARA",M,y);doc.setTextColor(...ink);doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text(d.client||"",M,y+6);doc.setFont("helvetica","normal");doc.setFontSize(10);if(d.cid)doc.text("NIT / C.C. "+d.cid,M,y+11);y+=20}
+  doc.setFillColor(243,237,226);doc.rect(M,y,W-M*2,9,"F");doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.text("DESCRIPCIÓN",M+3,y+6);doc.text("CANT.",W-M-70,y+6,{align:"right"});doc.text("VALOR UNIT.",W-M-36,y+6,{align:"right"});doc.text("TOTAL",W-M-3,y+6,{align:"right"});y+=15;
+  doc.setFont("helvetica","normal");d.items.forEach(it=>{const ls=doc.splitTextToSize(it.d,W-M*2-90);doc.text(ls,M+3,y);doc.text(String(it.q),W-M-70,y,{align:"right"});doc.text(cop(it.p),W-M-36,y,{align:"right"});doc.text(cop(it.q*it.p),W-M-3,y,{align:"right"});y+=ls.length*5+3;doc.setDrawColor(230,225,214);doc.line(M,y-2,W-M,y-2);y+=3});
+  y+=2;doc.setFillColor(...green);doc.rect(W-M-80,y-6,80,12,"F");doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text("TOTAL  "+cop(d.total),W-M-4,y+2,{align:"right"});doc.setTextColor(...ink);y+=16;
+  doc.setFontSize(10);if(d.notes){doc.setFont("helvetica","bold");doc.text("Notas",M,y);doc.setFont("helvetica","normal");const nl=doc.splitTextToSize(d.notes,W-M*2);doc.text(nl,M,y+5);y+=nl.length*5+8}
+  if(d.kind==="cot"){doc.setTextColor(...mut);doc.text(`Cotización válida por ${d.valid} días. Precios sujetos a disponibilidad del lote.`,M,y);doc.setTextColor(...ink);y+=8}
+  if(payInfo()){doc.setFont("helvetica","bold");doc.text("Medios de pago",M,y);doc.setFont("helvetica","normal");const pl=doc.splitTextToSize(payInfo(),W-M*2);doc.text(pl,M,y+5);y+=pl.length*5+8}
+  if(d.kind==="cc"){y=Math.max(y+14,215);doc.line(M,y,M+70,y);doc.text(B.bizName||"Juliana",M,y+5);if(B.bizId)doc.text("C.C. / NIT "+B.bizId,M,y+10)}
+  doc.setFontSize(8.5);doc.setTextColor(...mut);const foot=[B.bizName,B.bizPhone,B.bizMail,siteUrl().replace(/^https?:\/\//,"").replace(/\/$/,"")].filter(Boolean).join("  ·  ");doc.text(foot,W/2,268,{align:"center"});if(B.bizNote)doc.text(B.bizNote,W/2,273,{align:"center"});
+  const name=`${d.num} ${d.client}`.replace(/[^\wáéíóúñÁÉÍÓÚÑ -]+/g,"").trim()+".pdf",blob=doc.output("blob"),file=new File([blob],name,{type:"application/pdf"});
+  if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file],title:name}).catch(()=>{});else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click()}}
+
+loadWeather();
+window.FARM={sensor:null,get S(){return S},alive,ageOf,active,TYPE_N,SP,ICON,esc,mortPct,ageTxt,openAnimal,num};
 rollover();
 if(!S.log.length)S.log.push({t:Date.now(),text:"Bienvenida a tu granja",xp:0,karma:0});
 render();
@@ -1247,7 +1472,7 @@ function info(r){const S=F.S;
   if(!r.isPatio&&!r.lote){$('#g3dT').textContent='Tu galpón';$('#g3dS').textContent='Está vacío: registra un lote y aquí verás tus aves';return}
   if(r.isPatio){const n=named.length;$('#g3dT').textContent='Patio';$('#g3dS').textContent=n?`${n} animal${n>1?'es':''} con nombre`:'Agrega animales con nombre sin lote para verlos aquí';return}
   const l=r.lote,al=F.alive(l),shown=flock.length;
-  $('#g3dT').textContent=l.name;$('#g3dS').textContent=`${F.TYPE_N[l.type]} · ${F.num(al)} aves · ${F.ageOf(l)} días · ${F.mortPct(l).toFixed(1)}% mortalidad${shown<al?` · se ven ${shown}`:''}${named.length?` · ${named.length} con nombre`:''}`}
+  const sn=F.sensor;$('#g3dT').textContent=l.name;$('#g3dS').textContent=`${F.TYPE_N[l.type]} · ${F.num(al)} aves · ${F.ageOf(l)} días · ${F.mortPct(l).toFixed(1)}% mortalidad${sn&&sn.temp!=null?` · ${sn.temp.toFixed(1)}° ahora`:''}${shown<al?` · se ven ${shown}`:''}${named.length?` · ${named.length} con nombre`:''}`}
 function dispose(){if(!scene)return;scene.traverse(o=>{if(o.geometry&&!Object.values(geoCache).includes(o.geometry))o.geometry.dispose();if(o.material){[].concat(o.material).forEach(m=>{if(m.map)m.map.dispose();m.dispose()})}})}
 function open3d(id){
   ov.hidden=false;document.body.style.overflow='hidden';$('#g3dLoad').hidden=false;$('#g3dCard').hidden=true;
@@ -1267,5 +1492,6 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close3d()});
 window.openBarn3D=open3d;
 </script>
 
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>

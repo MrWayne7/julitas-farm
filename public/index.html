@@ -10,6 +10,8 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#141310">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141310'/%3E%3Cellipse cx='32' cy='35' rx='15' ry='19' fill='%23E8A33D'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -382,10 +384,11 @@ footer{background:var(--ink);color:var(--cream);padding:clamp(70px,10vw,130px) 0
         <div class="field"><label for="f-prod">Qué necesitas</label><select id="f-prod"></select></div>
         <div class="field"><label for="f-qty">Cantidad de aves</label><input id="f-qty" type="number" min="1" inputmode="numeric" required></div>
       </div>
-      <div class="field"><label for="f-date">¿Para cuándo?</label><input id="f-date" type="month"></div>
+      <div class="row2"><div class="field"><label for="f-phone">Tu WhatsApp</label><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="300 123 4567"></div><div class="field"><label for="f-date">¿Para cuándo?</label><input id="f-date" type="month"></div></div>
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><label>No llenar<input id="f-web" tabindex="-1" autocomplete="off"></label></div>
       <div class="field"><label for="f-notes">Algo más (opcional)</label><textarea id="f-notes" rows="3"></textarea></div>
       <button class="btn btn--solid" type="submit">Enviar pedido por WhatsApp</button>
-      <p class="res__note">Se abre WhatsApp con tu pedido escrito. No se guarda nada en esta página.</p>
+      <p class="res__note">Tu pedido le llega a Juliana y se abre WhatsApp con el mensaje escrito. Solo lo usamos para responderte.</p>
     </form>
   </div>
 </section>
@@ -443,6 +446,10 @@ const ILL={
  link:`<svg viewBox="0 0 48 44"><path d="M12 14L36 30M12 30l24-16" stroke="#6d685e" stroke-width="2" stroke-dasharray="3 4"/><circle cx="12" cy="14" r="7" fill="#F4C46B"/><circle cx="36" cy="30" r="7" fill="#3E7B4F"/><circle cx="12" cy="30" r="5" fill="#B8673C"/><circle cx="36" cy="14" r="5" fill="#F7EFE0"/><circle cx="24" cy="22" r="8" fill="#E8A33D"/><path d="M20 22l3 3 5-6" stroke="#141310" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 };
 const ILL_ORDER=["chick","pullet","hen","eggs","clip","spur","vac","crew","link"];
+const REF=(()=>{try{const r=new URLSearchParams(location.search).get('r');if(r)sessionStorage.setItem('jf-ref',r);return (r||sessionStorage.getItem('jf-ref')||'').slice(0,20)}catch(_){return''}})();
+const hit=ev=>{try{const b=new Blob([JSON.stringify({ev,ref:REF})],{type:'application/json'});if(!(navigator.sendBeacon&&navigator.sendBeacon('/api/hit',b)))fetch('/api/hit',{method:'POST',body:b,keepalive:true}).catch(()=>{})}catch(_){}};
+try{if(!sessionStorage.getItem('jf-v')){sessionStorage.setItem('jf-v','1');hit('visita')}}catch(_){hit('visita')}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(a)hit(a.closest('.prod')?'cotizar':'whatsapp')});
 const waLink = m => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`;
 document.querySelectorAll('.js-wa').forEach(a=>{a.href=waLink(a.dataset.msg);a.target="_blank";a.rel="noopener"});
 document.querySelectorAll('[data-cfg="season-label"]').forEach(e=>e.textContent=CONFIG.seasonLabel);
@@ -525,7 +532,10 @@ document.getElementById('resForm').addEventListener('submit',e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim();
   const msg=`Hola Juliana, quiero apartar un lote.\n\nNombre: ${v('f-name')}\nMunicipio: ${v('f-town')}\nProducto: ${v('f-prod')}\nCantidad: ${v('f-qty')} aves\nPara: ${v('f-date')||'por definir'}${v('f-notes')?`\nNotas: ${v('f-notes')}`:''}`;
-  window.open(waLink(msg),'_blank');
+  const w=window.open(waLink(msg),'_blank');
+  fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:v('f-name'),phone:v('f-phone'),town:v('f-town'),product:v('f-prod'),qty:v('f-qty'),when:v('f-date'),notes:v('f-notes'),website:v('f-web'),ref:REF})}).catch(()=>{});
+  if(!w)location.href=waLink(msg);
+  e.target.reset();e.target.querySelector('button').textContent='¡Pedido enviado! Te respondo pronto';
 });
 </script>
 
@@ -636,5 +646,6 @@ function frame(){requestAnimationFrame(frame);if(!vis)return;
 frame();
 }else{hero.classList.add('no3d');canvas.style.display='none'}
 </script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>
