@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F4F1EA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mi Granja">
+<title>Mi Granja — Julitas Farm</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3A2B'/%3E%3Cellipse cx='32' cy='35' rx='15' ry='19' fill='%23F4C46B'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231F3A2B'/%3E%3Cellipse cx='32' cy='35' rx='15' ry='19' fill='%23F4C46B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F1EA;--card:#fff;--ink:#17211B;--muted:#8A8F86;--line:#ECE7DC;--green:#1F3A2B;--leaf:#3E7B4F;--leaf-2:#E3EFE4;--orange:#D98A2B;--orange-2:#FBEEDB;--red:#C8553D;--red-2:#F8E3DD;--yolk:#F4C46B}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;font-size:15px;line-height:1.4;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+a{color:inherit;text-decoration:none}
+.app{max-width:520px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 18px 20px}
+.view{display:none}.view.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+
+/* header */
+.top{display:flex;justify-content:space-between;align-items:flex-start;margin:6px 0 14px}
+.top h1{font-size:28px;font-weight:800;letter-spacing:-.03em}
+.top p{color:var(--muted);font-size:13px;font-weight:600}
+.round{width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.round svg{width:20px;height:20px}
+.lvl{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:10px 12px;margin-bottom:12px}
+.lvl b{font-size:12px;background:var(--green);color:#fff;border-radius:8px;padding:4px 7px;flex:none}
+.lvl .t{flex:1;min-width:0}
+.lvl .t span{font-size:12px;font-weight:700;display:flex;justify-content:space-between}
+.lvl .t em{font-style:normal;color:var(--muted);font-weight:600}
+.mini{height:6px;border-radius:6px;background:var(--line);margin-top:5px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--leaf);border-radius:6px;transition:width .8s}
+.mini.y i{background:var(--yolk)}
+
+/* chips */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 12px;margin:0 -18px;padding-inline:18px;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:999px;background:var(--card);font-weight:700;font-size:14px;white-space:nowrap;scroll-snap-align:start;transition:background .3s,color .3s}
+.chip svg{width:16px;height:16px}
+.chip.on{background:var(--green);color:#fff}
+
+/* map */
+.map{position:relative;background:#8DB36B;border-radius:24px;overflow:hidden;aspect-ratio:400/560;box-shadow:0 10px 30px rgba(31,58,43,.12)}
+.map svg{width:100%;height:100%;display:block}
+.map .zone{transition:opacity .5s;cursor:pointer}
+.map.focus .zone{opacity:.55}.map.focus .zone.sel{opacity:1}
+.map .exp{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.map .exp svg{width:18px;height:18px}
+.hint{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.92);border-radius:12px;padding:8px 12px;font-size:12px;font-weight:700;transition:opacity .4s}
+.map.focus .hint{opacity:0}
+.ck{animation:peck 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes peck{0%,70%,100%{transform:translate(0,0)}78%{transform:translate(1.4px,.8px)}86%{transform:translate(-1px,.4px)}}
+.glow{animation:glow 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes glow{50%{opacity:.55;transform:scale(1.08)}}
+
+/* zone card */
+.zcard{background:var(--card);border-radius:22px;padding:16px;margin-top:-26px;position:relative;z-index:2;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.zc__h{display:flex;align-items:center;gap:12px}
+.zic{width:46px;height:46px;border-radius:14px;background:var(--bg);display:grid;place-items:center;flex:none}
+.zic svg{width:30px;height:30px}
+.zc__h div{flex:1;min-width:0}
+.zc__h h3{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.zc__h small{color:var(--muted);font-weight:600;font-size:12px}
+.badge{font-size:12px;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--leaf-2);color:var(--leaf);white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.badge.warn{background:var(--orange-2);color:var(--orange)}
+.badge.bad{background:var(--red-2);color:var(--red)}
+.badge.n{background:var(--bg);color:var(--muted)}
+.prog{margin-top:14px}
+.prog span{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted)}
+.prog span b{color:var(--ink)}
+.segs{display:flex;gap:4px;margin-top:7px}
+.segs i{flex:1;height:8px;border-radius:3px;background:var(--line)}
+.segs i.on{background:var(--leaf)}
+.mets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.mets div{background:var(--bg);border-radius:14px;padding:10px}
+.mets span{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.mets b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;border-radius:14px;font-weight:800;font-size:14px;background:var(--bg);flex:1;white-space:nowrap}
+.btn--g{background:var(--green);color:#fff}
+.btn--sm{padding:8px 12px;font-size:12px;border-radius:11px;flex:none}
+.btn svg{width:16px;height:16px}
+
+/* sections */
+.sec{margin-top:22px}
+.sec__h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sec__h h2{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.sec__h small{color:var(--muted);font-weight:600;font-size:12px}
+.card{background:var(--card);border-radius:20px;padding:16px}
+
+/* rings */
+.hero-n{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.hero-n b{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.hero-n span{color:var(--muted);font-weight:700;margin-left:6px}
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}
+.ring{position:relative;width:78px;height:78px;margin:0 auto 6px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:16px}
+.rings strong{display:block;font-size:14px}
+.rings small{color:var(--muted);font-size:11px;font-weight:600}
+
+/* feeding */
+.feed{display:flex;justify-content:space-between;position:relative;margin-top:6px}
+.feed::before{content:"";position:absolute;left:12%;right:12%;top:15px;height:3px;background:var(--line);border-radius:3px}
+.feed .ln{position:absolute;left:12%;top:15px;height:3px;background:var(--leaf);border-radius:3px;transition:width .6s}
+.fstep{position:relative;z-index:1;flex:1;text-align:center}
+.fstep .dot{width:32px;height:32px;border-radius:50%;border:2.5px solid #cfcabd;background:var(--card);margin:0 auto 8px;display:grid;place-items:center;transition:.3s}
+.fstep .dot svg{width:16px;height:16px;stroke:#fff;opacity:0}
+.fstep.done .dot{background:var(--leaf);border-color:var(--leaf)}
+.fstep.done .dot svg{opacity:1}
+.fstep b{display:block;font-size:15px}
+.fstep small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.fstep em{font-style:normal;font-size:12px;font-weight:800;color:var(--orange)}
+.fstep.done em{color:var(--leaf)}
+.fstep.late em{color:var(--red)}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cat{background:var(--card);border-radius:18px;padding:12px 6px;text-align:center;border:2px solid transparent;transition:border-color .3s}
+.cat.on{border-color:var(--leaf)}
+.cat svg{width:46px;height:42px;display:block;margin:0 auto 4px}
+.cat b{display:block;font-size:20px;font-weight:800}
+.cat span{font-size:12px;font-weight:700;color:var(--muted)}
+.cat.on span{color:var(--leaf)}
+
+/* lote card */
+.lote{background:var(--card);border-radius:18px;padding:14px;margin-bottom:10px}
+.lote__h{display:flex;gap:12px;align-items:center;width:100%;text-align:left}
+.lote__h .zic{width:52px;height:52px}
+.lote__h div{flex:1;min-width:0}
+.lote__h b{font-size:16px}
+.lote__h small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.tags{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.tg{font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px;background:var(--bg);color:var(--muted)}
+.tg.o{background:var(--orange-2);color:var(--orange)}
+.lote__b{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.lote.open .lote__b{display:block}
+.vx{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px;font-weight:600}
+.vx .d{width:10px;height:10px;border-radius:50%;background:#cfcabd;flex:none}
+.vx.late .d{background:var(--red)}.vx.today .d{background:var(--orange)}.vx.done .d{background:var(--leaf)}
+.vx.done span{color:var(--muted);text-decoration:line-through}
+.vx span{flex:1}
+
+/* tasks */
+.task{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--line);font-weight:600}
+.task:last-child{border:0}
+.task .bx{width:24px;height:24px;border-radius:8px;border:2px solid #cfcabd;flex:none;display:grid;place-items:center;transition:.25s}
+.task .bx svg{width:14px;height:14px;stroke:#fff;opacity:0}
+.task.done .bx{background:var(--leaf);border-color:var(--leaf)}.task.done .bx svg{opacity:1}
+.task.done span{color:var(--muted);text-decoration:line-through}
+.task span{flex:1}
+.task em{font-style:normal;font-size:11px;font-weight:800;color:var(--leaf)}
+
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.row__a{display:flex;gap:6px;flex:none;align-items:center}
+.empty{color:var(--muted);text-align:center;padding:22px 8px;font-weight:600;font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--card);border-radius:18px;padding:14px}
+.stat b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.stat span{font-size:12px;color:var(--muted);font-weight:700}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bdg{background:var(--card);border-radius:18px;padding:14px;text-align:center;opacity:.45;filter:grayscale(1)}
+.bdg.on{opacity:1;filter:none}
+.bdg svg{width:42px;height:42px;margin:0 auto 6px;display:block}
+.bdg b{display:block;font-size:14px}.bdg small{color:var(--muted);font-size:12px;font-weight:600}
+.search{width:100%;background:var(--card);border:0;border-radius:14px;padding:13px 14px;font-size:16px;margin-bottom:10px}
+
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.tabs div{display:flex;max-width:520px;margin:0 auto;justify-content:space-around}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--muted);padding:4px 10px}
+.tab svg{width:23px;height:23px;stroke:currentColor}
+.tab.on{color:var(--green)}
+
+/* dialogs */
+dialog{border:0;border-radius:24px;padding:20px;width:min(480px,calc(100vw - 24px));max-height:88svh;margin:auto;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(23,33,27,.45);backdrop-filter:blur(3px)}
+dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02em}
+.f{margin-bottom:12px}
+.f label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:5px}
+.f input,.f select,.f textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:16px}
+.f .hint2{font-size:12px;color:var(--muted);margin-top:4px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dlg__a{display:flex;gap:8px;margin-top:16px}
+.fx{position:fixed;z-index:90;pointer-events:none;font-weight:800;font-size:14px;color:var(--leaf);background:#fff;border-radius:999px;padding:4px 10px;box-shadow:0 6px 18px rgba(0,0,0,.12);animation:float 1.2s ease-out forwards}
+@keyframes float{to{transform:translateY(-60px);opacity:0}}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translate(-50%,-150%);z-index:95;background:var(--green);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;transition:transform .45s cubic-bezier(.2,.8,.2,1);max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.lock{position:fixed;inset:0;z-index:120;background:var(--bg);display:none;place-items:center;text-align:center;padding:30px}
+.lock.on{display:grid}
+.lock input{font-size:28px;letter-spacing:.4em;text-align:center;width:200px;background:var(--card);border:0;border-radius:16px;padding:14px;margin:18px 0}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:4px}
+.seg button{flex:1;padding:10px;border-radius:9px;font-weight:800;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--green);color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="lock" id="lock"><div>
+  <svg viewBox="0 0 40 48" width="54" height="64"><ellipse cx="20" cy="26" rx="17" ry="21" fill="#F4C46B"/></svg>
+  <h2 style="font-size:26px;margin-top:12px">Mi Granja</h2>
+  <input id="pinIn" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="PIN">
+  <div><button class="btn btn--g" id="pinGo" style="padding:13px 28px">Entrar</button></div>
+</div></div>
+
+<main class="app">
+
+<!-- ============ GRANJA ============ -->
+<section class="view on" data-view="granja">
+  <div class="top">
+    <div><h1>Mi Granja</h1><p id="farmSub">Julitas Farm · Fusagasugá</p></div>
+    <button class="round" id="openSettings" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="#17211B" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+  </div>
+  <div class="lvl">
+    <b id="lvlN">NV 1</b>
+    <div class="t"><span>Experiencia <em id="xpTxt">0/100</em></span><div class="mini y"><i id="xpBar"></i></div></div>
+    <div class="t"><span>Karma <em id="kTxt">60</em></span><div class="mini"><i id="kBar"></i></div></div>
+  </div>
+  <div class="chips" id="zChips"></div>
+  <div class="map" id="map">
+    <svg id="farm" viewBox="0 0 400 560" preserveAspectRatio="xMidYMid slice" aria-label="Mapa de la granja"></svg>
+    <button class="exp" id="mapReset" aria-label="Ver toda la granja"><svg viewBox="0 0 24 24" fill="none" stroke="#17211B" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <div class="hint">Toca una zona de la granja</div>
+  </div>
+  <div class="zcard" id="zcard"></div>
+
+  <div class="sec">
+    <div class="sec__h"><h2>Tareas de hoy</h2><small id="tCount"></small></div>
+    <div class="card" id="tasks" style="padding-block:4px"></div>
+  </div>
+  <div class="sec" id="alertSec">
+    <div class="sec__h"><h2>Vacunas próximas</h2><small>3 días</small></div>
+    <div class="card" id="alerts" style="padding-block:4px"></div>
+  </div>
+  <div class="sec"><a class="btn btn--g" style="width:100%" href="index.html#catalogo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Mostrar catálogo a un cliente</a></div>
+</section>
+
+<!-- ============ GALPONES ============ -->
+<section class="view" data-view="galpones">
+  <div class="top"><div><h1>Aves</h1><p>Julitas Farm</p></div><button class="round" data-open="dLote" aria-label="Nuevo lote"><svg viewBox="0 0 24 24" fill="none" stroke="#17211B" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  <div class="card">
+    <div class="hero-n"><div><b id="totAves">0</b><span>aves</span></div><span class="badge" id="healthBadge">Todo sano</span></div>
+    <div class="rings" id="rings"></div>
+  </div>
+  <div class="sec card">
+    <div class="sec__h" style="margin-bottom:16px"><h2 style="font-size:18px">Alimentación de hoy</h2><span class="badge n" id="feedCount">0 de 3</span></div>
+    <div class="feed" id="feed"></div>
+  </div>
+  <div class="sec">
+    <div class="sec__h"><h2>Categorías</h2><small>toca para filtrar</small></div>
+    <div class="cats" id="cats"></div>
+  </div>
+  <div class="sec">
+    <div class="sec__h"><h2 id="lotesTitle">Lotes</h2><button class="btn btn--sm" data-open="dLote">+ Lote</button></div>
+    <div id="lotes"></div>
+    <div id="closedWrap"></div>
+  </div>
+</section>
+
+<!-- ============ CLIENTES ============ -->
+<section class="view" data-view="clientes">
+  <div class="top"><div><h1>Clientes</h1><p id="cSub"></p></div><button class="round" data-open="dClient" aria-label="Nuevo cliente"><svg viewBox="0 0 24 24" fill="none" stroke="#17211B" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  <input class="search" id="cSearch" placeholder="Buscar por nombre o municipio">
+  <div class="card" id="clients" style="padding-block:4px"></div>
+</section>
+
+<!-- ============ VENTAS ============ -->
+<section class="view" data-view="ventas">
+  <div class="top"><div><h1>Ventas</h1><p id="vSub"></p></div><button class="round" data-open="dSale" aria-label="Registrar venta"><svg viewBox="0 0 24 24" fill="none" stroke="#17211B" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></button></div>
+  <div class="stats" id="saleStats"></div>
+  <div class="sec card goalc">
+    <div class="prog" style="margin-top:0"><span><span id="goalLbl">Meta de reservas</span><b id="goalTxt">0/0</b></span><div class="mini" style="height:10px;margin-top:8px"><i id="goalBar"></i></div></div>
+    <p style="color:var(--muted);font-size:12px;font-weight:600;margin-top:8px" id="goalHint"></p>
+  </div>
+  <div class="sec"><div class="sec__h"><h2>Movimientos</h2></div><div class="card" id="sales" style="padding-block:4px"></div></div>
+</section>
+
+<!-- ============ LOGROS ============ -->
+<section class="view" data-view="logros">
+  <div class="top"><div><h1>Logros</h1><p id="achSub"></p></div></div>
+  <div class="badges" id="badges"></div>
+  <div class="sec"><div class="sec__h"><h2>Récords</h2></div><div class="stats" id="records"></div></div>
+  <div class="sec"><div class="sec__h"><h2>Bitácora</h2></div><div class="card" id="log" style="padding-block:4px"></div></div>
+</section>
+</main>
+
+<nav class="tabs"><div>
+  <button class="tab on" data-tab="granja"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg>Granja</button>
+  <button class="tab" data-tab="galpones"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><ellipse cx="12" cy="13" rx="6" ry="8"/></svg>Aves</button>
+  <button class="tab" data-tab="clientes"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.8c1.8.7 3 2.5 3.5 5.2"/></svg>Clientes</button>
+  <button class="tab" data-tab="ventas"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Ventas</button>
+  <button class="tab" data-tab="logros"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4a3 3 0 003 4M16 6h4a3 3 0 01-3 4M12 13v4M8 21h8"/></svg>Logros</button>
+</div></nav>
+
+<!-- dialogs -->
+<dialog id="dLote"><form method="dialog" id="fLote">
+  <h3>Nuevo lote</h3>
+  <div class="f"><label>Nombre del lote</label><input name="name" required placeholder="Ej: Galpón 2 · diciembre"></div>
+  <div class="f2">
+    <div class="f"><label>Tipo</label><select name="type" id="loteType"><option value="engorde">Engorde</option><option value="levante">Pollitas (levante)</option><option value="postura">Ponedoras</option></select></div>
+    <div class="f"><label>Aves que entran</label><input name="qty" type="number" min="1" inputmode="numeric" required></div>
+  </div>
+  <div class="f2">
+    <div class="f"><label>Fecha de llegada</label><input name="date" type="date" required></div>
+    <div class="f"><label>Edad al llegar (días)</label><input name="age0" type="number" min="1" value="1" inputmode="numeric"></div>
+  </div>
+  <div class="f"><label>Plan sanitario (día de edad | vacuna)</label><textarea name="plan" id="planTxt" rows="6"></textarea><p class="hint2">Plantilla de referencia: ajústala a tu plan real con el médico veterinario. Las vacunas de días anteriores a la llegada se marcan como aplicadas antes.</p></div>
+  <div class="dlg__a"><button class="btn" type="button" onclick="this.closest('dialog').close('cancel')">Cancelar</button><button class="btn btn--g" value="ok">Crear lote</button></div>
+</form></dialog>
+
+<dialog id="dClient"><form method="dialog" id="fClient">
+  <h3>Nuevo cliente</h3>
+  <div class="f"><label>Nombre</label><input name="name" required></div>
+  <div class="f2"><div class="f"><label>WhatsApp</label><input name="phone" type="tel" inputmode="tel" placeholder="3001234567"></div><div class="f"><label>Municipio</label><input name="town"></div></div>
+  <div class="f"><label>Qué le interesa / notas</label><textarea name="notes" rows="3"></textarea></div>
+  <div class="dlg__a"><button class="btn" type="button" onclick="this.closest('dialog').close('cancel')">Cancelar</button><button class="btn btn--g" value="ok">Guardar</button></div>
+</form></dialog>
+
+<dialog id="dSale"><form method="dialog" id="fSale">
+  <h3>Registrar venta</h3>
+  <div class="f"><label>Cliente</label><select name="client" id="saleClient"></select></div>
+  <div class="f"><label>Producto</label><select name="product" id="saleProduct"></select></div>
+  <div class="f2"><div class="f"><label>Cantidad</label><input name="qty" type="number" min="1" inputmode="numeric" required></div><div class="f"><label>Valor total (COP)</label><input name="total" type="number" min="0" inputmode="numeric" required></div></div>
+  <div class="f2"><div class="f"><label>Estado</label><select name="status"><option value="pagado">Pagado</option><option value="reservado">Reserva / abono</option></select></div><div class="f"><label>Fecha</label><input name="date" type="date" required></div></div>
+  <div class="dlg__a"><button class="btn" type="button" onclick="this.closest('dialog').close('cancel')">Cancelar</button><button class="btn btn--g" value="ok">Guardar</button></div>
+</form></dialog>
+
+<dialog id="dAsk"><form method="dialog">
+  <h3 id="askT"></h3><p id="askP" style="color:var(--muted);font-weight:600;margin:-6px 0 12px"></p>
+  <div class="f" id="askF"><input id="askI" type="number" inputmode="decimal" min="0" step="any"></div>
+  <div class="dlg__a"><button class="btn" type="button" onclick="this.closest('dialog').close('cancel')">Cancelar</button><button class="btn btn--g" value="ok" id="askOk">Guardar</button></div>
+</form></dialog>
+
+<dialog id="dSettings"><form method="dialog" id="fSettings">
+  <h3>Ajustes</h3>
+  <div class="f"><label>Temporada</label><div class="seg" id="seasonSw"><button type="button" data-s="baja">Baja · preparar</button><button type="button" data-s="alta">Alta · vender</button></div></div>
+  <div class="f2"><div class="f"><label>Tu nombre</label><input name="name"></div><div class="f"><label>PIN (opcional)</label><input name="pin" inputmode="numeric" maxlength="6"></div></div>
+  <div class="f2"><div class="f"><label>Meta de reservas</label><input name="goal" type="number" min="1" inputmode="numeric"></div><div class="f"><label>Consumo diario de alimento (kg)</label><input name="feedDaily" type="number" min="0" step="any" inputmode="decimal"></div></div>
+  <div class="f"><label>Link de tu página (para clientes)</label><input name="site" type="url" placeholder="https://julitas-farm.pages.dev"></div>
+  <div class="f"><label>Tareas diarias (texto | XP)</label><textarea name="quests" rows="6"></textarea></div>
+  <div class="f"><label>Respaldo</label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn--sm" id="exp">Exportar respaldo</button><label class="btn btn--sm" style="margin:0;color:var(--ink)">Importar<input type="file" id="imp" accept="application/json" hidden></label><button type="button" class="btn btn--sm" id="wipe" style="color:var(--red)">Borrar todo</button></div>
+    <p class="hint2">Los datos viven en este celular. Exporta un respaldo de vez en cuando.</p></div>
+  <div class="dlg__a"><button class="btn" type="button" onclick="this.closest('dialog').close('cancel')">Cerrar</button><button class="btn btn--g" value="ok">Guardar</button></div>
+</form></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+/* ============ CONFIG ============ */
+const PRODUCTS=["Pollo de engorde","Pollita para postura","Gallina ponedora","Huevo de granja (cubeta)","Asesoría de galpón"];
+const TEMPLATES={
+  engorde:"8 | Newcastle + Bronquitis\n14 | Gumboro\n21 | Newcastle refuerzo",
+  levante:"1 | Marek (incubadora)\n8 | Newcastle + Bronquitis\n14 | Gumboro 1\n21 | Gumboro 2\n42 | Viruela aviar\n70 | Coriza\n84 | Newcastle + Bronquitis refuerzo\n105 | Coriza refuerzo",
+  postura:""
+};
+const DEFAULT_QUESTS="Revisar agua y bebederos | 10\nRevisar temperatura y ventilación | 10\nRegistrar mortalidad del día | 10\nRecoger y clasificar huevos | 10\nEscribirle a 1 cliente o prospecto | 15\nPublicar algo del galpón en Instagram | 15";
+const FEEDS=[{h:6,t:"06:00",n:"Primera ración"},{h:12,t:"12:00",n:"Mediodía"},{h:18,t:"18:00",n:"Última ración"}];
+const TITLES=["Aprendiz de galpón","Cuidadora de pollitos","Técnica de campo","Avicultora","Jefa de granja","Maestra avícola","Leyenda de Sumapaz"];
+const TYPE_N={engorde:"Engorde",levante:"Pollitas",postura:"Ponedoras"};
+const ACH=[
+  {id:"lote1",t:"Primer lote",d:"Registra tu primer lote",c:s=>s.lotes.length>=1},
+  {id:"client1",t:"Primer cliente",d:"Agrega un cliente",c:s=>s.clients.length>=1},
+  {id:"sale1",t:"Primera venta",d:"Registra una venta",c:s=>s.sales.length>=1},
+  {id:"feed7",t:"Buena mano",d:"7 días con las 3 raciones",c:s=>s.stats.fullFeedDays>=7},
+  {id:"client10",t:"Cartera de 10",d:"10 clientes guardados",c:s=>s.clients.length>=10},
+  {id:"vax10",t:"Mano firme",d:"10 vacunas a tiempo",c:s=>s.stats.vaxOnTime>=10},
+  {id:"karma90",t:"Granja bendecida",d:"Llega a 90 de karma",c:s=>s.karma>=90},
+  {id:"million",t:"Primer millón",d:"$1.000.000 en ventas pagadas",c:s=>sumSales(s,"pagado")>=1e6},
+  {id:"season",t:"Lista para la alta",d:"Cumple tu meta de reservas",c:s=>reservCount(s)>=s.goal},
+  {id:"lvl5",t:"Nivel 5",d:"Sube a nivel 5",c:s=>levelInfo(s.xp).level>=5}
+];
+/* ================================ */
+
+const KEY="julitas-hq-v1";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const ymd=d=>{d=new Date(d);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const today=()=>ymd(new Date());
+const addDays=(s,n)=>{const d=new Date(s+"T12:00");d.setDate(d.getDate()+n);return ymd(d)};
+const diffDays=(a,b)=>Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5);
+const cop=n=>new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(n||0);
+const num=n=>Math.round(n).toLocaleString("es-CO");
+const parseQuests=t=>t.split("\n").map(l=>l.trim()).filter(Boolean).map((l,i)=>{const[a,b]=l.split("|");return{id:"q"+i+"_"+a.trim().slice(0,12),t:a.trim(),xp:parseInt(b)||10}});
+
+function fresh(){return{name:"Juli",pin:"",xp:0,karma:60,season:"baja",goal:20,site:"",questsTxt:DEFAULT_QUESTS,
+  daily:{date:today(),done:[]},feedDay:{date:today(),done:[]},streak:0,bestStreak:0,streakDay:null,lastOpen:today(),
+  feedKg:0,feedDaily:0,water:100,waterDate:null,eggs:[],lotes:[],clients:[],sales:[],log:[],ach:[],
+  stats:{vaxOnTime:0,vaxTotal:0,fullFeedDays:0}}}
+let S;
+try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"null")||{})}catch(e){S=fresh()}
+S.stats=Object.assign({vaxOnTime:0,vaxTotal:0,fullFeedDays:0},S.stats);
+S.lotes.forEach(l=>{if(l.age0==null)l.age0=1;if(!l.code)l.code="LOT-"+String(S.lotes.indexOf(l)+1).padStart(3,"0")});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("No se pudo guardar en este navegador")}};
+
+/* ---------- juego ---------- */
+function levelInfo(xp){let L=1,need=100,r=xp;while(r>=need){r-=need;L++;need=100+(L-1)*50}return{level:L,cur:r,need}}
+const title=L=>TITLES[Math.min(Math.floor((L-1)/2),TITLES.length-1)];
+function sumSales(s,st){return s.sales.filter(x=>!st||x.status===st).reduce((a,b)=>a+(+b.total||0),0)}
+function reservCount(s){return s.sales.filter(x=>x.status==="reservado").length}
+function reward(xp,karma,text,el){
+  const before=levelInfo(S.xp).level;
+  S.xp=Math.max(0,S.xp+xp);S.karma=Math.max(0,Math.min(100,S.karma+karma));
+  S.log.unshift({t:Date.now(),text,xp,karma});S.log=S.log.slice(0,80);
+  if(el){const r=el.getBoundingClientRect();fx(`+${xp} XP`,r.left+r.width/2-30,r.top)}
+  const after=levelInfo(S.xp).level;if(after>before)setTimeout(()=>toast(`Subiste a nivel ${after} · ${title(after)}`),300);
+  ACH.forEach(a=>{if(!S.ach.includes(a.id)&&a.c(S)){S.ach.push(a.id);S.xp+=50;S.log.unshift({t:Date.now(),text:"Logro: "+a.t,xp:50,karma:0});setTimeout(()=>toast("Logro desbloqueado · "+a.t),900)}});
+  save();render();
+}
+function fx(t,x,y){const d=document.createElement("div");d.className="fx";d.textContent=t;d.style.left=Math.max(8,x)+"px";d.style.top=y+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),1300)}
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600)}
+
+function rollover(){
+  const t=today();
+  if(S.lastOpen!==t){
+    const missed=Math.max(0,Math.min(diffDays(S.lastOpen,t)-1,5));
+    const yFeed=S.feedDay.date===addDays(t,-1)?S.feedDay.done.length:0;
+    let pen=missed*3+(yFeed<2?3:0);
+    if(pen>0){S.karma=Math.max(0,S.karma-pen);S.log.unshift({t:Date.now(),text:"La granja te extrañó (raciones o días sin registro)",xp:0,karma:-pen})}
+    S.lastOpen=t;
+  }
+  if(S.daily.date!==t)S.daily={date:t,done:[]};
+  if(S.feedDay.date!==t)S.feedDay={date:t,done:[]};
+  if(S.streakDay&&diffDays(S.streakDay,t)>1)S.streak=0;
+  save();
+}
+
+/* ---------- datos derivados ---------- */
+const alive=l=>l.qty-l.deaths.reduce((a,b)=>a+b.n,0);
+const ageOf=l=>diffDays(l.date,today())+(l.age0||1);
+const active=type=>S.lotes.filter(l=>!l.closed&&(!type||l.type===type));
+const birds=type=>active(type).reduce((a,l)=>a+alive(l),0);
+const mortPct=l=>(l.qty-alive(l))/l.qty*100;
+const dueOf=(l,v)=>addDays(l.date,v.day-(l.age0||1));
+function vaxList(){const out=[],t=today();active().forEach(l=>l.plan.forEach(v=>{if(!v.done){const due=dueOf(l,v);out.push({l,v,due,d:diffDays(t,due)})}}));return out.sort((a,b)=>a.d-b.d)}
+function lateVax(type){return vaxList().filter(x=>x.d<0&&(!type||x.l.type===type)).length}
+function eggsToday(){return S.eggs.filter(e=>e.date===today()).reduce((a,b)=>a+b.n,0)}
+function health(type){const ls=active(type);if(!ls.length)return null;const m=ls.reduce((a,l)=>a+mortPct(l),0)/ls.length;return Math.max(0,Math.round(100-m*4-lateVax(type)*6))}
+const status=h=>h==null?["Vacío","n"]:h>=85?["Excelente",""]:h>=65?["Bien","warn"]:["Atención","bad"];
+const feedDays=()=>S.feedDaily>0?Math.floor(S.feedKg/S.feedDaily):null;
+
+/* ---------- ilustraciones ---------- */
+const ICON={
+  engorde:`<svg viewBox="0 0 48 44"><ellipse cx="24" cy="40" rx="14" ry="3" fill="#000" opacity=".08"/><circle cx="24" cy="26" r="13" fill="#F4C46B"/><circle cx="30" cy="16" r="8" fill="#F7D27F"/><path d="M37 16l5 2-5 2z" fill="#D98A2B"/><circle cx="32" cy="14.5" r="1.4" fill="#17211B"/><path d="M14 26c3-4 8-4 10 0" stroke="#E2A94B" stroke-width="2" fill="none"/></svg>`,
+  levante:`<svg viewBox="0 0 48 44"><ellipse cx="24" cy="40" rx="12" ry="3" fill="#000" opacity=".08"/><ellipse cx="22" cy="28" rx="13" ry="11" fill="#F1E3C6"/><circle cx="31" cy="16" r="7" fill="#F1E3C6"/><path d="M29 9c1-3 4-3 4 0" fill="#C8553D"/><path d="M37.5 16l4.5 2-4.5 2z" fill="#D98A2B"/><circle cx="32.5" cy="15" r="1.3" fill="#17211B"/><path d="M9 24c4 2 8 2 12 0" stroke="#D9C7A2" stroke-width="2" fill="none"/></svg>`,
+  postura:`<svg viewBox="0 0 48 44"><ellipse cx="24" cy="40" rx="15" ry="3" fill="#000" opacity=".08"/><path d="M6 22c0-9 8-13 16-11l10 3c6 2 8 8 6 14-2 7-9 10-17 9C12 36 6 30 6 22z" fill="#A65A33"/><circle cx="33" cy="13" r="7" fill="#B8673C"/><path d="M30 6c0-3 3-3 3 0 1-2 3-2 3 0v2h-6z" fill="#C8553D"/><path d="M39.5 13l4.5 2-4.5 2z" fill="#E0A33A"/><circle cx="34.5" cy="12" r="1.3" fill="#17211B"/><path d="M12 22c4 3 10 3 14 0" stroke="#8A4628" stroke-width="2" fill="none"/></svg>`,
+  casa:`<svg viewBox="0 0 48 44"><path d="M6 20L24 6l18 14v18H6z" fill="#F1E3C6"/><path d="M3 21L24 4l21 17" stroke="#B5533C" stroke-width="4" fill="none" stroke-linejoin="round"/><rect x="19" y="26" width="10" height="12" rx="1" fill="#8E5A3C"/></svg>`,
+  bodega:`<svg viewBox="0 0 48 44"><rect x="6" y="12" width="14" height="28" rx="7" fill="#C9CDD1"/><rect x="24" y="22" width="18" height="9" rx="3" fill="#E7D7B0"/><rect x="24" y="31" width="18" height="9" rx="3" fill="#DCC898"/><ellipse cx="13" cy="12" rx="7" ry="3" fill="#AEB4BA"/></svg>`,
+  agua:`<svg viewBox="0 0 48 44"><path d="M24 4c7 10 12 16 12 23a12 12 0 01-24 0c0-7 5-13 12-23z" fill="#5DA9D6"/><path d="M18 28a6 6 0 006 6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`
+};
+const ZONES=[
+  {id:"casa",name:"Casa · Ventas",sub:"Clientes y reservas",x:12,y:12,w:156,h:126},
+  {id:"bodega",name:"Bodega de alimento",sub:"Inventario de concentrado",x:180,y:12,w:208,h:126},
+  {id:"engorde",name:"Galpón de engorde",sub:"Pollo de engorde",x:12,y:150,w:376,h:136},
+  {id:"postura",name:"Galpón de ponedoras",sub:"Producción de huevo",x:12,y:298,w:232,h:146},
+  {id:"levante",name:"Cría · Pollitas",sub:"Levante para postura",x:256,y:298,w:132,h:146},
+  {id:"agua",name:"Tanque de agua",sub:"Bebederos y reserva",x:12,y:456,w:376,h:92}
+];
+let rnd=1;const R=()=>{rnd=(rnd*9301+49297)%233280;return rnd/233280};
+function dots(n,x,y,w,h,fill,r){rnd=7;let s="";for(let i=0;i<n;i++){const cx=(x+r+R()*(w-2*r)).toFixed(1),cy=(y+r+R()*(h-2*r)).toFixed(1);s+=`<circle class="ck" style="animation-delay:${(R()*2.6).toFixed(2)}s" cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"/>`}return s}
+function tree(x,y,r){return`<circle cx="${x+2}" cy="${y+3}" r="${r}" fill="#000" opacity=".12"/><circle cx="${x}" cy="${y}" r="${r}" fill="#4F8A47"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.55}" fill="#6BA55A"/>`}
+function drawFarm(){
+  const eng=birds("engorde"),pos=birds("postura"),lev=birds("levante"),eggs=eggsToday();
+  const fd=feedDays(),silo=S.feedDaily>0?Math.min(1,fd/30):S.feedKg>0?.6:0;
+  const w=Math.max(0,Math.min(100,S.water))/100;
+  let g=`<defs>
+   <pattern id="grass" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#8DB36B"/><circle cx="3" cy="4" r="1" fill="#9DC27A"/><circle cx="10" cy="10" r="1.2" fill="#7FA65E"/></pattern>
+   <pattern id="roof" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#C3C8CC"/><rect width="2" height="6" fill="#AEB4BA"/></pattern>
+   <pattern id="roof2" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#9A5E3E"/><rect width="2" height="6" fill="#86502F"/></pattern>
+   <pattern id="cama" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#D9BE8C"/><circle cx="2" cy="2" r="1" fill="#CBAE79"/><circle cx="6" cy="6" r=".8" fill="#E4CC9E"/></pattern>
+   <radialGradient id="heat"><stop offset="0" stop-color="#FFB547" stop-opacity=".95"/><stop offset="1" stop-color="#FFB547" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="400" height="560" fill="url(#grass)"/>
+  <path d="M0 144H400M0 292H400M0 450H400M174 0V144M250 292V450" stroke="#D9C39A" stroke-width="9"/>
+  <path d="M0 144H400M0 292H400M0 450H400M174 0V144M250 292V450" stroke="#E6D3AE" stroke-width="3" stroke-dasharray="2 10"/>`;
+  /* casa */
+  g+=`<g class="zone" data-z="casa"><rect x="12" y="12" width="156" height="126" rx="10" fill="#A9C98A"/>
+   ${tree(30,30,12)}${tree(150,120,10)}
+   <rect x="52" y="34" width="74" height="58" rx="3" fill="#000" opacity=".12" transform="translate(3 4)"/>
+   <rect x="52" y="34" width="74" height="58" rx="3" fill="#B5533C"/><path d="M52 63H126" stroke="#9A4230" stroke-width="3"/><path d="M52 34L89 63 52 92M126 34L89 63 126 92" stroke="#C4644C" stroke-width="1.5" fill="none"/>
+   <rect x="80" y="96" width="18" height="16" rx="2" fill="#D9C39A"/>
+   <rect x="22" y="104" width="46" height="24" rx="4" fill="#7A5A3A"/><path d="M26 110h38M26 116h38M26 122h38" stroke="#5E8F3E" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 5"/>
+   <g transform="translate(108 104)"><rect width="34" height="18" rx="4" fill="#F4F1EA"/><rect x="26" y="2" width="12" height="14" rx="3" fill="#1F3A2B"/><circle cx="8" cy="19" r="3.5" fill="#17211B"/><circle cx="30" cy="19" r="3.5" fill="#17211B"/></g></g>`;
+  /* bodega */
+  g+=`<g class="zone" data-z="bodega"><rect x="180" y="12" width="208" height="126" rx="10" fill="#B7C99A"/>
+   ${[214,262].map((cx,i)=>`<circle cx="${cx+3}" cy="58" r="25" fill="#000" opacity=".14"/><circle cx="${cx}" cy="55" r="25" fill="#C9CDD1"/><circle cx="${cx}" cy="55" r="17" fill="#B7BDC3"/><circle cx="${cx}" cy="55" r="${(17*(i?Math.min(1,silo*1.4):silo)).toFixed(1)}" fill="#E7C77F" opacity=".9"/><circle cx="${cx}" cy="55" r="4" fill="#9AA1A8"/>`).join("")}
+   <rect x="300" y="28" width="76" height="62" rx="4" fill="#8E7350"/>
+   ${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${306+c*23}" y="${34+r*18}" width="19" height="14" rx="4" fill="${(r+c)%2?"#E7D7B0":"#DCC898"}"/>`).join("")).join("")}
+   <rect x="196" y="98" width="180" height="28" rx="6" fill="#D9C39A"/>
+   <text x="286" y="117" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="12" fill="#5E4A30">${S.feedKg>0?num(S.feedKg)+" kg":"sin inventario"}</text></g>`;
+  /* engorde */
+  g+=`<g class="zone" data-z="engorde"><rect x="12" y="150" width="376" height="136" rx="10" fill="#A9C98A"/>
+   <rect x="27" y="167" width="236" height="74" rx="4" fill="#000" opacity=".14"/>
+   <rect x="24" y="164" width="236" height="74" rx="4" fill="url(#roof)"/><path d="M24 201H260" stroke="#E9ECEE" stroke-width="3"/>
+   <rect x="24" y="246" width="236" height="30" rx="5" fill="url(#cama)"/>
+   ${dots(Math.min(46,Math.ceil(eng/40)),28,248,228,26,"#F4C46B",2.6)}
+   <rect x="272" y="164" width="104" height="112" rx="6" fill="url(#cama)"/><rect x="272" y="164" width="104" height="112" rx="6" fill="none" stroke="#8E7350" stroke-width="2" stroke-dasharray="3 3"/>
+   ${dots(Math.min(36,Math.ceil(eng/60)),276,168,96,104,"#F7D27F",2.8)}
+   ${[300,348].map(x=>`<circle cx="${x}" cy="220" r="7" fill="#9AA1A8"/><circle cx="${x}" cy="220" r="3" fill="#5DA9D6"/>`).join("")}</g>`;
+  /* ponedoras */
+  g+=`<g class="zone" data-z="postura"><rect x="12" y="298" width="232" height="146" rx="10" fill="#A9C98A"/>
+   <rect x="27" y="315" width="140" height="78" rx="4" fill="#000" opacity=".14"/>
+   <rect x="24" y="312" width="140" height="78" rx="4" fill="url(#roof2)"/><path d="M24 351H164" stroke="#B07450" stroke-width="3"/>
+   <rect x="172" y="312" width="62" height="122" rx="6" fill="url(#cama)"/>
+   ${dots(Math.min(22,Math.ceil(pos/40)),176,316,54,114,"#A65A33",3)}
+   <rect x="24" y="400" width="140" height="34" rx="5" fill="#8E7350"/>
+   ${Array.from({length:10},(_,i)=>`<rect x="${28+i*13.4}" y="404" width="11" height="26" rx="2" fill="#6E5638"/>${i<Math.min(10,Math.ceil(eggs/30))?`<ellipse cx="${33.5+i*13.4}" cy="421" rx="3.4" ry="4.4" fill="#F7EFE0"/>`:""}`).join("")}</g>`;
+  /* levante */
+  g+=`<g class="zone" data-z="levante"><rect x="256" y="298" width="132" height="146" rx="10" fill="#A9C98A"/>
+   <rect x="266" y="308" width="112" height="126" rx="6" fill="url(#cama)"/>
+   ${[[300,345],[344,398]].map(([x,y])=>`<circle class="glow" cx="${x}" cy="${y}" r="30" fill="url(#heat)"/><circle cx="${x}" cy="${y}" r="7" fill="#C8553D"/><circle cx="${x}" cy="${y}" r="22" fill="none" stroke="#E7D7B0" stroke-width="2.5"/>`).join("")}
+   ${dots(Math.min(30,Math.ceil(lev/30)),270,312,104,118,"#F6EBD2",2.4)}</g>`;
+  /* agua */
+  g+=`<g class="zone" data-z="agua"><rect x="12" y="456" width="376" height="92" rx="10" fill="#A9C98A"/>
+   ${tree(360,476,12)}${tree(338,528,9)}
+   <circle cx="73" cy="505" r="36" fill="#000" opacity=".14"/><circle cx="70" cy="502" r="36" fill="#C9CDD1"/><circle cx="70" cy="502" r="29" fill="#2E6F96"/><circle cx="70" cy="502" r="${(29*Math.sqrt(w)).toFixed(1)}" fill="#5DA9D6"/>
+   <circle cx="150" cy="512" r="22" fill="#C9CDD1"/><circle cx="150" cy="512" r="16" fill="#5DA9D6"/>
+   <path d="M106 502H128M172 512H230V466M230 466H246" stroke="#7E8890" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <rect x="244" y="496" width="70" height="34" rx="6" fill="#F4F1EA"/><text x="279" y="518" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="13" fill="#2E6F96">${Math.round(w*100)}%</text></g>`;
+  g+=`<rect id="hl" x="0" y="0" width="0" height="0" rx="12" fill="none" stroke="#fff" stroke-width="5" opacity="0"/>`;
+  $("#farm").innerHTML=g;
+  if(sel)highlight(sel,false);
+}
+
+/* zoom tipo juego */
+let sel=null,vb=[0,0,400,560],anim;
+function tweenVB(to){cancelAnimationFrame(anim);const from=vb.slice(),t0=performance.now(),D=matchMedia("(prefers-reduced-motion: reduce)").matches?1:650;
+  const step=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);vb=from.map((v,i)=>v+(to[i]-v)*e);$("#farm").setAttribute("viewBox",vb.join(" "));if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+function highlight(id,move=true){
+  const z=ZONES.find(x=>x.id===id);sel=id;
+  $$("#farm .zone").forEach(g=>g.classList.toggle("sel",g.dataset.z===id));$("#map").classList.add("focus");
+  const hl=$("#hl");Object.entries({x:z.x-3,y:z.y-3,width:z.w+6,height:z.h+6,opacity:1}).forEach(([k,v])=>hl.setAttribute(k,v));
+  if(move){const pad=26,ratio=400/560;let w=z.w+pad*2,h=z.h+pad*2;if(w/h>ratio)h=w/ratio;else w=h*ratio;
+    const cx=z.x+z.w/2,cy=z.y+z.h/2;tweenVB([cx-w/2,cy-h/2,w,h])}
+  $$("#zChips .chip").forEach(c=>c.classList.toggle("on",c.dataset.z===id));
+  const c=$(`#zChips [data-z="${id}"]`);if(c&&move)c.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
+  renderZone();
+}
+function resetMap(){sel=null;$("#map").classList.remove("focus");$$("#farm .zone").forEach(g=>g.classList.remove("sel"));$("#hl").setAttribute("opacity",0);tweenVB([0,0,400,560]);$$("#zChips .chip").forEach(c=>c.classList.toggle("on",c.dataset.z==="all"));renderZone()}
+
+function segs(p){const n=Math.round(Math.max(0,Math.min(1,p))*12);return`<div class="segs">${Array.from({length:12},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("")}</div>`}
+function zoneCard(id){
+  const z=ZONES.find(x=>x.id===id),h=health(id);
+  const head=(badge)=>`<div class="zc__h"><span class="zic">${ICON[id]}</span><div><h3>${z.name}</h3><small>${z.sub}</small></div>${badge}</div>`;
+  if(id==="engorde"||id==="levante"||id==="postura"){
+    const ls=active(id),[st,cl]=status(h);
+    if(!ls.length)return head(`<span class="badge n">Vacío</span>`)+`<p class="empty" style="padding:14px 0 4px">No hay lotes de ${TYPE_N[id].toLowerCase()} activos.</p><div class="acts"><button class="btn btn--g" data-newlote="${id}">+ Registrar lote</button></div>`;
+    const main=ls.slice().sort((a,b)=>alive(b)-alive(a))[0],age=ageOf(main);
+    const target=id==="engorde"?42:id==="levante"?126:500;
+    const progLbl=id==="engorde"?"Ciclo de engorde":id==="levante"?"Camino a postura (18 sem)":"Postura de hoy";
+    const p=id==="postura"?(birds("postura")?eggsToday()/birds("postura"):0):age/target;
+    const m3=id==="postura"?`<div><span>Huevos hoy</span><b>${num(eggsToday())}</b></div>`:`<div><span>Edad</span><b>${id==="levante"?Math.floor(age/7)+" sem":age+" d"}</b></div>`;
+    return head(`<span class="badge ${cl}">${st}</span>`)+`<div class="prog"><span><span>${progLbl}</span><b>${Math.round(Math.min(1,p)*100)}%</b></span>${segs(p)}</div>
+     <div class="mets"><div><span>Aves vivas</span><b>${num(birds(id))}</b></div><div><span>Salud</span><b>${h}%</b></div>${m3}</div>
+     <div class="acts">${id==="postura"?`<button class="btn btn--g" data-eggs>Registrar huevos</button>`:`<button class="btn btn--g" data-mort="${main.id}">Mortalidad</button>`}<button class="btn" data-goaves="${id}">Ver lotes</button></div>`;
+  }
+  if(id==="bodega"){const d=feedDays();const cl=d==null?"n":d<5?"bad":d<10?"warn":"";
+    return head(`<span class="badge ${cl}">${d==null?"Sin datos":d+" días"}</span>`)+`<div class="prog"><span><span>Alimento disponible</span><b>${num(S.feedKg)} kg</b></span>${segs(d==null?0:d/30)}</div>
+     <div class="mets"><div><span>Consumo/día</span><b>${S.feedDaily?S.feedDaily+" kg":"—"}</b></div><div><span>Alcanza</span><b>${d==null?"—":d+" d"}</b></div><div><span>Aves</span><b>${num(birds())}</b></div></div>
+     <div class="acts"><button class="btn btn--g" data-feedin>Entró alimento</button><button class="btn" data-feedrate>Consumo diario</button></div>`}
+  if(id==="agua"){const ok=S.waterDate===today();
+    return head(`<span class="badge ${S.water<30?"bad":S.water<60?"warn":""}">${S.water}%</span>`)+`<div class="prog"><span><span>Nivel del tanque</span><b>${ok?"revisado hoy":"sin revisar hoy"}</b></span>${segs(S.water/100)}</div>
+     <div class="acts"><button class="btn btn--g" data-water>Revisar tanque</button></div>`}
+  if(id==="casa"){const m=today().slice(0,7);const paid=S.sales.filter(x=>x.status==="pagado"&&x.date.startsWith(m)).reduce((a,b)=>a+ +b.total,0);
+    return head(`<span class="badge">${S.season==="alta"?"Temporada alta":"Temporada baja"}</span>`)+`<div class="prog"><span><span>Meta de reservas</span><b>${reservCount(S)}/${S.goal}</b></span>${segs(reservCount(S)/S.goal)}</div>
+     <div class="mets"><div><span>Vendido mes</span><b style="font-size:14px">${cop(paid)}</b></div><div><span>Clientes</span><b>${S.clients.length}</b></div><div><span>Reservas</span><b>${reservCount(S)}</b></div></div>
+     <div class="acts"><button class="btn btn--g" data-open="dSale">Registrar venta</button><button class="btn" data-open="dClient">+ Cliente</button></div>`}
+}
+function renderZone(){
+  if(!sel){const h=health(),[st,cl]=status(h);
+    $("#zcard").innerHTML=`<div class="zc__h"><span class="zic">${ICON.engorde}</span><div><h3>Toda la granja</h3><small>${active().length} lotes activos · ${num(birds())} aves</small></div><span class="badge ${cl}">${st}</span></div>
+     <div class="mets"><div><span>Engorde</span><b>${num(birds("engorde"))}</b></div><div><span>Pollitas</span><b>${num(birds("levante"))}</b></div><div><span>Ponedoras</span><b>${num(birds("postura"))}</b></div></div>`;return}
+  $("#zcard").innerHTML=zoneCard(sel);
+}
+
+/* ---------- render ---------- */
+function render(){
+  const li=levelInfo(S.xp);
+  $("#lvlN").textContent="NV "+li.level;$("#xpTxt").textContent=`${li.cur}/${li.need}`;$("#xpBar").style.width=li.cur/li.need*100+"%";
+  $("#kTxt").textContent=S.karma;$("#kBar").style.width=S.karma+"%";
+  $("#farmSub").textContent=`${S.name} · ${title(li.level)}`;
+  $("#zChips").innerHTML=`<button class="chip ${sel?"":"on"}" data-z="all">Toda la granja</button>`+ZONES.map(z=>`<button class="chip ${sel===z.id?"on":""}" data-z="${z.id}">${ICON[z.id].replace("<svg","<svg width='16' height='16'")}${z.name.split(" · ")[0]}</button>`).join("");
+  drawFarm();renderZone();
+
+  const q=parseQuests(S.questsTxt);$("#tCount").textContent=`${S.daily.done.length} de ${q.length}`;
+  $("#tasks").innerHTML=q.map(x=>`<button class="task ${S.daily.done.includes(x.id)?"done":""}" data-q="${esc(x.id)}"><span class="bx"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5"><path d="M5 12l5 5 9-10"/></svg></span><span>${esc(x.t)}</span><em>+${x.xp}</em></button>`).join("");
+  const soon=vaxList().filter(x=>x.d<=3).slice(0,6);
+  $("#alertSec").style.display=soon.length?"block":"none";
+  $("#alerts").innerHTML=soon.map(x=>`<div class="row"><div><b>${esc(x.v.name)}</b><small>${esc(x.l.name)} · día ${x.v.day}</small></div><div class="row__a"><span class="badge ${x.d<0?"bad":x.d===0?"warn":"n"}">${x.d<0?`atrasada ${-x.d}d`:x.d===0?"hoy":`en ${x.d}d`}</span><button class="btn btn--sm btn--g" data-vx="${x.l.id}|${x.v.id}">Aplicada</button></div></div>`).join("");
+  renderAves();renderClients();renderSales();renderAch();
+}
+let cat="engorde";
+function ring(p,color){const r=32,c=2*Math.PI*r,v=Math.max(0,Math.min(1,p));return`<svg viewBox="0 0 78 78"><circle cx="39" cy="39" r="${r}" fill="none" stroke="#ECE7DC" stroke-width="7"/><circle cx="39" cy="39" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-v)}" style="transition:stroke-dashoffset .8s"/></svg>`}
+function renderAves(){
+  const tot=birds(),h=health(),fd=feedDays(),pos=birds("postura"),prod=pos?Math.min(100,Math.round(eggsToday()/pos*100)):null;
+  $("#totAves").textContent=num(tot);
+  const [st,hc]=status(h);$("#healthBadge").className="badge "+hc;$("#healthBadge").textContent=h==null?"Sin lotes":h>=85?"Todo sano":st;
+  $("#rings").innerHTML=[[h==null?0:h/100,h==null?"—":h+"%","Salud",lateVax()?lateVax()+" vacunas atrasadas":"mortalidad y vacunas","#3E7B4F"],
+    [fd==null?0:fd/30,fd==null?"—":Math.min(100,Math.round(fd/30*100))+"%","Alimento",fd==null?"configura bodega":fd+" días de stock","#D98A2B"],
+    [prod==null?0:prod/100,prod==null?"—":prod+"%","Producción",prod==null?"sin ponedoras":num(eggsToday())+" huevos hoy","#B5533C"]]
+    .map(([p,t,n,s,c])=>`<div><div class="ring">${ring(p,c)}<b>${t}</b></div><strong>${n}</strong><small>${s}</small></div>`).join("");
+  const done=S.feedDay.done,hr=new Date().getHours();
+  $("#feedCount").textContent=`${done.length} de 3`;
+  $("#feed").innerHTML=`<i class="ln" style="width:${Math.max(0,(Math.max(...[-1,...done])))*38}%"></i>`+FEEDS.map((f,i)=>{const d=done.includes(i),late=!d&&hr>=f.h+2;
+    return`<button class="fstep ${d?"done":""} ${late?"late":""}" data-feed="${i}"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5"><path d="M5 12l5 5 9-10"/></svg></span><b>${f.t}</b><small>${f.n}</small><em>${d?"Hecho":late?"Pendiente":"Próximo"}</em></button>`}).join("");
+  $("#cats").innerHTML=["engorde","levante","postura"].map(t=>`<button class="cat ${cat===t?"on":""}" data-cat="${t}">${ICON[t]}<b>${num(birds(t))}</b><span>${TYPE_N[t]}</span></button>`).join("");
+  $("#lotesTitle").textContent="Lotes de "+TYPE_N[cat].toLowerCase();
+  const ls=active(cat),t=today();
+  $("#lotes").innerHTML=ls.length?ls.map(l=>{const age=ageOf(l),hl=Math.max(0,Math.round(100-mortPct(l)*4-l.plan.filter(v=>!v.done&&diffDays(t,dueOf(l,v))<0).length*6));
+    const nx=l.plan.filter(v=>!v.done).sort((a,b)=>a.day-b.day)[0];
+    return`<div class="lote" id="l-${l.id}"><button class="lote__h" data-toggle="${l.id}"><span class="zic">${ICON[l.type]}</span><div><b>${esc(l.name)}</b><small>${num(alive(l))} de ${num(l.qty)} aves · ${mortPct(l).toFixed(1)}% mortalidad</small>
+     <div class="tags"><span class="tg">${l.code}</span><span class="tg o">${l.type==="engorde"||age<15?age+" días":Math.floor(age/7)+" semanas"}</span>${nx?`<span class="tg">próx: ${esc(nx.name)}</span>`:""}</div></div><span class="badge ${hl>=85?"":hl>=65?"warn":"bad"}">♥ ${hl}%</span></button>
+     <div class="lote__b">${l.plan.slice().sort((a,b)=>a.day-b.day).map(v=>{const d=diffDays(t,dueOf(l,v)),c=v.done?"done":d<0?"late":d===0?"today":"";
+      return`<div class="vx ${c}"><i class="d"></i><span>Día ${v.day} · ${esc(v.name)}</span>${v.done?`<small style="color:var(--muted)">${v.doneDate==="antes"?"antes de llegar":v.doneDate.slice(5)}</small>`:`<button class="btn btn--sm btn--g" data-vx="${l.id}|${v.id}">Aplicada</button>`}</div>`}).join("")||'<p class="empty">Sin plan sanitario.</p>'}
+      <div class="acts"><button class="btn btn--sm" data-mort="${l.id}">Mortalidad</button>${l.type==="postura"?`<button class="btn btn--sm" data-eggs>Huevos</button>`:""}<button class="btn btn--sm" data-close="${l.id}">Cerrar lote</button></div></div></div>`}).join("")
+    :`<div class="card empty">Sin lotes de ${TYPE_N[cat].toLowerCase()}.<br><button class="btn btn--g" style="margin-top:12px;flex:none" data-newlote="${cat}">+ Registrar lote</button></div>`;
+  const cl=S.lotes.filter(l=>l.closed&&l.type===cat);
+  $("#closedWrap").innerHTML=cl.length?`<div class="sec__h" style="margin-top:18px"><h2 style="font-size:16px">Cerrados</h2></div><div class="card" style="padding-block:4px">${cl.map(l=>`<div class="row"><div><b>${esc(l.name)}</b><small>${l.code} · ${num(l.qty)} aves · ${mortPct(l).toFixed(1)}% mortalidad · ${l.closedDate||""}</small></div></div>`).join("")}</div>`:"";
+}
+function waLink(p,m){p=String(p||"").replace(/\D/g,"");if(p.length===10)p="57"+p;return`https://wa.me/${p}?text=${encodeURIComponent(m)}`}
+function renderClients(){
+  const q=($("#cSearch").value||"").toLowerCase(),list=S.clients.filter(c=>(c.name+" "+c.town).toLowerCase().includes(q));
+  const site=S.site||location.origin+location.pathname.replace(/admin\.html$/,"");
+  $("#cSub").textContent=`${S.clients.length} en tu cartera`;
+  $("#clients").innerHTML=list.length?list.map(c=>{const n=S.sales.filter(s=>s.clientId===c.id).length,f=c.name.split(" ")[0];
+    return`<div class="row"><div><b>${esc(c.name)}</b><small>${esc(c.town||"—")} · ${n} compra${n===1?"":"s"}${c.notes?" · "+esc(c.notes):""}</small></div><div class="row__a">${c.phone?`<a class="btn btn--sm btn--g" target="_blank" rel="noopener" href="${waLink(c.phone,`Hola ${f}, te comparto el catálogo de Julitas Farm: ${site}`)}">Catálogo</a><a class="btn btn--sm" target="_blank" rel="noopener" href="${waLink(c.phone,"Hola "+f)}">WA</a>`:""}<button class="btn btn--sm" data-delc="${c.id}" aria-label="Borrar">×</button></div></div>`}).join("")
+    :`<p class="empty">${S.clients.length?"Nadie con ese nombre.":"Tu cartera está vacía. Cada cliente nuevo da +15 XP."}</p>`;
+}
+function renderSales(){
+  const m=today().slice(0,7),ms=S.sales.filter(x=>x.date.startsWith(m));
+  $("#vSub").textContent=new Date().toLocaleDateString("es-CO",{month:"long",year:"numeric"});
+  $("#saleStats").innerHTML=`<div class="stat"><b>${cop(ms.filter(x=>x.status==="pagado").reduce((a,b)=>a+ +b.total,0))}</b><span>Pagado este mes</span></div><div class="stat"><b>${cop(sumSales(S,"reservado"))}</b><span>En reservas</span></div>`;
+  const r=reservCount(S);$("#goalTxt").textContent=`${r}/${S.goal}`;$("#goalBar").style.width=Math.min(100,r/S.goal*100)+"%";
+  $("#goalLbl").textContent=S.season==="baja"?"Reservas para temporada alta":"Reservas por entregar";
+  $("#goalHint").textContent=S.season==="baja"?"Temporada baja: escribe a clientes, muestra el catálogo y aparta lotes.":"Temporada alta: cada entrega cumplida a tiempo suma karma.";
+  $("#sales").innerHTML=S.sales.length?S.sales.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,50).map(s=>{const c=S.clients.find(x=>x.id===s.clientId);
+    return`<div class="row"><div><b>${esc(s.product)} · ${s.qty}</b><small>${esc(c?c.name:"Cliente de paso")} · ${s.date} · ${s.status==="pagado"?"pagado":"reserva"}</small></div><div class="row__a"><b>${cop(s.total)}</b>${s.status==="reservado"?`<button class="btn btn--sm btn--g" data-pay="${s.id}">Entregada</button>`:""}<button class="btn btn--sm" data-dels="${s.id}" aria-label="Borrar">×</button></div></div>`}).join("")
+    :`<p class="empty">Aún sin ventas. La primera desbloquea un logro.</p>`;
+}
+const MEDAL=on=>`<svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="15" fill="${on?"#F4C46B":"#DDD8CC"}"/><ellipse cx="24" cy="26" rx="7" ry="9" fill="${on?"#fff":"#EEE9DE"}"/><path d="M16 4l5 9M32 4l-5 9" stroke="${on?"#3E7B4F":"#CFCABD"}" stroke-width="4" stroke-linecap="round"/></svg>`;
+function renderAch(){
+  $("#achSub").textContent=`${S.ach.length} de ${ACH.length} desbloqueados`;
+  $("#badges").innerHTML=ACH.map(a=>{const on=S.ach.includes(a.id);return`<div class="bdg ${on?"on":""}">${MEDAL(on)}<b>${a.t}</b><small>${a.d}</small></div>`}).join("");
+  $("#records").innerHTML=`<div class="stat"><b>${S.bestStreak}</b><span>Mejor racha de tareas</span></div><div class="stat"><b>${S.stats.vaxOnTime}/${S.stats.vaxTotal}</b><span>Vacunas a tiempo</span></div><div class="stat"><b>${num(S.xp)}</b><span>XP total</span></div><div class="stat"><b>${cop(sumSales(S,"pagado"))}</b><span>Vendido histórico</span></div>`;
+  $("#log").innerHTML=S.log.slice(0,15).map(l=>`<div class="row"><div><b style="font-weight:600">${esc(l.text)}</b><small>${new Date(l.t).toLocaleString("es-CO",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</small></div>${l.xp||l.karma?`<span class="badge">${l.xp?"+"+l.xp+" XP":""}${l.karma?` ${l.karma>0?"+":""}${l.karma}K`:""}</span>`:""}</div>`).join("")||'<p class="empty">Aquí queda la historia de la granja.</p>';
+}
+
+/* ---------- diálogo genérico ---------- */
+function ask(t,p,val,input=true,ok="Guardar"){return new Promise(res=>{const d=$("#dAsk");$("#askT").textContent=t;$("#askP").textContent=p||"";$("#askF").style.display=input?"block":"none";$("#askI").value=val??"";$("#askOk").textContent=ok;
+  d.returnValue="";d.showModal();if(input)setTimeout(()=>$("#askI").focus(),50);d.addEventListener("close",()=>res(d.returnValue==="ok"?(input?parseFloat($("#askI").value):true):null),{once:true})})}
+
+/* ---------- acciones ---------- */
+function doVax(lid,vid,el){const l=S.lotes.find(x=>x.id===lid),v=l.plan.find(x=>x.id===vid),late=diffDays(dueOf(l,v),today());
+  v.done=true;v.doneDate=today();S.stats.vaxTotal++;
+  if(late<=1){S.stats.vaxOnTime++;reward(25,4,`Vacuna a tiempo: ${v.name} · ${l.name}`,el)}else reward(10,1,`Vacuna (tarde ${late} d): ${v.name} · ${l.name}`,el)}
+function openDlg(id,type){const d=$("#"+id),f=d.querySelector("form");f.reset();
+  if(id==="dLote"){f.date.value=today();f.type.value=type||cat;$("#planTxt").value=TEMPLATES[f.type.value]}
+  if(id==="dSale"){f.date.value=today();$("#saleClient").innerHTML=`<option value="">Cliente de paso</option>`+S.clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");$("#saleProduct").innerHTML=PRODUCTS.map(p=>`<option>${p}</option>`).join("")}
+  d.showModal()}
+function goTab(t){$$(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));$$(".view").forEach(v=>v.classList.toggle("on",v.dataset.view===t));scrollTo({top:0,behavior:"smooth"})}
+
+document.addEventListener("click",async e=>{
+  const zg=e.target.closest("#farm .zone");if(zg){highlight(zg.dataset.z);return}
+  const b=e.target.closest("button,[data-open]");if(!b)return;const D=b.dataset;
+  if(D.tab)return goTab(D.tab);
+  if(D.z)return D.z==="all"?resetMap():highlight(D.z);
+  if(b.id==="mapReset")return resetMap();
+  if(D.q){if(S.daily.done.includes(D.q))return;const q=parseQuests(S.questsTxt).find(x=>x.id===D.q);S.daily.done.push(D.q);
+    const all=S.daily.done.length>=parseQuests(S.questsTxt).length;
+    if(all&&S.streakDay!==today()){S.streak=(S.streakDay===addDays(today(),-1)?S.streak:0)+1;S.streakDay=today();S.bestStreak=Math.max(S.bestStreak,S.streak);toast(`Todas las tareas · racha ${S.streak}`)}
+    return reward(q.xp+(all?20:0),all?3:1,"Tarea: "+q.t,b)}
+  if(D.feed!=null){const i=+D.feed;if(S.feedDay.done.includes(i))return;S.feedDay.done.push(i);
+    if(S.feedDaily>0)S.feedKg=Math.max(0,+(S.feedKg-S.feedDaily/3).toFixed(1));
+    const late=new Date().getHours()>=FEEDS[i].h+2;
+    if(S.feedDay.done.length===3)S.stats.fullFeedDays++;
+    return reward(late?5:12,late?0:2,`Ración ${FEEDS[i].t} servida${late?" (tarde)":""}`,b)}
+  if(D.cat){cat=D.cat;return renderAves()}
+  if(D.toggle){$("#l-"+D.toggle).classList.toggle("open");return}
+  if(D.goaves){cat=D.goaves;renderAves();return goTab("galpones")}
+  if(D.newlote)return openDlg("dLote",D.newlote);
+  if(D.vx){const[l,v]=D.vx.split("|");return doVax(l,v,b)}
+  if(D.mort){const l=S.lotes.find(x=>x.id===D.mort);const n=await ask("Mortalidad de hoy",`${l.name} · ${num(alive(l))} aves vivas`,0);if(n==null||isNaN(n)||n<0)return;
+    if(n>alive(l))return toast("Es más de las aves vivas del lote");if(n>0)l.deaths.push({date:today(),n:Math.round(n)});
+    return reward(5,1,n?`Mortalidad registrada: ${n} · ${l.name}`:`Día sin mortalidad · ${l.name}`,b)}
+  if(D.eggs!=null){const n=await ask("Huevos recogidos hoy",eggsToday()?`Ya llevas ${num(eggsToday())} hoy; esto se suma.`:"Cuenta total de la recolección",null);if(n==null||isNaN(n)||n<=0)return;
+    S.eggs.push({date:today(),n:Math.round(n)});S.eggs=S.eggs.slice(-400);return reward(10,1,`${num(n)} huevos recogidos`,b)}
+  if(D.feedin!=null){const n=await ask("Entró alimento","Kilos que llegaron a la bodega",null);if(n==null||isNaN(n)||n<=0)return;S.feedKg=+(S.feedKg+n).toFixed(1);return reward(8,1,`Entraron ${num(n)} kg de alimento`,b)}
+  if(D.feedrate!=null){const n=await ask("Consumo diario","Kilos que se gastan al día entre todos los galpones",S.feedDaily||null);if(n==null||isNaN(n)||n<0)return;S.feedDaily=n;save();return render()}
+  if(D.water!=null){const n=await ask("Nivel del tanque","Porcentaje aproximado (0 a 100)",S.water);if(n==null||isNaN(n))return;const first=S.waterDate!==today();S.water=Math.max(0,Math.min(100,Math.round(n)));S.waterDate=today();
+    return first?reward(8,1,`Tanque revisado: ${S.water}%`,b):(save(),render())}
+  if(D.close){const l=S.lotes.find(x=>x.id===D.close);if(!await ask(`¿Cerrar "${l.name}"?`,"Saldrá de los lotes activos y quedará en el historial.",null,false,"Cerrar lote"))return;
+    l.closed=true;l.closedDate=today();const m=mortPct(l);return reward(40,m<=5?6:0,`Lote cerrado: ${l.name} (${m.toFixed(1)}% mortalidad)`,b)}
+  if(D.delc){if(await ask("¿Borrar este cliente?","",null,false,"Borrar")){S.clients=S.clients.filter(c=>c.id!==D.delc);save();render()}return}
+  if(D.dels){if(await ask("¿Borrar este registro?","",null,false,"Borrar")){S.sales=S.sales.filter(s=>s.id!==D.dels);save();render()}return}
+  if(D.pay){const s=S.sales.find(x=>x.id===D.pay);s.status="pagado";return reward(20,4,`Reserva entregada: ${s.product}`,b)}
+  if(D.open)return openDlg(D.open);
+});
+$("#cSearch").addEventListener("input",renderClients);
+$("#loteType").addEventListener("change",e=>$("#planTxt").value=TEMPLATES[e.target.value]);
+$("#dLote").addEventListener("close",function(){if(this.returnValue!=="ok")return;const f=$("#fLote");
+  const a0=Math.max(1,+f.age0.value||1);
+  const plan=f.plan.value.split("\n").map(l=>l.split("|")).filter(p=>p.length>=2&&parseInt(p[0])>0).map(p=>{const day=parseInt(p[0]);return{id:uid(),day,name:p.slice(1).join("|").trim(),done:day<a0,doneDate:day<a0?"antes":null}});
+  const code="LOT-"+String(S.lotes.length+1).padStart(3,"0");
+  S.lotes.push({id:uid(),code,name:f.name.value.trim(),type:f.type.value,qty:+f.qty.value,date:f.date.value,age0:Math.max(1,+f.age0.value||1),deaths:[],plan,closed:false});
+  cat=f.type.value;reward(30,2,"Nuevo lote: "+f.name.value.trim());goTab("galpones")});
+$("#dClient").addEventListener("close",function(){if(this.returnValue!=="ok")return;const f=$("#fClient");
+  S.clients.unshift({id:uid(),name:f.name.value.trim(),phone:f.phone.value.trim(),town:f.town.value.trim(),notes:f.notes.value.trim(),created:today()});reward(15,1,"Nuevo cliente: "+f.name.value.trim())});
+$("#dSale").addEventListener("close",function(){if(this.returnValue!=="ok")return;const f=$("#fSale");
+  const s={id:uid(),clientId:f.client.value,product:f.product.value,qty:+f.qty.value,total:+f.total.value,status:f.status.value,date:f.date.value};S.sales.push(s);
+  const bonus=Math.min(30,Math.floor(s.total/100000)*2);reward(s.status==="pagado"?20+bonus:10,s.status==="pagado"?2:1,(s.status==="pagado"?"Venta: ":"Reserva: ")+`${s.product} × ${s.qty}`)});
+
+let seasonTmp;
+$("#openSettings").addEventListener("click",()=>{const f=$("#fSettings");f.name.value=S.name;f.pin.value=S.pin;f.goal.value=S.goal;f.site.value=S.site;f.feedDaily.value=S.feedDaily||"";f.quests.value=S.questsTxt;seasonTmp=S.season;paintSeason();$("#dSettings").showModal()});
+function paintSeason(){$$("#seasonSw button").forEach(b=>b.classList.toggle("on",b.dataset.s===seasonTmp))}
+$("#seasonSw").addEventListener("click",e=>{const b=e.target.closest("button");if(b){seasonTmp=b.dataset.s;paintSeason()}});
+$("#dSettings").addEventListener("close",function(){if(this.returnValue!=="ok")return;const f=$("#fSettings");
+  S.name=f.name.value.trim()||"Juli";S.pin=f.pin.value.trim();S.goal=Math.max(1,+f.goal.value||20);S.site=f.site.value.trim();S.feedDaily=Math.max(0,+f.feedDaily.value||0);
+  if(f.quests.value.trim()!==S.questsTxt){S.questsTxt=f.quests.value.trim()||DEFAULT_QUESTS;S.daily.done=[]}
+  if(seasonTmp!==S.season){S.season=seasonTmp;S.log.unshift({t:Date.now(),text:"Cambio a temporada "+seasonTmp,xp:0,karma:0})}
+  save();render();toast("Ajustes guardados")});
+$("#exp").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"}));a.download=`mi-granja-${today()}.json`;a.click()});
+$("#imp").addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{const d=JSON.parse(t);if(!d.lotes)throw 0;S=Object.assign(fresh(),d);save();render();toast("Respaldo cargado")}catch(_){toast("Ese archivo no es un respaldo válido")}})});
+$("#wipe").addEventListener("click",async()=>{$("#dSettings").close();if(await ask("¿Borrar todo?","Se pierde el progreso guardado en este celular.",null,false,"Borrar todo")){S=fresh();save();render()}});
+
+function unlock(){if($("#pinIn").value===S.pin){$("#lock").classList.remove("on");sessionStorage.setItem("mg-ok","1")}else{$("#pinIn").value="";toast("PIN incorrecto")}}
+$("#pinGo").addEventListener("click",unlock);$("#pinIn").addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
+try{if(S.pin&&!sessionStorage.getItem("mg-ok"))$("#lock").classList.add("on")}catch(_){}
+
+rollover();
+if(!S.log.length)S.log.push({t:Date.now(),text:"Bienvenida a tu granja",xp:0,karma:0});
+render();
+}
+</script>
+</body>
+</html>
