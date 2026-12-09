@@ -221,7 +221,7 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
 .toast.on{transform:translate(-50%,0)}
 .lock{position:fixed;inset:0;z-index:120;background:var(--bg);display:none;place-items:center;text-align:center;padding:30px}
 .lock.on{display:grid}
-.lock input{font-size:28px;letter-spacing:.4em;text-align:center;width:200px;background:var(--card);border:0;border-radius:16px;padding:14px;margin:18px 0}
+.lock input{font-size:18px;text-align:center;width:min(280px,80vw);background:var(--card);border:0;border-radius:16px;padding:14px;margin:18px 0}
 .seg{display:flex;background:var(--bg);border-radius:12px;padding:4px}
 .seg button{flex:1;padding:10px;border-radius:9px;font-weight:800;font-size:13px;color:var(--muted)}
 .seg button.on{background:var(--green);color:#fff}
@@ -233,7 +233,7 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
 <div class="lock" id="lock"><div>
   <svg viewBox="0 0 40 48" width="54" height="64"><ellipse cx="20" cy="26" rx="17" ry="21" fill="#F4C46B"/></svg>
   <h2 style="font-size:26px;margin-top:12px">Mi Granja</h2>
-  <input id="pinIn" type="password" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="PIN">
+  <input id="pinIn" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" placeholder="Contraseña" aria-label="Contraseña">
   <div><button class="btn btn--g" id="pinGo" style="padding:13px 28px">Entrar</button></div>
 </div></div>
 
@@ -419,12 +419,12 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
 <dialog id="dSettings"><form method="dialog" id="fSettings">
   <h3>Ajustes</h3>
   <div class="f"><label>Temporada</label><div class="seg" id="seasonSw"><button type="button" data-s="baja">Baja · preparar</button><button type="button" data-s="alta">Alta · vender</button></div></div>
-  <div class="f2"><div class="f"><label>Tu nombre</label><input name="name"></div><div class="f"><label>PIN (opcional)</label><input name="pin" inputmode="numeric" maxlength="6"></div></div>
+  <div class="f2"><div class="f"><label>Tu nombre</label><input name="name"></div><div class="f"><label>Nueva contraseña</label><input name="pin" type="password" autocomplete="new-password" placeholder="Déjala vacía para no cambiarla"></div></div>
   <div class="f2"><div class="f"><label>Meta de reservas</label><input name="goal" type="number" min="1" inputmode="numeric"></div><div class="f"><label>Consumo diario de alimento (kg)</label><input name="feedDaily" type="number" min="0" step="any" inputmode="decimal"></div></div>
   <div class="f"><label>Link de tu página (para clientes)</label><input name="site" type="url" placeholder="https://julitas-farm.pages.dev"></div>
   <div class="f"><label>Tareas diarias (texto | XP)</label><textarea name="quests" rows="6"></textarea></div>
   <div class="f"><label>Respaldo</label>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn--sm" id="exp">Exportar respaldo</button><label class="btn btn--sm" style="margin:0;color:var(--ink)">Importar<input type="file" id="imp" accept="application/json" hidden></label><button type="button" class="btn btn--sm" id="wipe" style="color:var(--red)">Borrar todo</button></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn--sm" id="exp">Exportar respaldo</button><label class="btn btn--sm" style="margin:0;color:var(--ink)">Importar<input type="file" id="imp" accept="application/json" hidden></label><button type="button" class="btn btn--sm" id="logout">Cerrar sesión</button><button type="button" class="btn btn--sm" id="wipe" style="color:var(--red)">Borrar todo</button></div>
     <p class="hint2">Los datos viven en este celular. Exporta un respaldo de vez en cuando.</p></div>
   <div class="dlg__a"><button class="btn" type="button" onclick="this.closest('dialog').close('cancel')">Cerrar</button><button class="btn btn--g" value="ok">Guardar</button></div>
 </form></dialog>
@@ -908,21 +908,25 @@ $("#dSale").addEventListener("close",function(){if(this.returnValue!=="ok")retur
   const bonus=Math.min(30,Math.floor(s.total/100000)*2);reward(s.status==="pagado"?20+bonus:10,s.status==="pagado"?2:1,(s.status==="pagado"?"Venta: ":"Reserva: ")+`${s.product} × ${s.qty}`)});
 
 let seasonTmp;
-$("#openSettings").addEventListener("click",()=>{const f=$("#fSettings");f.name.value=S.name;f.pin.value=S.pin;f.goal.value=S.goal;f.site.value=S.site;f.feedDaily.value=S.feedDaily||"";f.quests.value=S.questsTxt;seasonTmp=S.season;paintSeason();$("#dSettings").showModal()});
+$("#openSettings").addEventListener("click",()=>{const f=$("#fSettings");f.name.value=S.name;f.pin.value="";f.goal.value=S.goal;f.site.value=S.site;f.feedDaily.value=S.feedDaily||"";f.quests.value=S.questsTxt;seasonTmp=S.season;paintSeason();$("#dSettings").showModal()});
 function paintSeason(){$$("#seasonSw button").forEach(b=>b.classList.toggle("on",b.dataset.s===seasonTmp))}
 $("#seasonSw").addEventListener("click",e=>{const b=e.target.closest("button");if(b){seasonTmp=b.dataset.s;paintSeason()}});
 $("#dSettings").addEventListener("close",function(){if(this.returnValue!=="ok")return;const f=$("#fSettings");
-  S.name=f.name.value.trim()||"Juli";S.pin=f.pin.value.trim();S.goal=Math.max(1,+f.goal.value||20);S.site=f.site.value.trim();S.feedDaily=Math.max(0,+f.feedDaily.value||0);
+  S.name=f.name.value.trim()||"Juli";const np=f.pin.value.trim();if(np){sha(np).then(h=>{S.pwHash=h;try{localStorage.setItem("mg-ok",h)}catch(_){}save();toast("Contraseña cambiada")})}S.goal=Math.max(1,+f.goal.value||20);S.site=f.site.value.trim();S.feedDaily=Math.max(0,+f.feedDaily.value||0);
   if(f.quests.value.trim()!==S.questsTxt){S.questsTxt=f.quests.value.trim()||DEFAULT_QUESTS;S.daily.done=[]}
   if(seasonTmp!==S.season){S.season=seasonTmp;S.log.unshift({t:Date.now(),text:"Cambio a temporada "+seasonTmp,xp:0,karma:0})}
   save();render();toast("Ajustes guardados")});
 $("#exp").addEventListener("click",()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"}));a.download=`mi-granja-${today()}.json`;a.click()});
 $("#imp").addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;file.text().then(t=>{try{const d=JSON.parse(t);if(!d.lotes)throw 0;S=Object.assign(fresh(),d);save();render();toast("Respaldo cargado")}catch(_){toast("Ese archivo no es un respaldo válido")}})});
+$("#logout").addEventListener("click",()=>{try{localStorage.removeItem("mg-ok")}catch(_){}location.reload()});
 $("#wipe").addEventListener("click",async()=>{$("#dSettings").close();if(await ask("¿Borrar todo?","Se pierde el progreso guardado en este celular.",null,false,"Borrar todo")){S=fresh();save();render()}});
 
-function unlock(){if($("#pinIn").value===S.pin){$("#lock").classList.remove("on");sessionStorage.setItem("mg-ok","1")}else{$("#pinIn").value="";toast("PIN incorrecto")}}
+const DEFAULT_PW="54bcea844d099e6b6b58446cf93395141bbf4d62568b829e13cb508319e9fea1";
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function unlock(){const ok=(await sha($("#pinIn").value.trim()))===(S.pwHash||DEFAULT_PW);
+  if(ok){$("#lock").classList.remove("on");try{localStorage.setItem("mg-ok",S.pwHash||DEFAULT_PW)}catch(_){}}else{$("#pinIn").value="";toast("Contraseña incorrecta")}}
 $("#pinGo").addEventListener("click",unlock);$("#pinIn").addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
-try{if(S.pin&&!sessionStorage.getItem("mg-ok"))$("#lock").classList.add("on")}catch(_){}
+let okKey=null;try{okKey=localStorage.getItem("mg-ok")}catch(_){}if(okKey!==(S.pwHash||DEFAULT_PW))$("#lock").classList.add("on");
 
 rollover();
 if(!S.log.length)S.log.push({t:Date.now(),text:"Bienvenida a tu granja",xp:0,karma:0});
