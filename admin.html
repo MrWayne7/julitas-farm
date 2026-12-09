@@ -198,6 +198,33 @@ a{color:inherit;text-decoration:none}
 .pos{color:var(--leaf)}.neg{color:var(--red)}
 #calcIn .f{margin-bottom:8px}#calcSeg button{font-size:12px;padding:10px 4px}
 #calcIn label{min-height:30px;display:flex;align-items:flex-end}
+.animals{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.an{background:var(--card);border-radius:18px;padding:12px;text-align:left;display:flex;gap:10px;align-items:center;width:100%}
+.an .zic{width:46px;height:46px;flex:none}
+.an b{display:block;font-size:15px;line-height:1.2}
+.an small{display:block;color:var(--muted);font-size:11px;font-weight:700;margin-top:2px}
+.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sp{background:var(--bg);border-radius:14px;padding:8px 4px;text-align:center;border:2px solid transparent;font-size:12px;font-weight:800}
+.sp svg{width:40px;height:36px;display:block;margin:0 auto 2px}
+.sp.on{border-color:var(--leaf);background:var(--leaf-2)}
+.g3d{position:fixed;inset:0;z-index:110;background:#1b1712;color:#fff}
+.g3d canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.g3d__top{position:absolute;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top)) 14px 10px;display:flex;gap:12px;align-items:center;background:linear-gradient(rgba(0,0,0,.55),transparent);pointer-events:none}
+.g3d__top>*{pointer-events:auto}
+.g3d__top b{display:block;font-size:18px;font-weight:800}
+.g3d__top small{display:block;font-size:12px;font-weight:600;opacity:.8}
+.g3d__chips{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;padding:0 14px;scrollbar-width:none}
+.g3d__chips::-webkit-scrollbar{display:none}
+.g3d__chips button{flex:none;background:rgba(255,255,255,.9);color:var(--ink);border-radius:999px;padding:10px 14px;font-weight:800;font-size:13px}
+.g3d__chips button.on{background:var(--green);color:#fff}
+.g3d__card{position:absolute;left:14px;right:14px;bottom:calc(64px + env(safe-area-inset-bottom));background:#fff;color:var(--ink);border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;max-width:420px;margin:0 auto}
+.g3d__card .zic{width:52px;height:52px;flex:none}
+.g3d__card div{flex:1;min-width:0}
+.g3d__card b{display:block;font-size:17px}
+.g3d__card small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.g3d__hint{position:absolute;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%);font-size:11px;font-weight:700;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px;white-space:nowrap;transition:opacity .6s}
+.g3d [hidden]{display:none!important}
+.g3d__load{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:14px;opacity:.8}
 /* tabs */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 .tabs div{display:flex;max-width:520px;margin:0 auto;justify-content:space-around}
@@ -289,6 +316,11 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
     <div id="lotes"></div>
     <div id="closedWrap"></div>
   </div>
+  <div class="sec">
+    <div class="sec__h"><h2>Animales con nombre</h2><button class="btn btn--sm" data-open="dAnimal">+ Animal</button></div>
+    <div class="animals" id="animals"></div>
+    <button class="btn" style="width:100%;margin-top:10px" data-g3d="patio">Ver el patio en 3D</button>
+  </div>
 </section>
 
 <!-- ============ CLIENTES ============ -->
@@ -361,7 +393,7 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
   <h3>Nuevo lote</h3>
   <div class="f"><label>Nombre del lote</label><input name="name" required placeholder="Ej: Galpón 2 · diciembre"></div>
   <div class="f2">
-    <div class="f"><label>Tipo</label><select name="type" id="loteType"><option value="engorde">Engorde</option><option value="levante">Pollitas (levante)</option><option value="postura">Ponedoras</option></select></div>
+    <div class="f"><label>Tipo</label><select name="type" id="loteType"><option value="engorde">Engorde</option><option value="levante">Pollitas (levante)</option><option value="postura">Ponedoras</option><option value="criolla">Gallinas criollas</option><option value="codorniz">Codornices</option><option value="pato">Patos</option><option value="pavo">Pavos</option></select></div>
     <div class="f"><label>Aves que entran</label><input name="qty" type="number" min="1" inputmode="numeric" required></div>
   </div>
   <div class="f2">
@@ -410,6 +442,27 @@ dialog h3{font-size:21px;font-weight:800;margin-bottom:14px;letter-spacing:-.02e
   <div class="dlg__a"><button class="btn" type="button" onclick="this.closest('dialog').close('cancel')">Cancelar</button><button class="btn btn--g" value="ok">Guardar</button></div>
 </form></dialog>
 
+<dialog id="dAnimal"><form method="dialog" id="fAnimal">
+  <h3 id="anTitle">Nuevo animal</h3>
+  <div class="f"><label>Escoge el animal</label><div class="sp-grid" id="spGrid"></div></div>
+  <div class="f"><label>Nombre</label><input name="name" required placeholder="Ej: Clotilde"></div>
+  <div class="f2"><div class="f"><label>Raza o línea</label><input name="breed" placeholder="Ej: Hy-Line, criolla"></div>
+  <div class="f"><label>Sexo</label><select name="sex"><option>Hembra</option><option>Macho</option><option>Sin definir</option></select></div></div>
+  <div class="f2"><div class="f"><label>Nació o llegó</label><input name="birth" type="date"></div>
+  <div class="f"><label>Dónde vive</label><select name="lote" id="anLote"></select></div></div>
+  <div class="f"><label>Notas</label><textarea name="notes" rows="2" placeholder="Carácter, señas, historial"></textarea></div>
+  <div class="dlg__a"><button class="btn" type="button" id="anDel" style="color:var(--red);flex:none" hidden>Borrar</button><button class="btn" type="button" onclick="this.closest('dialog').close('cancel')">Cancelar</button><button class="btn btn--g" value="ok">Guardar</button></div>
+</form></dialog>
+
+<div class="g3d" id="g3d" hidden>
+  <canvas id="g3dc"></canvas>
+  <div class="g3d__load" id="g3dLoad">Armando el galpón…</div>
+  <div class="g3d__top"><button class="round" id="g3dX" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="#17211B" stroke-width="2.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div><b id="g3dT"></b><small id="g3dS"></small></div></div>
+  <div class="g3d__hint" id="g3dHint">Arrastra para girar · pellizca para acercar · toca un animal con nombre</div>
+  <div class="g3d__card" id="g3dCard" hidden></div>
+  <div class="g3d__chips" id="g3dChips"></div>
+</div>
+
 <dialog id="dAsk"><form method="dialog">
   <h3 id="askT"></h3><p id="askP" style="color:var(--muted);font-weight:600;margin:-6px 0 12px"></p>
   <div class="f" id="askF"><input id="askI" type="number" inputmode="decimal" min="0" step="any"></div>
@@ -437,12 +490,12 @@ const PRODUCTS=["Pollo de engorde","Pollita para postura","Gallina ponedora","Hu
 const TEMPLATES={
   engorde:"8 | Newcastle + Bronquitis\n14 | Gumboro\n21 | Newcastle refuerzo",
   levante:"1 | Marek (incubadora)\n8 | Newcastle + Bronquitis\n14 | Gumboro 1\n21 | Gumboro 2\n42 | Viruela aviar\n70 | Coriza\n84 | Newcastle + Bronquitis refuerzo\n105 | Coriza refuerzo",
-  postura:""
+  postura:"",criolla:"",codorniz:"",pato:"",pavo:""
 };
 const DEFAULT_QUESTS="Revisar agua y bebederos | 10\nRevisar temperatura y ventilación | 10\nRegistrar mortalidad del día | 10\nRecoger y clasificar huevos | 10\nEscribirle a 1 cliente o prospecto | 15\nPublicar algo del galpón en Instagram | 15";
 const FEEDS=[{h:6,t:"06:00",n:"Primera ración"},{h:12,t:"12:00",n:"Mediodía"},{h:18,t:"18:00",n:"Última ración"}];
 const TITLES=["Aprendiz de galpón","Cuidadora de pollitos","Técnica de campo","Avicultora","Jefa de granja","Maestra avícola","Leyenda de Sumapaz"];
-const TYPE_N={engorde:"Engorde",levante:"Pollitas",postura:"Ponedoras"};
+const TYPE_N={engorde:"Engorde",levante:"Pollitas",postura:"Ponedoras",criolla:"Criollas",codorniz:"Codornices",pato:"Patos",pavo:"Pavos"};
 const ACH=[
   {id:"lote1",t:"Primer lote",d:"Registra tu primer lote",c:s=>s.lotes.length>=1},
   {id:"client1",t:"Primer cliente",d:"Agrega un cliente",c:s=>s.clients.length>=1},
@@ -453,6 +506,7 @@ const ACH=[
   {id:"karma90",t:"Granja bendecida",d:"Llega a 90 de karma",c:s=>s.karma>=90},
   {id:"million",t:"Primer millón",d:"$1.000.000 en ventas pagadas",c:s=>sumSales(s,"pagado")>=1e6},
   {id:"season",t:"Lista para la alta",d:"Cumple tu meta de reservas",c:s=>reservCount(s)>=s.goal},
+  {id:"name1",t:"Bautizo",d:"Ponle nombre a tu primer animal",c:s=>(s.animals||[]).length>=1},
   {id:"deal1",t:"Conectora",d:"Cobra tu primera comisión",c:s=>(s.deals||[]).some(d=>d.st===3)},
   {id:"lvl5",t:"Nivel 5",d:"Sube a nivel 5",c:s=>levelInfo(s.xp).level>=5}
 ];
@@ -500,11 +554,11 @@ const parseQuests=t=>t.split("\n").map(l=>l.trim()).filter(Boolean).map((l,i)=>{
 
 function fresh(){return{name:"Juli",pin:"",xp:0,karma:60,season:"baja",goal:20,site:"",questsTxt:DEFAULT_QUESTS,
   daily:{date:today(),done:[]},feedDay:{date:today(),done:[]},streak:0,bestStreak:0,streakDay:null,lastOpen:today(),
-  feedKg:0,feedDaily:0,water:100,waterDate:null,eggs:[],lotes:[],clients:[],sales:[],log:[],ach:[],pros:{},red:[],deals:[],
+  feedKg:0,feedDaily:0,water:100,waterDate:null,eggs:[],lotes:[],clients:[],sales:[],log:[],ach:[],pros:{},red:[],deals:[],animals:[],
   stats:{vaxOnTime:0,vaxTotal:0,fullFeedDays:0}}}
 let S;
 try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"null")||{})}catch(e){S=fresh()}
-S.pros=S.pros||{};S.red=S.red||[];S.deals=S.deals||[];
+S.pros=S.pros||{};S.animals=S.animals||[];S.red=S.red||[];S.deals=S.deals||[];
 S.stats=Object.assign({vaxOnTime:0,vaxTotal:0,fullFeedDays:0},S.stats);
 S.lotes.forEach(l=>{if(l.age0==null)l.age0=1;if(!l.code)l.code="LOT-"+String(S.lotes.indexOf(l)+1).padStart(3,"0")});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("No se pudo guardar en este navegador")}};
@@ -560,10 +614,17 @@ const ICON={
   engorde:`<svg viewBox="0 0 48 44"><ellipse cx="24" cy="40" rx="14" ry="3" fill="#000" opacity=".08"/><circle cx="24" cy="26" r="13" fill="#F4C46B"/><circle cx="30" cy="16" r="8" fill="#F7D27F"/><path d="M37 16l5 2-5 2z" fill="#D98A2B"/><circle cx="32" cy="14.5" r="1.4" fill="#17211B"/><path d="M14 26c3-4 8-4 10 0" stroke="#E2A94B" stroke-width="2" fill="none"/></svg>`,
   levante:`<svg viewBox="0 0 48 44"><ellipse cx="24" cy="40" rx="12" ry="3" fill="#000" opacity=".08"/><ellipse cx="22" cy="28" rx="13" ry="11" fill="#F1E3C6"/><circle cx="31" cy="16" r="7" fill="#F1E3C6"/><path d="M29 9c1-3 4-3 4 0" fill="#C8553D"/><path d="M37.5 16l4.5 2-4.5 2z" fill="#D98A2B"/><circle cx="32.5" cy="15" r="1.3" fill="#17211B"/><path d="M9 24c4 2 8 2 12 0" stroke="#D9C7A2" stroke-width="2" fill="none"/></svg>`,
   postura:`<svg viewBox="0 0 48 44"><ellipse cx="24" cy="40" rx="15" ry="3" fill="#000" opacity=".08"/><path d="M6 22c0-9 8-13 16-11l10 3c6 2 8 8 6 14-2 7-9 10-17 9C12 36 6 30 6 22z" fill="#A65A33"/><circle cx="33" cy="13" r="7" fill="#B8673C"/><path d="M30 6c0-3 3-3 3 0 1-2 3-2 3 0v2h-6z" fill="#C8553D"/><path d="M39.5 13l4.5 2-4.5 2z" fill="#E0A33A"/><circle cx="34.5" cy="12" r="1.3" fill="#17211B"/><path d="M12 22c4 3 10 3 14 0" stroke="#8A4628" stroke-width="2" fill="none"/></svg>`,
+  pato:`<svg viewBox="0 0 48 44"><ellipse cx="24" cy="40" rx="15" ry="3" fill="#000" opacity=".08"/><path d="M6 26c0-7 7-10 14-9l12 2c6 1 8 6 7 11-1 6-7 8-15 8-10 0-18-4-18-12z" fill="#F4F1EA"/><path d="M4 22l5 4-6 1z" fill="#E2DCCD"/><circle cx="33" cy="13" r="7" fill="#F4F1EA"/><path d="M39 13l7 1.5-1 2.5-6-1z" fill="#E8902B"/><circle cx="34.5" cy="11.5" r="1.3" fill="#141310"/><path d="M12 26c5 3 11 3 15 0" stroke="#DCD6C8" stroke-width="2" fill="none"/><path d="M17 37v3M24 37v3" stroke="#E8902B" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+  pavo:`<svg viewBox="0 0 48 44"><ellipse cx="24" cy="41" rx="15" ry="2.5" fill="#000" opacity=".08"/><path d="M4 30a18 18 0 0132-14" stroke="#8A5A3A" stroke-width="7" fill="none"/><path d="M4 30a18 18 0 0132-14" stroke="#D9B48C" stroke-width="2" fill="none" stroke-dasharray="2 4"/><ellipse cx="22" cy="28" rx="12" ry="10" fill="#3B2D26"/><path d="M32 26c2-6 4-10 6-11" stroke="#3B2D26" stroke-width="4" stroke-linecap="round"/><circle cx="38" cy="13" r="4.5" fill="#7FA6C9"/><path d="M38 17c1 4-1 6-2 6" stroke="#C8553D" stroke-width="3" stroke-linecap="round"/><path d="M42 12l4 1.5-4 1.5z" fill="#E0A33A"/><circle cx="39" cy="12" r="1.1" fill="#141310"/><path d="M18 38v-3M25 38v-3" stroke="#C8553D" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+  codorniz:`<svg viewBox="0 0 48 44"><ellipse cx="24" cy="38" rx="12" ry="2.5" fill="#000" opacity=".08"/><ellipse cx="22" cy="28" rx="13" ry="9" fill="#8A6A48"/><circle cx="33" cy="20" r="6" fill="#7A5A3A"/><path d="M38.5 20l3.5 1.2-3.5 1.2z" fill="#3B2D26"/><circle cx="34.5" cy="19" r="1.2" fill="#141310"/><path d="M29 17c3-1 6 0 8 2" stroke="#F1E3C6" stroke-width="1.4" fill="none"/><g fill="#F1E3C6"><circle cx="15" cy="25" r="1.1"/><circle cx="20" cy="29" r="1.1"/><circle cx="25" cy="25" r="1.1"/><circle cx="17" cy="31" r="1"/><circle cx="27" cy="30" r="1"/></g></svg>`,
+  criolla:`<svg viewBox="0 0 48 44"><ellipse cx="24" cy="40" rx="15" ry="3" fill="#000" opacity=".08"/><path d="M6 22c0-9 8-13 16-11l10 3c6 2 8 8 6 14-2 7-9 10-17 9C12 36 6 30 6 22z" fill="#2B2420"/><path d="M8 18c4-6 12-8 20-5" stroke="#D6A25A" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="33" cy="13" r="7" fill="#D6A25A"/><path d="M30 6c0-3 3-3 3 0 1-2 3-2 3 0v2h-6z" fill="#C8553D"/><path d="M39.5 13l4.5 2-4.5 2z" fill="#E0A33A"/><circle cx="34.5" cy="12" r="1.3" fill="#141310"/><g fill="#E9D9B8"><circle cx="14" cy="26" r="1.2"/><circle cx="20" cy="29" r="1.2"/><circle cx="26" cy="27" r="1.2"/></g></svg>`,
+  gallo:`<svg viewBox="0 0 48 44"><ellipse cx="22" cy="41" rx="14" ry="2.5" fill="#000" opacity=".08"/><path d="M4 12c6-2 10 2 11 8M2 19c6-3 11 0 13 5M5 27c5-3 9-2 11 1" stroke="#1F3A2B" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="23" rx="11" ry="10" fill="#8E3F2D"/><circle cx="32" cy="12" r="6.5" fill="#D98A2B"/><path d="M28 5c0-4 4-4 4 0 1-3 4-3 4 0 1-2 4-2 3 1v3h-11z" fill="#E46A4F"/><path d="M38 12l5 2-5 2z" fill="#F4C46B"/><circle cx="33.5" cy="11" r="1.3" fill="#141310"/><path d="M34 17c1 4-1 6-3 6" stroke="#E46A4F" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M20 32v8M26 32v8M17 40h6M23 40h6" stroke="#E0A33A" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+  ganso:`<svg viewBox="0 0 48 44"><ellipse cx="22" cy="41" rx="15" ry="2.5" fill="#000" opacity=".08"/><path d="M4 30c0-6 6-9 13-8l11 2c4 1 6 5 5 8-1 5-6 7-14 7S4 36 4 30z" fill="#D9DCDD"/><path d="M28 26c1-8 2-14 6-17" stroke="#E9ECEE" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="35" cy="8" r="4.5" fill="#E9ECEE"/><path d="M39 8l6 1.5-6 1.5z" fill="#E8902B"/><circle cx="36" cy="7" r="1.1" fill="#141310"/><path d="M10 30c5 3 11 3 15 0" stroke="#B9BEC1" stroke-width="2" fill="none"/></svg>`,
   casa:`<svg viewBox="0 0 48 44"><path d="M6 20L24 6l18 14v18H6z" fill="#F1E3C6"/><path d="M3 21L24 4l21 17" stroke="#B5533C" stroke-width="4" fill="none" stroke-linejoin="round"/><rect x="19" y="26" width="10" height="12" rx="1" fill="#8E5A3C"/></svg>`,
   bodega:`<svg viewBox="0 0 48 44"><rect x="6" y="12" width="14" height="28" rx="7" fill="#C9CDD1"/><rect x="24" y="22" width="18" height="9" rx="3" fill="#E7D7B0"/><rect x="24" y="31" width="18" height="9" rx="3" fill="#DCC898"/><ellipse cx="13" cy="12" rx="7" ry="3" fill="#AEB4BA"/></svg>`,
   agua:`<svg viewBox="0 0 48 44"><path d="M24 4c7 10 12 16 12 23a12 12 0 01-24 0c0-7 5-13 12-23z" fill="#5DA9D6"/><path d="M18 28a6 6 0 006 6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`
 };
+const SP={gallina:{n:"Gallina",i:"postura",m:"hen"},gallo:{n:"Gallo",i:"gallo",m:"rooster"},pollito:{n:"Pollito",i:"engorde",m:"chick"},pollita:{n:"Pollita",i:"levante",m:"pullet"},criolla:{n:"Gallina criolla",i:"criolla",m:"criolla1"},pato:{n:"Pato",i:"pato",m:"duck"},pavo:{n:"Pavo",i:"pavo",m:"turkey"},codorniz:{n:"Codorniz",i:"codorniz",m:"quail"},ganso:{n:"Ganso",i:"ganso",m:"goose"}};
 const ZONES=[
   {id:"casa",name:"Casa · Ventas",sub:"Clientes y reservas",x:12,y:12,w:156,h:126},
   {id:"bodega",name:"Bodega de alimento",sub:"Inventario de concentrado",x:180,y:12,w:208,h:126},
@@ -668,7 +729,7 @@ function zoneCard(id){
     const m3=id==="postura"?`<div><span>Huevos hoy</span><b>${num(eggsToday())}</b></div>`:`<div><span>Edad</span><b>${id==="levante"?Math.floor(age/7)+" sem":age+" d"}</b></div>`;
     return head(`<span class="badge ${cl}">${st}</span>`)+`<div class="prog"><span><span>${progLbl}</span><b>${Math.round(Math.min(1,p)*100)}%</b></span>${segs(p)}</div>
      <div class="mets"><div><span>Aves vivas</span><b>${num(birds(id))}</b></div><div><span>Salud</span><b>${h}%</b></div>${m3}</div>
-     <div class="acts">${id==="postura"?`<button class="btn btn--g" data-eggs>Registrar huevos</button>`:`<button class="btn btn--g" data-mort="${main.id}">Mortalidad</button>`}<button class="btn" data-goaves="${id}">Ver lotes</button></div>`;
+     <div class="acts">${id==="postura"?`<button class="btn btn--g" data-eggs>Registrar huevos</button>`:`<button class="btn btn--g" data-mort="${main.id}">Mortalidad</button>`}<button class="btn" data-g3d="${main.id}">Entrar en 3D</button></div>`;
   }
   if(id==="bodega"){const d=feedDays();const cl=d==null?"n":d<5?"bad":d<10?"warn":"";
     return head(`<span class="badge ${cl}">${d==null?"Sin datos":d+" días"}</span>`)+`<div class="prog"><span><span>Alimento disponible</span><b>${num(S.feedKg)} kg</b></span>${segs(d==null?0:d/30)}</div>
@@ -703,7 +764,7 @@ function render(){
   const soon=vaxList().filter(x=>x.d<=3).slice(0,6);
   $("#alertSec").style.display=soon.length?"block":"none";
   $("#alerts").innerHTML=soon.map(x=>`<div class="row"><div><b>${esc(x.v.name)}</b><small>${esc(x.l.name)} · día ${x.v.day}</small></div><div class="row__a"><span class="badge ${x.d<0?"bad":x.d===0?"warn":"n"}">${x.d<0?`atrasada ${-x.d}d`:x.d===0?"hoy":`en ${x.d}d`}</span><button class="btn btn--sm btn--g" data-vx="${x.l.id}|${x.v.id}">Aplicada</button></div></div>`).join("");
-  renderAves();renderClients();renderPros();renderRed();renderSales();renderCalc();renderAch();
+  renderAves();renderClients();renderPros();renderRed();renderAnimals();renderSales();renderCalc();renderAch();
 }
 let cat="engorde";
 function ring(p,color){const r=32,c=2*Math.PI*r,v=Math.max(0,Math.min(1,p));return`<svg viewBox="0 0 78 78"><circle cx="39" cy="39" r="${r}" fill="none" stroke="#ECE7DC" stroke-width="7"/><circle cx="39" cy="39" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-v)}" style="transition:stroke-dashoffset .8s"/></svg>`}
@@ -719,7 +780,7 @@ function renderAves(){
   $("#feedCount").textContent=`${done.length} de 3`;
   $("#feed").innerHTML=`<i class="ln" style="width:${Math.max(0,(Math.max(...[-1,...done])))*38}%"></i>`+FEEDS.map((f,i)=>{const d=done.includes(i),late=!d&&hr>=f.h+2;
     return`<button class="fstep ${d?"done":""} ${late?"late":""}" data-feed="${i}"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5"><path d="M5 12l5 5 9-10"/></svg></span><b>${f.t}</b><small>${f.n}</small><em>${d?"Hecho":late?"Pendiente":"Próximo"}</em></button>`}).join("");
-  $("#cats").innerHTML=["engorde","levante","postura"].map(t=>`<button class="cat ${cat===t?"on":""}" data-cat="${t}">${ICON[t]}<b>${num(birds(t))}</b><span>${TYPE_N[t]}</span></button>`).join("");
+  $("#cats").innerHTML=["engorde","levante","postura",...Object.keys(TYPE_N).filter(t=>!["engorde","levante","postura"].includes(t)&&S.lotes.some(l=>l.type===t))].map(t=>`<button class="cat ${cat===t?"on":""}" data-cat="${t}">${ICON[t]}<b>${num(birds(t))}</b><span>${TYPE_N[t]}</span></button>`).join("");
   $("#lotesTitle").textContent="Lotes de "+TYPE_N[cat].toLowerCase();
   const ls=active(cat),t=today();
   $("#lotes").innerHTML=ls.length?ls.map(l=>{const age=ageOf(l),hl=Math.max(0,Math.round(100-mortPct(l)*4-l.plan.filter(v=>!v.done&&diffDays(t,dueOf(l,v))<0).length*6));
@@ -728,7 +789,7 @@ function renderAves(){
      <div class="tags"><span class="tg">${l.code}</span><span class="tg o">${l.type==="engorde"||age<15?age+" días":Math.floor(age/7)+" semanas"}</span>${nx?`<span class="tg">próx: ${esc(nx.name)}</span>`:""}</div></div><span class="badge ${hl>=85?"":hl>=65?"warn":"bad"}">♥ ${hl}%</span></button>
      <div class="lote__b">${l.plan.slice().sort((a,b)=>a.day-b.day).map(v=>{const d=diffDays(t,dueOf(l,v)),c=v.done?"done":d<0?"late":d===0?"today":"";
       return`<div class="vx ${c}"><i class="d"></i><span>Día ${v.day} · ${esc(v.name)}</span>${v.done?`<small style="color:var(--muted)">${v.doneDate==="antes"?"antes de llegar":v.doneDate.slice(5)}</small>`:`<button class="btn btn--sm btn--g" data-vx="${l.id}|${v.id}">Aplicada</button>`}</div>`}).join("")||'<p class="empty">Sin plan sanitario.</p>'}
-      <div class="acts"><button class="btn btn--sm" data-mort="${l.id}">Mortalidad</button>${l.type==="postura"?`<button class="btn btn--sm" data-eggs>Huevos</button>`:""}<button class="btn btn--sm" data-close="${l.id}">Cerrar lote</button></div></div></div>`}).join("")
+      <div class="acts"><button class="btn btn--sm btn--g" data-g3d="${l.id}">Ver en 3D</button><button class="btn btn--sm" data-mort="${l.id}">Mortalidad</button>${l.type==="postura"?`<button class="btn btn--sm" data-eggs>Huevos</button>`:""}<button class="btn btn--sm" data-close="${l.id}">Cerrar lote</button></div></div></div>`}).join("")
     :`<div class="card empty">Sin lotes de ${TYPE_N[cat].toLowerCase()}.<br><button class="btn btn--g" style="margin-top:12px;flex:none" data-newlote="${cat}">+ Registrar lote</button></div>`;
   const cl=S.lotes.filter(l=>l.closed&&l.type===cat);
   $("#closedWrap").innerHTML=cl.length?`<div class="sec__h" style="margin-top:18px"><h2 style="font-size:16px">Cerrados</h2></div><div class="card" style="padding-block:4px">${cl.map(l=>`<div class="row"><div><b>${esc(l.name)}</b><small>${l.code} · ${num(l.qty)} aves · ${mortPct(l).toFixed(1)}% mortalidad · ${l.closedDate||""}</small></div></div>`).join("")}</div>`:"";
@@ -778,6 +839,20 @@ function renderRed(){
 function setDeal(id,k,el){const d=S.deals.find(x=>x.id===id);if(!d)return;const prev=d.max||0;d.st=k;
   if(k>prev){d.max=k;return reward([0,5,15,25][k],k===3?2:1,`${DST[k]}: ${d.a} → ${d.b}${k===3?" ("+cop(comOf(d))+")":""}`,el)}
   save();render()}
+let anEdit=null,anSp="gallina";
+function ageTxt(birth){if(!birth)return"";const d=diffDays(birth,today());if(d<0)return"";if(d<60)return d+" días";if(d<730)return Math.floor(d/30)+" meses";return Math.floor(d/365)+" años"}
+function renderAnimals(){
+  const lname=id=>{const l=S.lotes.find(x=>x.id===id);return l?l.name:"Patio"};
+  $("#animals").innerHTML=S.animals.length?S.animals.map(a=>`<button class="an" data-editan="${a.id}"><span class="zic">${ICON[SP[a.sp]?.i||"postura"]}</span><div><b>${esc(a.name)}</b><small>${SP[a.sp]?.n||""}${a.birth?" · "+ageTxt(a.birth):""}</small><small>${esc(lname(a.lote))}</small></div></button>`).join("")
+    :`<div class="card empty" style="grid-column:1/-1">Ponle nombre a tus gallinas, gallos o patos favoritos y búscalos dentro del galpón en 3D.</div>`;
+}
+function openAnimal(id){
+  anEdit=id?S.animals.find(a=>a.id===id):null;const f=$("#fAnimal");f.reset();anSp=anEdit?anEdit.sp:"gallina";
+  $("#anTitle").textContent=anEdit?"Editar animal":"Nuevo animal";$("#anDel").hidden=!anEdit;
+  $("#spGrid").innerHTML=Object.entries(SP).map(([k,v])=>`<button type="button" class="sp ${k===anSp?"on":""}" data-sp="${k}">${ICON[v.i]}${v.n}</button>`).join("");
+  $("#anLote").innerHTML=`<option value="">Patio (sin lote)</option>`+active().map(l=>`<option value="${l.id}">${esc(l.name)}</option>`).join("");
+  if(anEdit){f.name.value=anEdit.name;f.breed.value=anEdit.breed||"";f.sex.value=anEdit.sex||"Hembra";f.birth.value=anEdit.birth||"";f.lote.value=anEdit.lote||"";f.notes.value=anEdit.notes||""}
+  $("#dAnimal").showModal()}
 function renderClients(){
   const q=($("#cSearch").value||"").toLowerCase(),list=S.clients.filter(c=>(c.name+" "+c.town).toLowerCase().includes(q));
   const site=S.site||location.origin+location.pathname.replace(/admin\.html$/,"");
@@ -837,7 +912,7 @@ function doVax(lid,vid,el){const l=S.lotes.find(x=>x.id===lid),v=l.plan.find(x=>
   v.done=true;v.doneDate=today();S.stats.vaxTotal++;
   if(late<=1){S.stats.vaxOnTime++;reward(25,4,`Vacuna a tiempo: ${v.name} · ${l.name}`,el)}else reward(10,1,`Vacuna (tarde ${late} d): ${v.name} · ${l.name}`,el)}
 function openDlg(id,type){const d=$("#"+id),f=d.querySelector("form");f.reset();
-  if(id==="dLote"){f.date.value=today();f.type.value=type||cat;$("#planTxt").value=TEMPLATES[f.type.value]}
+  if(id==="dLote"){f.date.value=today();f.type.value=type||cat;$("#planTxt").value=TEMPLATES[f.type.value]||""}
   if(id==="dSale"){f.date.value=today();$("#saleClient").innerHTML=`<option value="">Cliente de paso</option>`+S.clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");$("#saleProduct").innerHTML=PRODUCTS.map(p=>`<option>${p}</option>`).join("")}
   if(id==="dDeal")$("#dlNames").innerHTML=[...new Set([...S.red.map(c=>c.name),...S.clients.map(c=>c.name),...PROSPECTS.map(p=>p.n)])].map(n=>`<option value="${esc(n)}">`).join("");
   d.showModal()}
@@ -861,6 +936,9 @@ document.addEventListener("click",async e=>{
   if(D.cat){cat=D.cat;return renderAves()}
   if(D.ct){calcState().tab=D.ct;save();return renderCalc()}
   if(D.cs){cview=D.cs;$$("#cSeg button").forEach(x=>x.classList.toggle("on",x===b));$("#prosWrap").hidden=cview!=="pros";$("#misWrap").hidden=cview!=="mis";$("#redWrap").hidden=cview!=="red";return}
+  if(D.sp){anSp=D.sp;$$("#spGrid .sp").forEach(x=>x.classList.toggle("on",x===b));return}
+  if(D.editan)return openAnimal(D.editan);
+  if(D.g3d){if(window.openBarn3D)return window.openBarn3D(D.g3d);return toast("El 3D todavía está cargando, intenta en un segundo")}
   if(D.deld){if(await ask("¿Borrar esta conexión?","",null,false,"Borrar")){S.deals=S.deals.filter(x=>x.id!==D.deld);save();render()}return}
   if(D.delr){if(await ask("¿Borrar este contacto?","",null,false,"Borrar")){S.red=S.red.filter(x=>x.id!==D.delr);save();render()}return}
   if(D.pmuni){pf.muni=D.pmuni;return renderPros()}
@@ -884,13 +962,14 @@ document.addEventListener("click",async e=>{
   if(D.delc){if(await ask("¿Borrar este cliente?","",null,false,"Borrar")){S.clients=S.clients.filter(c=>c.id!==D.delc);save();render()}return}
   if(D.dels){if(await ask("¿Borrar este registro?","",null,false,"Borrar")){S.sales=S.sales.filter(s=>s.id!==D.dels);save();render()}return}
   if(D.pay){const s=S.sales.find(x=>x.id===D.pay);s.status="pagado";return reward(20,4,`Reserva entregada: ${s.product}`,b)}
+  if(D.open==="dAnimal")return openAnimal(null);
   if(D.open)return openDlg(D.open);
 });
 $("#cSearch").addEventListener("input",renderClients);
 $("#pSearch").addEventListener("input",renderPros);
 $("#calcIn").addEventListener("input",e=>{const k=e.target.dataset.ck;if(!k)return;const c=calcState();c[c.tab][k]=Math.max(0,parseFloat(e.target.value)||0);save();renderCalc(false)});
 document.addEventListener("change",e=>{const el=e.target.closest("[data-pst]");if(el)return setProsState(el.dataset.pst,+el.value,el);const dl=e.target.closest("[data-dst]");if(dl)setDeal(dl.dataset.dst,+dl.value,dl)});
-$("#loteType").addEventListener("change",e=>$("#planTxt").value=TEMPLATES[e.target.value]);
+$("#loteType").addEventListener("change",e=>$("#planTxt").value=TEMPLATES[e.target.value]||"");
 $("#dLote").addEventListener("close",function(){if(this.returnValue!=="ok")return;const f=$("#fLote");
   const a0=Math.max(1,+f.age0.value||1);
   const plan=f.plan.value.split("\n").map(l=>l.split("|")).filter(p=>p.length>=2&&parseInt(p[0])>0).map(p=>{const day=parseInt(p[0]);return{id:uid(),day,name:p.slice(1).join("|").trim(),done:day<a0,doneDate:day<a0?"antes":null}});
@@ -899,6 +978,10 @@ $("#dLote").addEventListener("close",function(){if(this.returnValue!=="ok")retur
   cat=f.type.value;reward(30,2,"Nuevo lote: "+f.name.value.trim());goTab("galpones")});
 $("#dClient").addEventListener("close",function(){if(this.returnValue!=="ok")return;const f=$("#fClient");
   S.clients.unshift({id:uid(),name:f.name.value.trim(),phone:f.phone.value.trim(),town:f.town.value.trim(),notes:f.notes.value.trim(),created:today()});reward(15,1,"Nuevo cliente: "+f.name.value.trim())});
+$("#dAnimal").addEventListener("close",function(){if(this.returnValue!=="ok")return;const f=$("#fAnimal");
+  const v={sp:anSp,name:f.name.value.trim(),breed:f.breed.value.trim(),sex:f.sex.value,birth:f.birth.value,lote:f.lote.value,notes:f.notes.value.trim()};
+  if(anEdit){Object.assign(anEdit,v);save();render();toast("Guardado")}else{S.animals.unshift({id:uid(),...v});reward(12,1,`Nuevo animal en la granja: ${v.name} (${SP[v.sp].n})`)}});
+$("#anDel").addEventListener("click",async()=>{const a=anEdit;$("#dAnimal").close();if(a&&await ask(`¿Borrar a ${a.name}?`,"",null,false,"Borrar")){S.animals=S.animals.filter(x=>x.id!==a.id);save();render()}});
 $("#dRed").addEventListener("close",function(){if(this.returnValue!=="ok")return;const f=$("#fRed");
   S.red.unshift({id:uid(),name:f.name.value.trim(),phone:f.phone.value.trim(),rol:f.rol.value,ofrece:f.ofrece.value.trim(),busca:f.busca.value.trim()});reward(8,1,"Nuevo contacto en tu red: "+f.name.value.trim())});
 $("#dDeal").addEventListener("close",function(){if(this.returnValue!=="ok")return;const f=$("#fDeal");
@@ -928,10 +1011,232 @@ async function unlock(){const ok=(await sha($("#pinIn").value.trim()))===(S.pwHa
 $("#pinGo").addEventListener("click",unlock);$("#pinIn").addEventListener("keydown",e=>{if(e.key==="Enter")unlock()});
 let okKey=null;try{okKey=localStorage.getItem("mg-ok")}catch(_){}if(okKey!==(S.pwHash||DEFAULT_PW))$("#lock").classList.add("on");
 
+window.FARM={get S(){return S},alive,ageOf,active,TYPE_N,SP,ICON,esc,mortPct,ageTxt,openAnimal,num};
 rollover();
 if(!S.log.length)S.log.push({t:Date.now(),text:"Bienvenida a tu granja",xp:0,karma:0});
 render();
 }
 </script>
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+const F=window.FARM, $=s=>document.querySelector(s);
+const ov=$('#g3d'), canvas=$('#g3dc');
+let renderer, scene, cam, clock=new THREE.Clock(), running=false, flock=[], named=[], current=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- modelos de aves (geometría fusionada con color por vértice) ---------- */
+function part(P,g,pos,rot,scl,col){
+  g=g.index?g.toNonIndexed():g;
+  g.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(...pos),new THREE.Quaternion().setFromEuler(new THREE.Euler(...(rot||[0,0,0]))),new THREE.Vector3(...(scl||[1,1,1]))));
+  const c=new THREE.Color(col),n=g.attributes.position.count,a=new Float32Array(n*3);
+  for(let i=0;i<n;i++){a[i*3]=c.r;a[i*3+1]=c.g;a[i*3+2]=c.b}
+  g.setAttribute('color',new THREE.BufferAttribute(a,3));if(g.attributes.uv)g.deleteAttribute('uv');P.push(g);
+}
+function merge(P){
+  let n=0;P.forEach(g=>n+=g.attributes.position.count);
+  const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Float32Array(n*3);let o=0;
+  P.forEach(g=>{pos.set(g.attributes.position.array,o*3);nor.set(g.attributes.normal.array,o*3);col.set(g.attributes.color.array,o*3);o+=g.attributes.position.count});
+  const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('normal',new THREE.BufferAttribute(nor,3));G.setAttribute('color',new THREE.BufferAttribute(col,3));
+  G.computeBoundingSphere();return G;
+}
+const MODELS={
+  chick:{body:'#F6C453',wing:'#EFB43C',head:'#F9D77E',beak:'#E2852B',leg:'#E2852B',bs:[.085,.08,.095],by:.1,hr:.062,hy:.19,hz:.06},
+  broiler:{body:'#F4F1EA',wing:'#E6E1D4',head:'#F4F1EA',beak:'#E9B04A',leg:'#E9B04A',comb:'#D9493A',combS:.6,bs:[.14,.13,.18],by:.18,hr:.07,hy:.31,hz:.14,tail:'#E6E1D4'},
+  pullet:{body:'#D9A066',wing:'#C98A52',head:'#DDA872',beak:'#E9B04A',leg:'#E9B04A',comb:'#D9493A',combS:.5,bs:[.11,.105,.145],by:.15,hr:.06,hy:.26,hz:.11,tail:'#B97A44'},
+  hen:{body:'#A65A33',wing:'#8A4628',head:'#B8673C',beak:'#E0A33A',leg:'#E0A33A',comb:'#D9493A',combS:.8,bs:[.13,.125,.17],by:.18,hr:.065,hy:.3,hz:.14,tail:'#6E3A20'},
+  rooster:{body:'#8E3F2D',wing:'#6E2E20',head:'#D98A2B',beak:'#F4C46B',leg:'#E0A33A',comb:'#E0402F',combS:1.4,bs:[.13,.13,.17],by:.21,hr:.068,hy:.35,hz:.14,tail:'#1F3A2B',big:true},
+  criolla:{body:'#FFFFFF',wing:'#E8E8E8',head:'#F2F2F2',beak:'#E0A33A',leg:'#E0A33A',comb:'#FF8A7A',combS:.8,bs:[.125,.12,.165],by:.17,hr:.063,hy:.29,hz:.13,tail:'#DDDDDD'},
+  criolla1:{body:'#2B2420',wing:'#1A1512',head:'#D6A25A',beak:'#E0A33A',leg:'#E0A33A',comb:'#D9493A',combS:.9,bs:[.125,.12,.165],by:.17,hr:.063,hy:.29,hz:.13,tail:'#1A1512'},
+  duck:{body:'#F4F1EA',wing:'#E2DCCD',head:'#F4F1EA',beak:'#E8902B',leg:'#E8902B',bs:[.13,.11,.2],by:.15,hr:.065,hy:.29,hz:.17,bill:true,tail:'#E2DCCD'},
+  turkey:{body:'#3B2D26',wing:'#2A201B',head:'#7FA6C9',beak:'#E0A33A',leg:'#C8553D',wattle:'#C8553D',bs:[.2,.19,.24],by:.27,hr:.06,hy:.5,hz:.2,fan:'#8A5A3A',neck:'#7FA6C9'},
+  quail:{body:'#8A6A48',wing:'#6E5236',head:'#7A5A3A',beak:'#3B2D26',leg:'#C9A27A',bs:[.07,.06,.09],by:.07,hr:.04,hy:.12,hz:.07},
+  goose:{body:'#D9DCDD',wing:'#B9BEC1',head:'#E9ECEE',beak:'#E8902B',leg:'#E8902B',bs:[.17,.15,.24],by:.2,hr:.06,hy:.55,hz:.22,neck:'#E9ECEE',bill:true,tail:'#B9BEC1'}
+};
+const geoCache={};
+function birdGeo(k){
+  if(geoCache[k])return geoCache[k];
+  const o=MODELS[k],P=[],S=new THREE.SphereGeometry(1,14,10);
+  part(P,S.clone(),[0,o.by,0],null,o.bs,o.body);
+  part(P,S.clone(),[-o.bs[0]*.92,o.by+.01,-.01],[0,0,.25],[o.bs[0]*.32,o.bs[1]*.7,o.bs[2]*.85],o.wing);
+  part(P,S.clone(),[o.bs[0]*.92,o.by+.01,-.01],[0,0,-.25],[o.bs[0]*.32,o.bs[1]*.7,o.bs[2]*.85],o.wing);
+  if(o.neck){const nl=o.hy-o.by-o.bs[1]*.6;part(P,new THREE.CylinderGeometry(o.hr*.55,o.hr*.8,nl,10),[0,o.by+o.bs[1]*.6+nl/2-.02,o.hz-.02],[.18,0,0],null,o.neck)}
+  part(P,S.clone(),[0,o.hy,o.hz],null,[o.hr,o.hr,o.hr],o.head);
+  if(o.bill)part(P,new THREE.BoxGeometry(o.hr*.9,o.hr*.28,o.hr*1.3),[0,o.hy-o.hr*.2,o.hz+o.hr*1.25],null,null,o.beak);
+  else part(P,new THREE.ConeGeometry(o.hr*.32,o.hr*.8,8),[0,o.hy-o.hr*.1,o.hz+o.hr*1.15],[Math.PI/2,0,0],null,o.beak);
+  [-1,1].forEach(sx=>{part(P,new THREE.SphereGeometry(o.hr*.17,8,6),[sx*o.hr*.62,o.hy+o.hr*.2,o.hz+o.hr*.62],null,null,'#141310')});
+  if(o.comb){const c=o.combS;[-.35,0,.35].forEach((dz,i)=>part(P,S.clone(),[0,o.hy+o.hr*(.95+.12*c),o.hz+dz*o.hr],null,[o.hr*.18,o.hr*(.28+.12*c)*(i===1?1.2:1),o.hr*.22],o.comb));
+    part(P,S.clone(),[0,o.hy-o.hr*.85,o.hz+o.hr*.75],null,[o.hr*.18,o.hr*.3*c,o.hr*.15],o.comb)}
+  if(o.wattle)part(P,S.clone(),[0,o.hy-o.hr*1.1,o.hz+o.hr*.6],null,[o.hr*.25,o.hr*.6,o.hr*.2],o.wattle);
+  if(o.tail&&!o.big)part(P,new THREE.ConeGeometry(o.bs[0]*.6,o.bs[2]*.9,8),[0,o.by+o.bs[1]*.45,-o.bs[2]*.95],[-2.3,0,0],null,o.tail);
+  if(o.big)[-.25,0,.25].forEach((rz,i)=>part(P,new THREE.ConeGeometry(.035,.32,6),[rz*.15,o.by+.12+(i===1?.04:0),-o.bs[2]*1.05],[-2.0-(i===1?.2:0),0,rz],null,o.tail));
+  if(o.fan)part(P,new THREE.CylinderGeometry(o.bs[0]*1.9,o.bs[0]*1.9,.02,20,1,false,-Math.PI/2,Math.PI),[0,o.by+.12,-o.bs[2]*.85],[Math.PI/2-.25,0,0],null,o.fan);
+  const lh=o.by-o.bs[1]*.8;
+  [-1,1].forEach(sx=>part(P,new THREE.CylinderGeometry(.009,.009,Math.max(.02,lh),5),[sx*o.bs[0]*.35,lh/2,0],null,null,o.leg));
+  return geoCache[k]=merge(P);
+}
+const modelForLote=l=>{const a=F.ageOf(l);return {engorde:a<12?'chick':'broiler',levante:a<21?'chick':'pullet',postura:'hen',criolla:'criolla',codorniz:'quail',pato:'duck',pavo:'turkey'}[l.type]||'hen'};
+const growth=l=>l.type==='engorde'?(F.ageOf(l)<12?.8+F.ageOf(l)/30:.6+.5*Math.min(F.ageOf(l),42)/42):l.type==='levante'?(F.ageOf(l)<21?.9:.8+.25*Math.min(F.ageOf(l),126)/126):1;
+
+/* ---------- texturas hechas con canvas ---------- */
+function tex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(...rep)}t.anisotropy=4;return t}
+const strawTex=()=>tex(256,256,(x,w,h)=>{x.fillStyle='#CDAE74';x.fillRect(0,0,w,h);for(let i=0;i<1600;i++){x.strokeStyle=['#E2C893','#B8955A','#D9BC82','#A98549'][i%4];x.lineWidth=1+Math.random()*1.2;const a=Math.random()*6.28,l=4+Math.random()*10,px=Math.random()*w,py=Math.random()*h;x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}},[10,30]);
+const grassTex=()=>tex(256,256,(x,w,h)=>{x.fillStyle='#7FA65E';x.fillRect(0,0,w,h);for(let i=0;i<2600;i++){x.fillStyle=['#8DB36B','#6F9A50','#9CC07A','#5E8A44'][i%4];x.fillRect(Math.random()*w,Math.random()*h,1.5,3+Math.random()*3)}},[30,30]);
+const meshTex=()=>tex(128,128,(x,w,h)=>{x.clearRect(0,0,w,h);x.strokeStyle='rgba(200,205,210,.85)';x.lineWidth=2;for(let i=0;i<=w;i+=16){x.beginPath();x.moveTo(i,0);x.lineTo(i+16,h);x.stroke();x.beginPath();x.moveTo(i+16,0);x.lineTo(i,h);x.stroke()}},[40,3]);
+const roofTex=()=>tex(64,64,(x,w,h)=>{x.fillStyle='#B9BEC2';x.fillRect(0,0,w,h);x.fillStyle='#9CA2A7';for(let i=0;i<w;i+=8)x.fillRect(i,0,3,h)},[60,4]);
+function label(text){const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.font='800 56px Manrope, system-ui, sans-serif';const tw=Math.min(480,x.measureText(text).width+64);
+  x.fillStyle='rgba(255,255,255,.96)';const r=40,X=(512-tw)/2;x.beginPath();x.roundRect(X,24,tw,80,r);x.fill();x.fillStyle='#1F3A2B';x.textAlign='center';x.textBaseline='middle';x.fillText(text,256,66);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.scale.set(1.5,.375,1);s.renderOrder=10;return s}
+
+/* ---------- escena ---------- */
+const W=12,L=34;
+function build(id){
+  const S=F.S,isPatio=id==='patio',lote=isPatio?null:S.lotes.find(l=>l.id===id);
+  scene=new THREE.Scene();flock=[];named=[];
+  const sky=new THREE.Color(isPatio?'#CFE6F2':'#E8EEF0');scene.background=sky;scene.fog=new THREE.Fog(sky,isPatio?25:30,isPatio?70:80);
+  scene.add(new THREE.HemisphereLight(0xfffaf0,0x6b5a3e,isPatio?1.5:1.25));
+  const sun=new THREE.DirectionalLight(0xfff1d6,isPatio?2.2:1.3);sun.position.set(8,14,6);scene.add(sun);
+  const add=(g,m,p,r)=>{const o=new THREE.Mesh(g,m);if(p)o.position.set(...p);if(r)o.rotation.set(...r);scene.add(o);return o};
+  const ground=add(new THREE.PlaneGeometry(220,220),new THREE.MeshStandardMaterial({map:grassTex(),roughness:1}),[0,-.01,0],[-Math.PI/2,0,0]);
+  ground.material.map.repeat.set(60,60);
+  let bounds;
+  if(!isPatio){
+    add(new THREE.PlaneGeometry(W,L),new THREE.MeshStandardMaterial({map:strawTex(),roughness:1}),[0,0,0],[-Math.PI/2,0,0]);
+    const conc=new THREE.MeshStandardMaterial({color:'#CFC9BE',roughness:.95});
+    [-1,1].forEach(sx=>{add(new THREE.BoxGeometry(.18,.55,L),conc,[sx*W/2,.275,0]);
+      add(new THREE.PlaneGeometry(L,2.05),new THREE.MeshStandardMaterial({map:meshTex(),transparent:true,side:THREE.DoubleSide,alphaTest:.2}),[sx*W/2,1.575,0],[0,Math.PI/2,0]);
+      const cur=add(new THREE.PlaneGeometry(L,.9),new THREE.MeshStandardMaterial({color:'#F2C14E',roughness:.8,side:THREE.DoubleSide,transparent:true,opacity:.92}),[sx*(W/2+.05),.95,0],[0,Math.PI/2,0]);
+      add(new THREE.CylinderGeometry(.06,.06,L,10),new THREE.MeshStandardMaterial({color:'#E0A93A'}),[sx*(W/2+.08),1.45,0],[Math.PI/2,0,0]);
+    });
+    const wood=new THREE.MeshStandardMaterial({color:'#8E6A45',roughness:.85});
+    for(let z=-L/2;z<=L/2+.01;z+=L/8){[-1,1].forEach(sx=>add(new THREE.BoxGeometry(.16,2.6,.16),wood,[sx*W/2,1.3,z]));
+      const half=Math.hypot(W/2,1.6);[-1,1].forEach(sx=>add(new THREE.BoxGeometry(half,.12,.12),wood,[sx*W/4,3.4,z],[0,0,sx*-Math.atan2(1.6,W/2)]));add(new THREE.BoxGeometry(W,.1,.1),wood,[0,2.6,z])}
+    const rm=new THREE.MeshStandardMaterial({map:roofTex(),roughness:.6,metalness:.3,side:THREE.DoubleSide});
+    const rw=Math.hypot(W/2+.6,1.6),slope=Math.atan2(1.6,W/2+.6);
+    [-1,1].forEach(sx=>{const g=new THREE.Group();const p=new THREE.Mesh(new THREE.PlaneGeometry(rw,L+1.2),rm);p.rotation.x=-Math.PI/2;g.add(p);g.position.set(sx*(W/4+.15),3.42,0);g.rotation.z=-sx*slope;scene.add(g)});
+    add(new THREE.BoxGeometry(W,2.6,.15),new THREE.MeshStandardMaterial({color:'#EFE3C8',roughness:.9}),[0,1.3,-L/2]);
+    add(new THREE.BoxGeometry(2.2,1.2,.05),new THREE.MeshStandardMaterial({color:'#9FD0EA',emissive:'#9FD0EA',emissiveIntensity:.35}),[0,1.7,-L/2+.1]);
+    // líneas de comederos y bebederos
+    const pipe=new THREE.MeshStandardMaterial({color:'#A7AEB4',metalness:.6,roughness:.4}),panM=new THREE.MeshStandardMaterial({color:'#E7C14A',roughness:.5}),redM=new THREE.MeshStandardMaterial({color:'#C8553D',roughness:.5});
+    const step=1.25,count=Math.floor((L-4)/step);
+    const pans=new THREE.InstancedMesh(new THREE.CylinderGeometry(.2,.16,.07,16),panM,count*2),cups=new THREE.InstancedMesh(new THREE.CylinderGeometry(.04,.03,.05,8),redM,count*4);
+    const m4=new THREE.Matrix4();let pi=0,ci=0;
+    [-2.6,2.6].forEach(x=>{add(new THREE.CylinderGeometry(.03,.03,L-3,8),pipe,[x,.55,0],[Math.PI/2,0,0]);
+      for(let i=0;i<count;i++){const z=-L/2+2.5+i*step;m4.makeTranslation(x,.1,z);pans.setMatrixAt(pi++,m4)}});
+    [-4.6,0,4.6].slice(0,2).concat([4.6]).forEach(x=>{add(new THREE.CylinderGeometry(.015,.015,L-3,6),new THREE.MeshStandardMaterial({color:'#5DA9D6'}),[x,.42,0],[Math.PI/2,0,0])});
+    [-4.6,0,4.6].forEach(x=>{for(let i=0;i<count&&ci<count*4;i++){const z=-L/2+2.2+i*step;m4.makeTranslation(x,.36,z);cups.setMatrixAt(ci++,m4)}});
+    cups.count=ci;scene.add(pans,cups);
+    // bombillos
+    for(let z=-L/2+4;z<L/2;z+=7){add(new THREE.SphereGeometry(.09,12,8),new THREE.MeshStandardMaterial({color:'#FFF3D0',emissive:'#FFE2A0',emissiveIntensity:2}),[0,2.45,z]);add(new THREE.CylinderGeometry(.005,.005,.9,4),pipe,[0,2.95,z])}
+    [-10,0,10].forEach(z=>{const pl=new THREE.PointLight(0xffd9a0,6,12,1.6);pl.position.set(0,2.3,z);scene.add(pl)});
+    // criadoras si son pequeños
+    const young=lote&&((lote.type==='engorde'&&F.ageOf(lote)<21)||(lote.type==='levante'&&F.ageOf(lote)<28));
+    if(young)[-8,0,8].forEach(z=>{add(new THREE.CylinderGeometry(.5,.62,.18,24),new THREE.MeshStandardMaterial({color:'#B9BEC2',metalness:.5,roughness:.4}),[0,1.25,z]);
+      add(new THREE.CircleGeometry(.48,24),new THREE.MeshStandardMaterial({color:'#FF8A3A',emissive:'#FF7A20',emissiveIntensity:2.4,side:THREE.DoubleSide}),[0,1.155,z],[Math.PI/2,0,0]);
+      const pl=new THREE.PointLight(0xff9a4a,10,5,1.4);pl.position.set(0,1,z);scene.add(pl)});
+    // nidos si es postura
+    if(lote&&['postura','criolla','pato','pavo'].includes(lote.type)){const nm=new THREE.MeshStandardMaterial({color:'#9A7046',roughness:.9}),dark=new THREE.MeshStandardMaterial({color:'#2A1E14'}),egg=new THREE.MeshStandardMaterial({color:'#F3E6CC',roughness:.5});
+      for(let z=-L/2+3;z<L/2-3;z+=.6){add(new THREE.BoxGeometry(.55,.45,.55),nm,[-W/2+.45,.5,z]);add(new THREE.PlaneGeometry(.38,.3),dark,[-W/2+.73,.5,z],[0,Math.PI/2,0]);if(Math.random()<.4){const e=add(new THREE.SphereGeometry(.045,10,8),egg,[-W/2+.6,.33,z]);e.scale.y=1.3}}}
+    bounds={x:W/2-.7,z:L/2-1.2};
+  }else{
+    const wood=new THREE.MeshStandardMaterial({color:'#8E6A45',roughness:.85});const R=9;
+    for(let a=0;a<64;a++){const t=a/64*Math.PI*2;add(new THREE.BoxGeometry(.12,1,.12),wood,[Math.cos(t)*R,.5,Math.sin(t)*R])}
+    [0.4,.8].forEach(y=>{const tor=add(new THREE.TorusGeometry(R,.04,6,96),wood,[0,y,0],[Math.PI/2,0,0])});
+    add(new THREE.BoxGeometry(2.4,1.6,1.8),new THREE.MeshStandardMaterial({color:'#EFE3C8'}),[-5.2,.8,-4.6]);
+    add(new THREE.ConeGeometry(1.95,1,4),new THREE.MeshStandardMaterial({color:'#B5533C'}),[-5.2,2.1,-4.6],[0,Math.PI/4,0]).scale.set(1,1,.8);
+    add(new THREE.BoxGeometry(.6,.8,.05),new THREE.MeshStandardMaterial({color:'#5E4026'}),[-5.2,.5,-3.68]);
+    const tr=new THREE.MeshStandardMaterial({color:'#4F8A47',roughness:.9}),tk=new THREE.MeshStandardMaterial({color:'#6B4A2E'});
+    [[12,-6],[-13,4],[10,10],[-8,-14],[15,4],[0,-16]].forEach(([x,z])=>{add(new THREE.CylinderGeometry(.18,.25,1.6,8),tk,[x,.8,z]);add(new THREE.IcosahedronGeometry(1.5,1),tr,[x,2.4,z])});
+    add(new THREE.CylinderGeometry(.6,.7,.12,20),new THREE.MeshStandardMaterial({color:'#E7C14A'}),[2,.06,1]);
+    add(new THREE.CylinderGeometry(.45,.45,.18,20),new THREE.MeshStandardMaterial({color:'#5DA9D6'}),[-1.5,.09,2.5]);
+    bounds={x:R-1,z:R-1,round:R-1};
+  }
+  // aves del lote (instanciadas)
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  if(lote){
+    const alive=F.alive(lote),n=Math.min(alive,innerWidth<760?260:420),k=modelForLote(lote),sc=growth(lote);
+    const mesh=new THREE.InstancedMesh(birdGeo(k),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8}),Math.max(1,n));
+    const pal=['#2B2420','#B8673C','#E9D9B8','#7A4A2A','#D6A25A','#F4F1EA'];
+    for(let i=0;i<n;i++){flock.push({x:rnd(-bounds.x,bounds.x),z:rnd(-bounds.z,bounds.z),h:rnd(0,6.28),v:0,st:0,tm:rnd(0,3),s:sc*rnd(.9,1.08),ph:rnd(0,6)});
+      mesh.setColorAt(i,new THREE.Color(k==='criolla'?pal[i%pal.length]:'#ffffff').multiplyScalar(k==='criolla'?1:rnd(.92,1)))}
+    mesh.count=n;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;mesh.userData.flock=true;scene.add(mesh);flock.mesh=mesh;
+  }
+  // animales con nombre
+  S.animals.filter(a=>isPatio?!a.lote||!S.lotes.some(l=>l.id===a.lote&&!l.closed):a.lote===id).forEach(a=>{
+    const k=F.SP[a.sp]?.m||'hen';const g=new THREE.Group();const m=new THREE.Mesh(birdGeo(k),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7}));
+    const sc=k==='chick'?3:k==='quail'?2.6:1.9;m.scale.setScalar(sc);g.add(m);const lb=label(a.name);lb.position.y=(MODELS[k].hy+MODELS[k].hr)*sc+.28;g.add(lb);
+    const ring=new THREE.Mesh(new THREE.RingGeometry(.26*sc,.31*sc,32),new THREE.MeshBasicMaterial({color:'#F4C46B',transparent:true,opacity:.8}));ring.rotation.x=-Math.PI/2;ring.position.y=.015;g.add(ring);
+    g.position.set(rnd(-2,2),0,isPatio?rnd(-1.5,1.5):rnd(1,4));g.userData={a,b:{x:g.position.x,z:g.position.z,h:rnd(0,6.28),v:0,st:0,tm:rnd(0,2),ph:rnd(0,6)},m};scene.add(g);named.push(g);
+  });
+  scene.userData.bounds=bounds;
+  // cámara
+  orbit.target.set(0,isPatio?.4:.6,isPatio?0:4);orbit.yaw=isPatio?.6:.0;orbit.pitch=isPatio?.45:.32;orbit.dist=isPatio?6.5:8;
+  if(named.length&&isPatio){const p=named[0].position;orbit.target.set(p.x,.3,p.z);orbit.dist=4.2;orbit.pitch=.4;named.forEach(g=>{g.userData.b.x=p.x+(Math.random()-.5)*1.5;g.userData.b.z=p.z+(Math.random()-.5)*1.5})}
+  return {lote,isPatio};
+}
+
+/* ---------- comportamiento ---------- */
+const tmpM=new THREE.Matrix4(),tmpQ=new THREE.Quaternion(),tmpE=new THREE.Euler(0,0,0,'YXZ'),tmpP=new THREE.Vector3(),tmpS=new THREE.Vector3();
+function step(b,dt,t,B){
+  b.tm-=dt;if(b.tm<=0){const r=Math.random();b.st=r<.5?1:r<.82?2:0;b.tm=b.st===1?.8+Math.random()*2.2:1+Math.random()*2.5;if(b.st===1){b.h+=(Math.random()-.5)*2.4;b.v=.25+Math.random()*.35}else b.v=0}
+  if(b.st===1){b.x+=Math.sin(b.h)*b.v*dt;b.z+=Math.cos(b.h)*b.v*dt;
+    if(B.round){const d=Math.hypot(b.x,b.z);if(d>B.round){b.h=Math.atan2(-b.x,-b.z);b.x*=B.round/d;b.z*=B.round/d}}
+    else{if(Math.abs(b.x)>B.x){b.x=Math.sign(b.x)*B.x;b.h=-b.h}if(Math.abs(b.z)>B.z){b.z=Math.sign(b.z)*B.z;b.h=Math.PI-b.h}}}
+  return {bob:b.st===1?Math.abs(Math.sin(t*14+b.ph))*.025:0,pitch:b.st===2?-.55*Math.max(0,Math.sin(t*9+b.ph)):0};
+}
+function update(dt,t){
+  const B=scene.userData.bounds;
+  if(flock.mesh){const m=flock.mesh;for(let i=0;i<flock.length;i++){const b=flock[i],r=step(b,dt,t,B);tmpE.set(r.pitch,b.h,0);tmpQ.setFromEuler(tmpE);tmpP.set(b.x,r.bob,b.z);tmpS.setScalar(b.s);tmpM.compose(tmpP,tmpQ,tmpS);m.setMatrixAt(i,tmpM)}m.instanceMatrix.needsUpdate=true}
+  named.forEach(g=>{const b=g.userData.b,r=step(b,dt,t,B);g.position.set(b.x,r.bob,b.z);g.userData.m.rotation.set(r.pitch,b.h,0,'YXZ')});
+}
+
+/* ---------- cámara táctil ---------- */
+const orbit={target:new THREE.Vector3(),yaw:0,pitch:.35,dist:8,auto:true};
+function placeCam(){orbit.pitch=Math.min(1.35,Math.max(.08,orbit.pitch));orbit.dist=Math.min(26,Math.max(1.6,orbit.dist));
+  cam.position.set(orbit.target.x+Math.sin(orbit.yaw)*Math.cos(orbit.pitch)*orbit.dist,orbit.target.y+Math.sin(orbit.pitch)*orbit.dist,orbit.target.z+Math.cos(orbit.yaw)*Math.cos(orbit.pitch)*orbit.dist);cam.lookAt(orbit.target)}
+const ptrs=new Map();let pinch0=0,dist0=0,down=null;
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});orbit.auto=false;$('#g3dHint').style.opacity=0;
+  if(ptrs.size===1)down={x:e.clientX,y:e.clientY,t:performance.now()};if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);dist0=orbit.dist}});
+canvas.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;
+  if(ptrs.size===1){orbit.yaw-=(e.clientX-p.x)*.006;orbit.pitch+=(e.clientY-p.y)*.005}
+  else if(ptrs.size===2){p.x=e.clientX;p.y=e.clientY;const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch0)orbit.dist=dist0*pinch0/d;return}
+  p.x=e.clientX;p.y=e.clientY});
+const up=e=>{if(ptrs.size===1&&down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<8&&performance.now()-down.t<350)tap(e);ptrs.delete(e.pointerId);if(ptrs.size<2)pinch0=0;down=null};
+canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);pinch0=0});
+canvas.addEventListener('wheel',e=>{e.preventDefault();orbit.auto=false;orbit.dist*=1+Math.sign(e.deltaY)*.1},{passive:false});
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+function tap(e){const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);
+  const hits=ray.intersectObjects(named,true);const card=$('#g3dCard');
+  if(hits.length){let g=hits[0].object;while(g&&!g.userData.a)g=g.parent;if(!g)return;const a=g.userData.a,sp=F.SP[a.sp]||{};
+    card.innerHTML=`<span class="zic">${F.ICON[sp.i]||''}</span><div><b>${F.esc(a.name)}</b><small>${sp.n||''}${a.breed?' · '+F.esc(a.breed):''}${a.birth?' · '+F.ageTxt(a.birth):''}</small>${a.notes?`<small>${F.esc(a.notes)}</small>`:''}</div><button class="btn btn--sm" id="g3dEdit">Editar</button>`;
+    card.hidden=false;$('#g3dEdit').onclick=()=>{close3d();F.openAnimal(a.id)};orbit.target.set(g.position.x,.4,g.position.z);orbit.dist=Math.min(orbit.dist,4.5)}
+  else card.hidden=true}
+
+/* ---------- abrir / cerrar ---------- */
+function chips(sel){const S=F.S,ls=F.active();
+  $('#g3dChips').innerHTML=ls.map(l=>`<button data-gl="${l.id}" class="${l.id===sel?'on':''}">${F.esc(l.name)}</button>`).join('')+`<button data-gl="patio" class="${sel==='patio'?'on':''}">Patio</button>`;
+  $('#g3dChips').querySelectorAll('button').forEach(b=>b.onclick=()=>open3d(b.dataset.gl))}
+function info(r){const S=F.S;
+  if(r.isPatio){const n=named.length;$('#g3dT').textContent='Patio';$('#g3dS').textContent=n?`${n} animal${n>1?'es':''} con nombre`:'Agrega animales con nombre sin lote para verlos aquí';return}
+  const l=r.lote,al=F.alive(l),shown=flock.length;
+  $('#g3dT').textContent=l.name;$('#g3dS').textContent=`${F.TYPE_N[l.type]} · ${F.num(al)} aves · ${F.ageOf(l)} días · ${F.mortPct(l).toFixed(1)}% mortalidad${shown<al?` · se ven ${shown}`:''}${named.length?` · ${named.length} con nombre`:''}`}
+function dispose(){if(!scene)return;scene.traverse(o=>{if(o.geometry&&!Object.values(geoCache).includes(o.geometry))o.geometry.dispose();if(o.material){[].concat(o.material).forEach(m=>{if(m.map)m.map.dispose();m.dispose()})}})}
+function open3d(id){
+  ov.hidden=false;document.body.style.overflow='hidden';$('#g3dLoad').hidden=false;$('#g3dCard').hidden=true;
+  if(!renderer){try{renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<760?1.5:2));renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.outputColorSpace=THREE.SRGBColorSpace;cam=new THREE.PerspectiveCamera(55,1,.05,200)}
+    catch(e){$('#g3dLoad').textContent='Este celular no puede mostrar 3D.';return}}
+  if(id!=='patio'&&!F.S.lotes.some(l=>l.id===id&&!l.closed))id=F.active()[0]?.id||'patio';
+  dispose();const r=build(id);current=id;info(r);chips(id);resize();orbit.auto=!reduce;$('#g3dHint').style.opacity=1;
+  $('#g3dLoad').hidden=true;if(!running){running=true;clock.getDelta();loop()}
+}
+function close3d(){ov.hidden=true;document.body.style.overflow='';running=false;dispose();scene=null}
+function resize(){if(!renderer)return;const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);
+function loop(){if(!running)return;requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+  if(orbit.auto)orbit.yaw+=dt*.08;if(!reduce)update(dt,t);placeCam();renderer.render(scene,cam)}
+$('#g3dX').onclick=close3d;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close3d()});
+window.openBarn3D=open3d;
+</script>
+
 </body>
 </html>
