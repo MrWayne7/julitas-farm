@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /panel
+Disallow: /api/
+
+Sitemap: https://julitas-farm.pages.dev/sitemap.xml

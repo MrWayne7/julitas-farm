@@ -1,0 +1,6 @@
+_img-originales
+assets/originales
+_comparaciones
+*.antes-webp
+*.antes-lcp
+index.html.antes-lcp

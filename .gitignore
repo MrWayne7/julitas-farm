@@ -1,5 +1,11 @@
 .wrangler/
-.DS_Store
+.despliegues/
 node_modules/
-sensores/clave.txt
+.DS_Store
+.env
 .dev.vars
+_img-originales/
+assets/originales/
+_comparaciones/
+*.antes-*
+sensores/clave.txt
